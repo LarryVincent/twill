@@ -16,10 +16,17 @@
      3. twill.scss    This file: house typography, slide types, and reusable
                       components.
 
-   A deck that needs its own rules adds a fourth layer. Setting `theme`
-   replaces the format's list, so restate all four:
+   A deck that needs its own rules adds a fourth layer by naming only its own
+   file. Quarto appends it to the three layers above:
 
-       theme: [default, brand, _extensions/twill/twill.scss, deck.scss]
+       format:
+         twill-revealjs:
+           theme: [deck.scss]
+
+   Do not repeat this file's path in a deck. The folder it installs to
+   differs (_extensions/twill/ in the Twill repo, _extensions/LarryVincent/
+   twill/ when installed from GitHub), and a path that does not exist stops
+   the render.
 
    HOW QUARTO READS THIS FILE
    Quarto theme files are split by two special comments:

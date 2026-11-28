@@ -288,7 +288,7 @@ theme_set(theme_twill())
 # The house table: hairline rules between rows, a heavier rule under the last
 # row, bold column headers, and the first column left-aligned with the rest
 # right-aligned (override with `align`, e.g. "llrr"). The monospace face and
-# font size come from _extensions/twill/twill.scss (section 12).
+# font size come from twill.scss in the Twill extension (section 12).
 #
 #   twill_table(df, width = 0.8, notes = "Base: all respondents (n = 250).")
 #

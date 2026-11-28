@@ -69,20 +69,26 @@ Everything the deck needs is found relative to the deck folder, not the project 
 | `deck.scss` | Styles for this deck only | Yes |
 | `images/logo-placeholder.svg` | Stand-in logo for the title and closing slides | Replace it |
 
+Installed from GitHub, the extension folder is `_extensions/LarryVincent/twill/`. In a clone of this repo it is `_extensions/twill/`. Nothing in a deck depends on which.
+
 ## How the styling is layered
 
-```yaml
-theme: [default, brand, _extensions/twill/twill.scss, deck.scss]
-```
-
-Each layer builds on the one before it:
+Four layers, each building on the one before it:
 
 1. **default** is Quarto's base revealjs theme.
 2. **brand** brings in the colors and fonts from `_brand.yml`.
 3. **twill.scss** adds the house design.
 4. **deck.scss** adds rules for this deck only.
 
-`twill-revealjs` applies the first three on its own. Setting `theme` in front matter replaces the whole list, which is why the starter restates all four.
+`twill-revealjs` applies the first three on its own. A deck adds the fourth by naming only its own file, and Quarto appends it to the list:
+
+```yaml
+format:
+  twill-revealjs:
+    theme: [deck.scss]
+```
+
+Do not repeat the path to `twill.scss` in a deck. The extension's folder differs by install method (see the note under "What's in the box"), and a path that does not exist stops the render.
 
 The rule for where a style belongs: if every deck should have it, it goes in `twill.scss`. If it names something from one study, it goes in `deck.scss`. Colors go in neither file as hex codes; they come from `_brand.yml`.
 
