@@ -172,3 +172,7 @@ Twill is one module of a small publishing system. Each module does one job and i
 - **R package.** `R/twill.R` and `R/tweed.R` overlap. They will merge into one R package, so the plot and table specifications install once and update everywhere.
 - **Plot templates.** The recurring survey charts (Likert bars, stacked bars, ranked bars) will ship in that package.
 - **Access gate.** Password-protected decks will be a separate Quarto extension. Twill decks need no authentication.
+
+## License
+
+MIT. You may use, change, and share Twill, including in commercial work, as long as the copyright notice and license text in `LICENSE` stay with any copy or substantial portion of it. See [LICENSE](LICENSE).
