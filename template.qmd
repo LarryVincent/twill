@@ -36,10 +36,10 @@ format:
 library(tidyverse)
 library(scales)
 
-# twill.R sits in the R folder beside this deck. A path in a Quarto chunk is
-# relative to the .qmd, so this works wherever the deck folder lives in your
-# project. Don't wrap it in here(): here() points at the project root.
-source("R/twill.R")
+# twill.R sits beside this deck. A path in a Quarto chunk is relative to the
+# .qmd, so this works wherever the deck folder lives in your project. Don't
+# wrap it in here(): here() points at the project root.
+source("twill.R")
 
 # Plot text uses Aktiv Grotesk, which must be activated on this machine.
 # Without it, uncomment the next line to use the system sans-serif.

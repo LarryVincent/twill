@@ -3,10 +3,10 @@
 # -----------------------------------------------------------------------------
 # Source this file in a deck's setup chunk:
 #
-#   source("R/twill.R")
+#   source("twill.R")
 #
-# Inside a Quarto chunk, paths are relative to the .qmd, so this finds the R
-# folder that sits beside the deck. That holds wherever the deck folder lives
+# Inside a Quarto chunk, paths are relative to the .qmd, so this finds the
+# copy that sits beside the deck. That holds wherever the deck folder lives
 # in a larger project (for example root/reports/my-deck/). Do not wrap the
 # path in here(): here() points at the project root, not at the deck.
 #
@@ -52,9 +52,8 @@ if (!exists("%||%", baseenv())) `%||%` <- function(x, y) if (is.null(x)) y else 
 #   2. The working directory, then each folder above it. While a deck renders,
 #      the working directory is the deck's folder, so this finds the deck's
 #      own _brand.yml first and a project-wide one at the root otherwise.
-#   3. The folder above this file (the deck folder, when this file is in the
-#      deck's R folder). This covers sourcing it from the console, where the
-#      working directory is the project root.
+#   3. The folder this file is in (the deck folder). This covers sourcing it
+#      from the console, where the working directory is the project root.
 
 # The path of this file while it is being sourced, or NULL if it was run some
 # other way (pasted into the console, for example). source() keeps the path
@@ -91,7 +90,7 @@ twill_find_brand <- function(this_file = twill_this_file()) {
   if (!is.null(found)) return(found)
 
   if (!is.null(this_file)) {
-    beside <- file.path(dirname(dirname(this_file)), "_brand.yml")
+    beside <- file.path(dirname(this_file), "_brand.yml")
     if (file.exists(beside)) return(beside)
   }
 

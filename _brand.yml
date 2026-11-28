@@ -1,13 +1,13 @@
 # =============================================================================
 # Brand: colors and fonts for this project
 # -----------------------------------------------------------------------------
-# One source of truth. The slides (twill.scss) and the R plots (R/twill.R)
+# One source of truth. The slides (twill.scss) and the R plots (twill.R)
 # both read this file, so a color changed here changes everywhere.
 #
 # To re-skin a deck for another brand, edit this file only:
 #   1. Replace the palette.
 #   2. Point the seven roles (foreground ... link) at the new palette names.
-#   3. If you rename palette colors, update twill_palettes in R/twill.R.
+#   3. If you rename palette colors, update twill_palettes in twill.R.
 # =============================================================================
 
 color:
