@@ -13,6 +13,9 @@ date: today
 date-format: long
 # Logo on the title slide. Delete this line for no logo.
 title-logo: images/logo-placeholder.svg
+# Colors and fonts. Naming the file here makes Quarto use the _brand.yml beside
+# this deck even when the deck sits inside a larger Quarto project.
+brand: _brand.yml
 format:
   twill-revealjs:
     # The house theme plus this deck's own rules (deck.scss).
@@ -30,10 +33,12 @@ format:
 
 ```{r setup}
 library(tidyverse)
-library(here)
 library(scales)
 
-source(here("R/twill.R"))
+# twill.R sits in the R folder beside this deck. A path in a Quarto chunk is
+# relative to the .qmd, so this works wherever the deck folder lives in your
+# project. Don't wrap it in here(): here() points at the project root.
+source("R/twill.R")
 
 # Plot text uses Aktiv Grotesk, which must be activated on this machine.
 # Without it, uncomment the next line to use the system sans-serif.
