@@ -1,0 +1,272 @@
+---
+# This starter doubles as a style guide: each slide below shows one component
+# of the house design. Keep what you need and delete the rest.
+title: "Deck Title"
+subtitle: "Findings Report"
+summary: "One or two sentences on what the study covered and who took part."
+author:
+  - name: "Your Name"
+    affiliation:
+      - name: "Your Title"
+client: "Client Name"
+date: today
+date-format: long
+# Logo on the title slide. Delete this line for no logo.
+title-logo: images/logo-placeholder.svg
+format:
+  twill-revealjs:
+    # The house theme plus this deck's own rules (deck.scss).
+    # Delete deck.scss from the list if you don't need it.
+    theme: [default, brand, _extensions/twill/twill.scss, deck.scss]
+    output-file: index.html
+# Fonts and icons from your own accounts. Uncomment and fill in to use an
+# Adobe Fonts face in place of the _brand.yml sans-serif, and to load a Font
+# Awesome kit for icon bullets. Keep these IDs in private projects only.
+# twill:
+#   adobe-fonts: abc1234
+#   sans: aktiv-grotesk
+#   font-awesome: 0123456789
+---
+
+```{r setup}
+library(tidyverse)
+library(here)
+library(scales)
+
+source(here("R/twill.R"))
+
+# Plot text uses Aktiv Grotesk, which must be activated on this machine.
+# Without it, uncomment the next line to use the system sans-serif.
+# theme_set(theme_twill(base_family = "sans"))
+```
+
+## A slide title states the finding
+
+::: {.w-75}
+Every `##` heading starts a slide and carries a short rule above it. Write the title as the finding, not the topic: "Nearly half of customers are a flight risk," not "Retention."
+
+Body text is held to three quarters of the slide with `.w-75`. Use `.w-66` or `.w-50` for a narrower measure.
+:::
+
+- Plain lists are a little smaller than body text.
+- They stop at three quarters of the slide.
+
+## A statement slide asks the section's question. {.statement}
+
+## A longer statement steps down one size so it still fits on the slide. {.statement-sm}
+
+## The smallest statement leaves room for a supporting paragraph. {.statement-xs}
+
+Use it when the sentence needs one more beat of explanation before the evidence starts.
+
+## A keyline sits between the title and the chart
+
+::: {.keyline}
+A keyline is a short serif paragraph that says what the chart shows and why it matters. It runs to 60% of the slide; `.keyline-full` spans it.
+:::
+
+::: {.bordered-plot}
+
+```{r example-plot}
+#| fig-height: 3.6
+#| fig-width: 9
+
+mpg |>
+  count(class) |>
+  mutate(class = fct_reorder(str_to_title(class), n)) |>
+  ggplot(aes(n, class, fill = class == "Suv")) +
+  geom_col() +
+  geom_text(aes(label = n), hjust = -0.3, size = 3.5, fontface = "bold") +
+  scale_fill_manual(values = brand_color(c("plum", "red")), guide = "none") +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.08))) +
+  labs(title = "Vehicles by class", subtitle = "One highlight color per chart", x = NULL, y = NULL)
+```
+
+:::
+
+::: {.mousetype}
+Base: all vehicles (n = 234). Mousetype carries base sizes, question wording, and sources.
+:::
+
+## Agreement scales use the likert palette
+
+::: {.keyline}
+`scale_fill_twill("likert")` runs from rust through sand to green. The other palettes are `categorical`, `sequential`, and `diverging`.
+:::
+
+::: {.bordered-plot}
+
+```{r example-likert}
+#| fig-height: 3.2
+#| fig-width: 9
+
+levels_5 <- c("Strongly disagree", "Disagree", "Neutral", "Agree", "Strongly agree")
+
+tibble(
+  item = rep(c("Is a partner I trust", "Delivers value for the price", "Listens to customers"), each = 5),
+  response = factor(rep(levels_5, 3), levels = levels_5),
+  share = c(6, 14, 22, 38, 20, 12, 24, 26, 28, 10, 18, 27, 25, 22, 8) / 100
+) |>
+  ggplot(aes(share, item, fill = response)) +
+  geom_col(position = position_stack(reverse = TRUE), width = 0.7) +
+  scale_fill_twill("likert") +
+  scale_x_continuous(labels = label_percent(), expand = c(0, 0)) +
+  guides(fill = guide_legend(nrow = 1)) +
+  labs(x = NULL, y = NULL, fill = NULL) +
+  theme(legend.position = "top", legend.justification = "left")
+```
+
+:::
+
+## Data tables are set in monospace
+
+::: {.keyline}
+`twill_table()` draws the house table: hairline rules, bold headers, numbers right-aligned in IBM Plex Mono so the columns line up.
+:::
+
+```{r example-table}
+mpg |>
+  group_by(Class = str_to_title(class)) |>
+  summarise(
+    Vehicles = n(),
+    `City MPG` = round(mean(cty), 1),
+    `Highway MPG` = round(mean(hwy), 1)
+  ) |>
+  twill_table(width = 0.7, notes = "Source: ggplot2::mpg.")
+```
+
+## A pull quote lets a respondent speak
+
+::: {.pull-quote}
+The product is good and it does its job. The company changes too much, and that makes us question whether to keep working with them.
+
+[Customer]{.quote-name}
+[Banking]{.quote-role}
+:::
+
+## A split quote sets two views against each other
+
+::::: {.split-quote}
+:::: {.columns}
+
+::: {.column width="50%"}
+### The good
+
+[They represent our history and our future.]{.quote-text}
+
+[Customer]{.quote-name}
+[Information Technology]{.quote-role}
+:::
+
+::: {.column width="50%"}
+### The not so good
+
+[They used to be the market leader. Now they are becoming less relevant.]{.quote-text}
+
+[Customer]{.quote-name}
+[Information Technology]{.quote-role}
+:::
+
+::::
+:::::
+
+## Quote columns show a range of voices
+
+::: {.quote-columns}
+- Reliable, and deeply embedded in how we work.
+- Expensive for what we get now compared with five years ago.
+- I can never reach the same account rep twice.
+:::
+
+::: {.mousetype-sm}
+`.quote-list` stacks the same quotes vertically, each marked with a pilcrow. `.mousetype-sm` is the smallest note size.
+:::
+
+## Tiles put two to six ideas side by side
+
+:::: {.tiles-3 .ruled}
+::: {.tile}
+### First
+
+`.tiles-3` makes three equal columns.
+:::
+
+::: {.tile}
+### Second
+
+`.ruled` adds the rules above and below.
+:::
+
+::: {.tile}
+### Third
+
+Use `.tiles-2` through `.tiles-6`.
+:::
+::::
+
+## Stats make a number the headline
+
+:::: {.tiles-3 .centered}
+::: {.tile}
+[~9 in 10]{.stat-value}
+[say the product remains important to their business]{.stat-label}
+:::
+
+::: {.tile}
+[58%]{.stat-value}
+[are skeptical but persuadable]{.stat-label}
+:::
+
+::: {.tile}
+[22%]{.stat-value}
+[are advocates who would recommend without prompting]{.stat-label}
+:::
+::::
+
+## A margin reference cites the source beside the text
+
+::: {.w-66}
+Use it when a slide explains a method or a framework and the citation should sit next to the claim instead of in a footnote.^1^
+
+::: {.text-lg}
+`.text-lg` and `.text-xl` enlarge a block of text.
+:::
+:::
+
+::: {.margin-ref}
+^1^ Author, A., & Author, B. (2010). Title of the article. *Journal Name*, 12(3), 45--67.
+:::
+
+# Part Two {.divider}
+
+## Dark slides turn the rule and the text light {.dark}
+
+::: {.keyline}
+Add `.dark` to any slide. For a chart on a dark slide, use `theme_twill(dark = TRUE)`.
+:::
+
+```{r example-dark}
+#| fig-height: 3.4
+#| fig-width: 9
+
+economics |>
+  filter(date >= as.Date("2000-01-01")) |>
+  ggplot(aes(date, unemploy / 1000)) +
+  geom_line(colour = brand_color("honey"), linewidth = 1) +
+  labs(title = "Unemployed persons (millions)", x = NULL, y = NULL) +
+  theme_twill(dark = TRUE)
+```
+
+## Icon bullets need a Font Awesome kit
+
+<ul class="fa-ul">
+  <li><span class="fa-li"><i class="fa-solid fa-shield-halved"></i></span>Set `twill: font-awesome:` in the front matter to load your kit.</li>
+  <li><span class="fa-li"><i class="fa-solid fa-users"></i></span>Each bullet takes any icon from the kit.</li>
+  <li><span class="fa-li"><i class="fa-solid fa-binoculars"></i></span>Without a kit, the icons do not appear and the text still reads as a list.</li>
+</ul>
+
+<!-- Closing slide: an accent background with the logo centered. -->
+
+## {.accent}
+
+![](images/logo-placeholder.svg){.block-center style="max-height: 70px; margin-top: 275px;"}

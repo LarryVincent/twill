@@ -1,0 +1,53 @@
+<!--
+  Twill title slide
+  ---------------------------------------------------------------------------
+  Replaces Quarto's default revealjs title slide. It reads these front-matter
+  fields; every one except `title` is optional:
+
+    title       The deck title, set large above a rule.
+    subtitle    A short label above the summary ("Findings Report").
+    summary     One or two sentences on what the deck covers.
+    author      One or more authors, each with an optional affiliation
+                (use the affiliation for a job title).
+    client      Who the deck is presented to.
+    date        Presentation date.
+    title-logo  Path to a logo image, placed bottom right.
+
+  The background comes from `title-slide-attributes`. When the deck does not
+  set it, twill.lua fills in the brand's `dark` color.
+-->
+<section id="$idprefix$title-slide" class="twill-title"$for(title-slide-attributes/pairs)$ $it.key$="$it.value$"$endfor$>
+  <h1 class="title">$title$</h1>
+  <div class="twill-title-meta">
+    <div class="twill-title-summary">
+$if(subtitle)$
+      <p class="twill-title-label">$subtitle$</p>
+$endif$
+$for(summary)$
+      <p>$summary$</p>
+$endfor$
+    </div>
+$if(by-author)$
+    <div class="twill-title-col">
+      <p class="twill-title-label">Presented by</p>
+$for(by-author)$
+      <p>$by-author.name.literal$$if(by-author.affiliations)$<br>$for(by-author.affiliations)$$it.name$$sep$, $endfor$$endif$</p>
+$endfor$
+    </div>
+$endif$
+    <div class="twill-title-col">
+$if(client)$
+      <p class="twill-title-label">Presented to</p>
+      <p>$client$$if(date)$<br>$date$$endif$</p>
+$else$
+$if(date)$
+      <p class="twill-title-label">Date</p>
+      <p>$date$</p>
+$endif$
+$endif$
+    </div>
+  </div>
+$if(title-logo)$
+  <img class="twill-title-logo" src="$title-logo$" alt="">
+$endif$
+</section>

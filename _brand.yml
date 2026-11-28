@@ -1,0 +1,65 @@
+# =============================================================================
+# Brand: colors and fonts for this project
+# -----------------------------------------------------------------------------
+# One source of truth. The slides (twill.scss) and the R plots (R/twill.R)
+# both read this file, so a color changed here changes everywhere.
+#
+# To re-skin a deck for another brand, edit this file only:
+#   1. Replace the palette.
+#   2. Point the seven roles (foreground ... link) at the new palette names.
+#   3. If you rename palette colors, update twill_palettes in R/twill.R.
+# =============================================================================
+
+color:
+  # The palette: every color the project may use, by name.
+  # In SCSS a name becomes $brand-<name>; in R it is brand_color("<name>").
+  palette:
+    charcoal: "#251E2B"      # violet-black: dark slides, strongest text
+    plum: "#463752"          # the workhorse data color
+    mauve: "#7A6880"         # secondary data color, quiet annotation
+    red: "#C0292D"           # the highlight: one thing per chart
+    honey: "#DBA940"         # third accent, used sparingly
+    warm-white: "#FAF9F7"    # slide and plot background
+    ink: "#28282B"           # body text and slide titles
+    rust: "#D4663A"          # agreement scale: strongly disagree
+    rust-light: "#E19478"    # agreement scale: disagree
+    sand: "#EBD4A6"          # agreement scale: neutral
+    green-light: "#7DAA8A"   # agreement scale: agree
+    green: "#3C6046"         # agreement scale: strongly agree
+    white: "#FFFFFF"
+
+  # The roles: what the theme asks for. twill.scss never names a palette
+  # color; it uses these seven roles and mixes the grays it needs from them.
+  foreground: ink            # text on light slides
+  background: warm-white     # light slides, plot backgrounds
+  primary: red               # links, emphasis, accent slides
+  secondary: plum
+  tertiary: honey
+  dark: charcoal             # title, statement, and dark slides
+  light: warm-white          # text and rules on dark slides
+  link: red
+
+typography:
+  # Fonts listed here are loaded from Google Fonts automatically. To use a
+  # weight in the slides, it must be in the `weight:` list.
+  fonts:
+    # The default sans-serif. A free stand-in for Aktiv Grotesk; see
+    # "Fonts" in the README for how to switch to an Adobe Fonts face.
+    - family: Hanken Grotesk
+      source: google
+      weight: [300, 400, 500, 600, 700]
+      style: [normal, italic]
+    # The serif: keylines, dividers, quotes.
+    - family: Newsreader
+      source: google
+      weight: [300, 400, 500, 600]
+      style: [normal, italic]
+    # The monospace: data tables and notes.
+    - family: IBM Plex Mono
+      source: google
+      weight: [400, 500, 600]
+  base: Hanken Grotesk
+  headings:
+    family: Hanken Grotesk
+    weight: 600
+  monospace: IBM Plex Mono
