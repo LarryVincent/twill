@@ -3,10 +3,16 @@
 # -----------------------------------------------------------------------------
 # Source this file in a deck's setup chunk:
 #
-#   source(here::here("R/twill.R"))
+#   source("R/twill.R")
 #
-# It reads _brand.yml so plots and tables use the same colors as the slides.
-# Running it also sets the default ggplot theme.
+# Inside a Quarto chunk, paths are relative to the .qmd, so this finds the R
+# folder that sits beside the deck. That holds wherever the deck folder lives
+# in a larger project (for example root/reports/my-deck/). Do not wrap the
+# path in here(): here() points at the project root, not at the deck.
+#
+# It reads _brand.yml so plots and tables use the same colors as the slides
+# (see "Colors" below for how it finds the file). Running it also sets the
+# default ggplot theme.
 #
 # What it gives you:
 #   brand_color()                      one or more brand colors by name
@@ -16,7 +22,7 @@
 #   theme_twill()                      the plot theme (light or dark slides)
 #   twill_table()                      the house data table
 #
-# Requires: ggplot2, tinytable, yaml, here, stringr
+# Requires: ggplot2, tinytable, yaml, stringr
 # Recommended: hrbrthemes (the plot theme falls back to theme_minimal without it)
 #
 # This file overlaps with R/tweed.R in the Tweed report format. Both will move
@@ -35,8 +41,70 @@ if (!exists("%||%", baseenv())) `%||%` <- function(x, y) if (is.null(x)) y else 
 # -----------------------------------------------------------------------------
 # One source of truth: _brand.yml. Add or change a color there, and the slides
 # (SCSS) and the plots (R) both pick it up.
+#
+# FINDING _brand.yml
+# A deck usually lives in a subfolder of a project (root/reports/my-deck/), so
+# the file cannot be assumed to sit at the project root. It is looked for in
+# three places, in this order:
+#
+#   1. The path in options(twill.brand = "path/to/_brand.yml"), if you set
+#      one before sourcing this file.
+#   2. The working directory, then each folder above it. While a deck renders,
+#      the working directory is the deck's folder, so this finds the deck's
+#      own _brand.yml first and a project-wide one at the root otherwise.
+#   3. The folder above this file (the deck folder, when this file is in the
+#      deck's R folder). This covers sourcing it from the console, where the
+#      working directory is the project root.
 
-twill_brand <- yaml::read_yaml(here::here("_brand.yml"))
+# The path of this file while it is being sourced, or NULL if it was run some
+# other way (pasted into the console, for example). source() keeps the path
+# in a variable called `ofile` in its own frame; knitr adds frames on top, so
+# search from the most recent frame back.
+twill_this_file <- function() {
+  for (i in rev(seq_len(sys.nframe()))) {
+    ofile <- sys.frame(i)$ofile
+    if (!is.null(ofile)) return(normalizePath(ofile))
+  }
+  NULL
+}
+
+# Look for `filename` in `start`, then in each folder above it.
+twill_find_up <- function(filename, start = getwd()) {
+  dir <- normalizePath(start)
+  repeat {
+    candidate <- file.path(dir, filename)
+    if (file.exists(candidate)) return(candidate)
+    parent <- dirname(dir)
+    if (parent == dir) return(NULL)   # reached the top of the file system
+    dir <- parent
+  }
+}
+
+twill_find_brand <- function(this_file = twill_this_file()) {
+  chosen <- getOption("twill.brand")
+  if (!is.null(chosen)) {
+    if (!file.exists(chosen)) stop("options(twill.brand) points to a missing file: ", chosen)
+    return(normalizePath(chosen))
+  }
+
+  found <- twill_find_up("_brand.yml")
+  if (!is.null(found)) return(found)
+
+  if (!is.null(this_file)) {
+    beside <- file.path(dirname(dirname(this_file)), "_brand.yml")
+    if (file.exists(beside)) return(beside)
+  }
+
+  stop(
+    "Could not find _brand.yml in ", getwd(), " or any folder above it. ",
+    "Set options(twill.brand = \"path/to/_brand.yml\") before sourcing twill.R."
+  )
+}
+
+# Kept so you can check which file was used: print(twill_brand_path).
+twill_brand_path <- twill_find_brand()
+
+twill_brand <- yaml::read_yaml(twill_brand_path)
 
 twill_colors <- unlist(twill_brand$color$palette, use.names = TRUE)
 

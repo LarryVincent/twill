@@ -31,6 +31,31 @@ This installs only the format, in `_extensions/twill/`. Then set `format: twill-
 quarto update extension LarryVincent/twill
 ```
 
+## Where a deck lives in a project
+
+A deck is a self-contained folder. It usually sits inside a larger research project:
+
+```
+project-root/
+├── R/
+├── data/
+├── export/
+└── reports/
+    └── my-deck/            <- run `quarto use template` here
+        ├── my-deck.qmd
+        ├── _brand.yml
+        ├── deck.scss
+        ├── R/twill.R
+        ├── images/
+        └── _extensions/twill/
+```
+
+Everything the deck needs is found relative to the deck folder, not the project root:
+
+- The setup chunk loads the helpers with `source("R/twill.R")`. A path in a Quarto chunk is relative to the `.qmd`. Do not wrap it in `here()`, which points at the project root.
+- `R/twill.R` looks for `_brand.yml` in the deck folder first, then in each folder above it. To share one brand file across several decks, keep a single `_brand.yml` at the project root and delete the copies in the deck folders.
+- The front matter names the brand file (`brand: _brand.yml`). Without that line, a deck inside a Quarto project (one with a `_quarto.yml` at its root) would look for `_brand.yml` at the project root and render with no brand colors or fonts if it isn't there.
+
 ## What's in the box
 
 | File | What it does | Edit it? |
@@ -138,7 +163,7 @@ Plots are separate. R draws plot text with a font installed on the machine that 
 
 ## Plots and tables in R
 
-`source(here::here("R/twill.R"))` in the setup chunk gives you:
+`source("R/twill.R")` in the setup chunk gives you:
 
 | Function | What it does |
 |---|---|
@@ -153,7 +178,7 @@ Plots are separate. R draws plot text with a font installed on the machine that 
 ## Requirements
 
 - Quarto 1.6 or later.
-- For R decks: ggplot2, tinytable, yaml, here, and stringr. hrbrthemes is recommended; without it, plots fall back to `theme_minimal()`.
+- For R decks: ggplot2, tinytable, yaml, and stringr. The starter deck also loads tidyverse and scales. hrbrthemes is recommended; without it, plots fall back to `theme_minimal()`.
 - Optional: an Adobe Fonts web project and a Font Awesome kit.
 
 ## The system
