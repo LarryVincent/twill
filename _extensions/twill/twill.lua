@@ -19,6 +19,13 @@
      twill.scss prefers over the fonts in _brand.yml. With no `twill:` block
      the deck uses the _brand.yml fonts and loads nothing extra.
 
+     The render log warns when the block cannot do what it asks:
+       - `adobe-fonts` or `font-awesome` is named but empty. This is what an
+         unset environment variable looks like when the ID is read with
+         "`r Sys.getenv('MY_KIT')`".
+       - `sans` or `serif` is set but no Adobe Fonts project was loaded, so
+         the face will show only where it is installed on the computer.
+
   2. DARK SLIDES WITHOUT HEX CODES
      revealjs sets a slide's background from an attribute on the slide, not
      from CSS, so a class alone cannot make a slide dark. This filter fills
@@ -94,6 +101,14 @@ local function option(meta, key)
   return value
 end
 
+-- True when the deck names the key but its value is empty.
+local function is_blank(meta, key)
+  local block = meta.twill
+  return type(block) == "table"
+    and block[key] ~= nil
+    and pandoc.utils.stringify(block[key]) == ""
+end
+
 -- Kit IDs and font names go straight into the page <head>, so accept only
 -- the characters they can legitimately contain.
 local function is_kit_id(value)
@@ -119,13 +134,19 @@ local function head_and_title(meta)
   local vars = {}
 
   local adobe = option(meta, "adobe-fonts")
+  local adobe_loaded = false
   if adobe then
     if is_kit_id(adobe) then
       table.insert(head,
         '<link rel="stylesheet" href="https://use.typekit.net/' .. adobe .. '.css">')
+      adobe_loaded = true
     else
       quarto.log.warning("twill: adobe-fonts must be a web project ID such as abc1234; ignored.")
     end
+  elseif is_blank(meta, "adobe-fonts") then
+    quarto.log.warning(
+      "twill: adobe-fonts is empty, so no Adobe Fonts project was loaded. "
+      .. "If it reads an environment variable, check that the variable is set.")
   end
 
   for _, role in ipairs({ "sans", "serif" }) do
@@ -133,6 +154,12 @@ local function head_and_title(meta)
     if family then
       if is_font_name(family) then
         table.insert(vars, "--twill-" .. role .. ': "' .. family .. '";')
+        if not adobe_loaded then
+          quarto.log.warning(
+            "twill: " .. role .. ' is set to "' .. family .. '" but no Adobe Fonts '
+            .. "project was loaded. The slides will show that font only where it is "
+            .. "installed, and the system font everywhere else.")
+        end
       else
         quarto.log.warning("twill: " .. role .. " must be a font-family name; ignored.")
       end
@@ -150,6 +177,11 @@ local function head_and_title(meta)
     else
       quarto.log.warning("twill: font-awesome must be a kit ID; ignored.")
     end
+  elseif is_blank(meta, "font-awesome") then
+    quarto.log.warning(
+      "twill: font-awesome is empty, so no icon kit was loaded and icon bullets "
+      .. "will show no icons. If it reads an environment variable, check that the "
+      .. "variable is set.")
   end
 
   if #head > 0 then

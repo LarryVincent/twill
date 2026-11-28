@@ -163,6 +163,8 @@ twill:
 
 `serif:` works the same way. To set these once for every deck in a project, put the block in `_quarto.yml`.
 
+If the block names a kit but the ID is empty, or sets `sans` or `serif` without loading an Adobe Fonts project, the render log prints a warning that starts with `twill:`. The deck still renders.
+
 **Keep these IDs out of public repositories.** They belong to your accounts. That is why they are set per project and are not part of Twill.
 
 Plots are separate. R draws plot text with a font installed on the machine that renders the deck, so activate Aktiv Grotesk in Adobe Creative Cloud first. Without it, call `theme_set(theme_twill(base_family = "sans"))`.
