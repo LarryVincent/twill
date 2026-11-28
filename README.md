@@ -23,7 +23,7 @@ quarto render my-deck.qmd
 quarto add LarryVincent/twill
 ```
 
-This installs only the format, in `_extensions/twill/`. Then set `format: twill-revealjs` in the front matter. For the colors, fonts, and R helpers, also copy `_brand.yml` and `R/twill.R` from this repo into the project.
+This installs only the format, in `_extensions/twill/`. Then set `format: twill-revealjs` in the front matter. For the colors, fonts, and R helpers, also copy `_brand.yml` and `twill.R` from this repo into the project.
 
 ## Update
 
@@ -45,15 +45,15 @@ project-root/
         ├── my-deck.qmd
         ├── _brand.yml
         ├── deck.scss
-        ├── R/twill.R
+        ├── twill.R
         ├── images/
         └── _extensions/twill/
 ```
 
 Everything the deck needs is found relative to the deck folder, not the project root:
 
-- The setup chunk loads the helpers with `source("R/twill.R")`. A path in a Quarto chunk is relative to the `.qmd`. Do not wrap it in `here()`, which points at the project root.
-- `R/twill.R` looks for `_brand.yml` in the deck folder first, then in each folder above it. To share one brand file across several decks, keep a single `_brand.yml` at the project root and delete the copies in the deck folders.
+- The setup chunk loads the helpers with `source("twill.R")`. A path in a Quarto chunk is relative to the `.qmd`. Do not wrap it in `here()`, which points at the project root.
+- `twill.R` looks for `_brand.yml` in the deck folder first, then in each folder above it. To share one brand file across several decks, keep a single `_brand.yml` at the project root and delete the copies in the deck folders.
 - The front matter names the brand file (`brand: _brand.yml`). Without that line, a deck inside a Quarto project (one with a `_quarto.yml` at its root) would look for `_brand.yml` at the project root and render with no brand colors or fonts if it isn't there.
 
 ## What's in the box
@@ -65,24 +65,30 @@ Everything the deck needs is found relative to the deck folder, not the project 
 | `_extensions/twill/title-slide.html` | The title slide: title, summary, "Presented by" and "Presented to" columns, logo | No |
 | `_extensions/twill/twill.lua` | Loads fonts and icons from private kits, gives statement and dark slides their background, and keeps headings inside components from becoming slides | No |
 | `_brand.yml` | Color palette, color roles, and fonts, shared by the slides and the R plots | Yes, per project or per client |
-| `R/twill.R` | `brand_color()`, `twill_pal()`, the `scale_*_twill()` scales, `theme_twill()`, `twill_table()`; sets the default ggplot theme | Rarely |
+| `twill.R` | `brand_color()`, `twill_pal()`, the `scale_*_twill()` scales, `theme_twill()`, `twill_table()`; sets the default ggplot theme | Rarely |
 | `deck.scss` | Styles for this deck only | Yes |
 | `images/logo-placeholder.svg` | Stand-in logo for the title and closing slides | Replace it |
 
+Installed from GitHub, the extension folder is `_extensions/LarryVincent/twill/`. In a clone of this repo it is `_extensions/twill/`. Nothing in a deck depends on which.
+
 ## How the styling is layered
 
-```yaml
-theme: [default, brand, _extensions/twill/twill.scss, deck.scss]
-```
-
-Each layer builds on the one before it:
+Four layers, each building on the one before it:
 
 1. **default** is Quarto's base revealjs theme.
 2. **brand** brings in the colors and fonts from `_brand.yml`.
 3. **twill.scss** adds the house design.
 4. **deck.scss** adds rules for this deck only.
 
-`twill-revealjs` applies the first three on its own. Setting `theme` in front matter replaces the whole list, which is why the starter restates all four.
+`twill-revealjs` applies the first three on its own. A deck adds the fourth by naming only its own file, and Quarto appends it to the list:
+
+```yaml
+format:
+  twill-revealjs:
+    theme: [deck.scss]
+```
+
+Do not repeat the path to `twill.scss` in a deck. The extension's folder differs by install method (see the note under "What's in the box"), and a path that does not exist stops the render.
 
 The rule for where a style belongs: if every deck should have it, it goes in `twill.scss`. If it names something from one study, it goes in `deck.scss`. Colors go in neither file as hex codes; they come from `_brand.yml`.
 
@@ -98,7 +104,7 @@ The rule for where a style belongs: if every deck should have it, it goes in `tw
 | `light` | Text and rules on dark slides | warm-white |
 | `primary` | Links, emphasis, accent slides | red |
 
-`twill.scss` draws only with these roles and mixes its grays from `foreground` and `background`. To re-skin a deck for a client, replace the palette and point the roles at the new names. If you rename palette colors, update `twill_palettes` at the top of `R/twill.R` to match.
+`twill.scss` draws only with these roles and mixes its grays from `foreground` and `background`. To re-skin a deck for a client, replace the palette and point the roles at the new names. If you rename palette colors, update `twill_palettes` in `twill.R` to match.
 
 ## Slide types
 
@@ -163,7 +169,7 @@ Plots are separate. R draws plot text with a font installed on the machine that 
 
 ## Plots and tables in R
 
-`source("R/twill.R")` in the setup chunk gives you:
+`source("twill.R")` in the setup chunk gives you:
 
 | Function | What it does |
 |---|---|
@@ -190,11 +196,11 @@ Twill is one module of a small publishing system. Each module does one job and i
 | Brand | Colors, fonts | `_brand.yml` |
 | [Tweed](https://github.com/LarryVincent/tweed) | Long-form HTML reports | Quarto format extension |
 | Twill | Slide decks | Quarto format extension |
-| R helpers | Plot theme, palettes, tables | `R/twill.R` and `R/tweed.R` for now |
+| R helpers | Plot theme, palettes, tables | `twill.R` here and `R/tweed.R` in Tweed, for now |
 
 ## Roadmap
 
-- **R package.** `R/twill.R` and `R/tweed.R` overlap. They will merge into one R package, so the plot and table specifications install once and update everywhere.
+- **R package.** `twill.R` and Tweed's `R/tweed.R` overlap. They will merge into one R package, so the plot and table specifications install once and update everywhere.
 - **Plot templates.** The recurring survey charts (Likert bars, stacked bars, ranked bars) will ship in that package.
 - **Access gate.** Password-protected decks will be a separate Quarto extension. Twill decks need no authentication.
 

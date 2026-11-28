@@ -1,7 +1,8 @@
 /* =============================================================================
    Deck-specific styles
    -----------------------------------------------------------------------------
-   Loaded after the house theme (_extensions/twill/twill.scss). Put rules here
+   Loaded after the house theme (twill.scss, in the Twill extension) because
+   the deck's front matter lists it:  theme: [deck.scss].  Put rules here
    that belong to this deck only: a one-off layout, a legend for one chart, a
    class named after something in this study. Anything you'd want in every
    deck belongs in the house theme instead.

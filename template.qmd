@@ -18,9 +18,10 @@ title-logo: images/logo-placeholder.svg
 brand: _brand.yml
 format:
   twill-revealjs:
-    # The house theme plus this deck's own rules (deck.scss).
-    # Delete deck.scss from the list if you don't need it.
-    theme: [default, brand, _extensions/twill/twill.scss, deck.scss]
+    # This deck's own styles, added on top of the house theme. Twill supplies
+    # the rest of the theme list, so name only deck.scss here. Delete this
+    # line if you don't need deck.scss.
+    theme: [deck.scss]
     output-file: index.html
 # Fonts and icons from your own accounts. Uncomment and fill in to use an
 # Adobe Fonts face in place of the _brand.yml sans-serif, and to load a Font
@@ -35,10 +36,10 @@ format:
 library(tidyverse)
 library(scales)
 
-# twill.R sits in the R folder beside this deck. A path in a Quarto chunk is
-# relative to the .qmd, so this works wherever the deck folder lives in your
-# project. Don't wrap it in here(): here() points at the project root.
-source("R/twill.R")
+# twill.R sits beside this deck. A path in a Quarto chunk is relative to the
+# .qmd, so this works wherever the deck folder lives in your project. Don't
+# wrap it in here(): here() points at the project root.
+source("twill.R")
 
 # Plot text uses Aktiv Grotesk, which must be activated on this machine.
 # Without it, uncomment the next line to use the system sans-serif.
