@@ -339,7 +339,7 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
 // A statement slide is one large sentence on a dark field. Use it to open a
 // section with its question or to land a finding.
 //
-//   ## How much does reputation matter? {.statement}
+//   ## What do customers want next? {.statement}
 //   ## A longer sentence that needs to step down a size {.statement-sm}
 //   ## A sentence with a supporting paragraph under it {.statement-xs}
 //
@@ -417,7 +417,7 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
 // the slide title and the chart.
 //
 //   ::: {.keyline}
-//   Only 39% of respondents agree that ...
+//   Four in ten respondents say ...
 //   :::
 //
 // .keyline holds the text to 60% of the slide so it reads as a paragraph;
@@ -442,7 +442,7 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
 // and sources.
 //
 //   ::: {.mousetype}
-//   Base: all respondents (n = 46). Q12.
+//   Base: all respondents (n = 250). Q12.
 //   :::
 //
 // Sizes: .mousetype-sm, .mousetype, .mousetype-lg.
@@ -525,10 +525,10 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
 // The opening quote mark is drawn by CSS.
 //
 //   ::: {.pull-quote}
-//   Product is good and solves its purpose.
+//   The first year was easy. The renewal was not.
 //
 //   [Customer]{.quote-name}
-//   [Banking]{.quote-role}
+//   [Retail]{.quote-role}
 //   :::
 .reveal .pull-quote {
   position: relative;
@@ -739,8 +739,8 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
 // Stat: a large figure with a short label, usually inside a tile.
 //
 //   ::: {.tile}
-//   [58%]{.stat-value}
-//   [are skeptical but persuadable]{.stat-label}
+//   [41%]{.stat-value}
+//   [would switch for a lower price]{.stat-label}
 //   :::
 .reveal .stat-value {
   display: block;
@@ -798,7 +798,7 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
 // beside the text it supports.
 //
 //   ::: {.margin-ref}
-//   ^1^ Zablah, Brown, & Donthu (2010).
+//   ^1^ Author & Author (2010).
 //   :::
 .reveal .margin-ref {
   position: absolute;
