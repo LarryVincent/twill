@@ -1,0 +1,11 @@
+/.quarto/
+*_cache/
+*_files/
+.Rproj.user/
+.Rhistory
+.RData
+.DS_Store
+_quarto_internal_scss_error.scss
+# Rendered output of the starter deck
+/template.html
+/index.html

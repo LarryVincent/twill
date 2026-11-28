@@ -1,0 +1,21 @@
+title: Twill
+author: Laurence Vincent
+version: 0.1.0
+quarto-required: ">=1.6.0"
+contributes:
+  formats:
+    revealjs:
+      # default  Quarto's base revealjs theme
+      # brand    colors and fonts from _brand.yml next to the deck
+      # twill    the house design
+      theme: [default, brand, twill.scss]
+      template-partials:
+        - title-slide.html
+      filters:
+        - twill.lua
+      margin: 0.06
+      slide-number: true
+      execute:
+        echo: false
+        warning: false
+        message: false

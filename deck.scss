@@ -1,0 +1,29 @@
+/* =============================================================================
+   Deck-specific styles
+   -----------------------------------------------------------------------------
+   Loaded after the house theme (_extensions/twill/twill.scss). Put rules here
+   that belong to this deck only: a one-off layout, a legend for one chart, a
+   class named after something in this study. Anything you'd want in every
+   deck belongs in the house theme instead.
+
+   Colors: use the brand roles, not hex codes, so the deck follows _brand.yml.
+     $twill-ink, $twill-bg, $twill-dark, $twill-light, $twill-accent,
+     $twill-muted, $twill-rule, $twill-faint
+   and any palette color as $brand-<name>, for example $brand-plum.
+   ============================================================================= */
+
+/*-- scss:defaults --*/
+
+// Override a house variable for this deck only, for example:
+// $twill-font-size: 26px;
+// $twill-title-gutter: 200px;
+
+
+/*-- scss:rules --*/
+
+// Example: a compact legend beside one chart.
+// .segment-legend {
+//   padding-left: 24px;
+//   border-left: 1px solid $twill-rule;
+//   font-size: 0.8rem;
+// }
