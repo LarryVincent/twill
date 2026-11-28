@@ -11,6 +11,8 @@
      $twill-ink, $twill-bg, $twill-dark, $twill-light, $twill-accent,
      $twill-muted, $twill-rule, $twill-faint
    and any palette color as $brand-<name>, for example $brand-plum.
+   These color variables exist only in the scss:rules section below. In
+   scss:defaults, use a hex code.
    ============================================================================= */
 
 /*-- scss:defaults --*/
