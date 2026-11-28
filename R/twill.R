@@ -153,7 +153,7 @@ scale_color_twill_c <- function(palette = "sequential", reverse = FALSE, ...) {
 # Highlight one category and mute the rest: a named vector for
 # scale_fill_manual(values = ...).
 #
-#   scale_fill_manual(values = twill_highlight(df$brand, "Citrix"))
+#   scale_fill_manual(values = twill_highlight(df$brand, "Acme"))
 twill_highlight <- function(categories, highlight,
                             color = "red", base = "plum") {
   categories <- unique(as.character(categories))
@@ -222,7 +222,7 @@ theme_set(theme_twill())
 # right-aligned (override with `align`, e.g. "llrr"). The monospace face and
 # font size come from _extensions/twill/twill.scss (section 12).
 #
-#   twill_table(df, width = 0.8, notes = "Base: all respondents (n = 46).")
+#   twill_table(df, width = 0.8, notes = "Base: all respondents (n = 250).")
 #
 #   width     share of the slide width, 0 to 1
 #   caption   a title above the table (optional)

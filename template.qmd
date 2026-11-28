@@ -43,7 +43,7 @@ source(here("R/twill.R"))
 ## A slide title states the finding
 
 ::: {.w-75}
-Every `##` heading starts a slide and carries a short rule above it. Write the title as the finding, not the topic: "Nearly half of customers are a flight risk," not "Retention."
+Every `##` heading starts a slide and carries a short rule above it. Write the title as the finding, not the topic: "Four in ten customers would switch for a lower price," not "Pricing."
 
 Body text is held to three quarters of the slide with `.w-75`. Use `.w-66` or `.w-50` for a narrower measure.
 :::
@@ -138,10 +138,10 @@ mpg |>
 ## A pull quote lets a respondent speak
 
 ::: {.pull-quote}
-The product is good and it does its job. The company changes too much, and that makes us question whether to keep working with them.
+The first year was easy. The team knew our business and answered the phone. The renewal was the first time we felt like an account number.
 
 [Customer]{.quote-name}
-[Banking]{.quote-role}
+[Retail]{.quote-role}
 :::
 
 ## A split quote sets two views against each other
@@ -152,19 +152,19 @@ The product is good and it does its job. The company changes too much, and that 
 ::: {.column width="50%"}
 ### The good
 
-[They represent our history and our future.]{.quote-text}
+[They understand where our industry is going.]{.quote-text}
 
 [Customer]{.quote-name}
-[Information Technology]{.quote-role}
+[Manufacturing]{.quote-role}
 :::
 
 ::: {.column width="50%"}
 ### The not so good
 
-[They used to be the market leader. Now they are becoming less relevant.]{.quote-text}
+[The roadmap is different every time we meet.]{.quote-text}
 
 [Customer]{.quote-name}
-[Information Technology]{.quote-role}
+[Manufacturing]{.quote-role}
 :::
 
 ::::
@@ -173,9 +173,9 @@ The product is good and it does its job. The company changes too much, and that 
 ## Quote columns show a range of voices
 
 ::: {.quote-columns}
-- Reliable, and deeply embedded in how we work.
-- Expensive for what we get now compared with five years ago.
-- I can never reach the same account rep twice.
+- Easy to work with from the first call.
+- The pricing is hard to explain to my finance team.
+- I would like one point of contact.
 :::
 
 ::: {.mousetype-sm}
@@ -208,18 +208,18 @@ Use `.tiles-2` through `.tiles-6`.
 
 :::: {.tiles-3 .centered}
 ::: {.tile}
-[~9 in 10]{.stat-value}
-[say the product remains important to their business]{.stat-label}
+[3 in 4]{.stat-value}
+[use the product every week]{.stat-label}
 :::
 
 ::: {.tile}
-[58%]{.stat-value}
-[are skeptical but persuadable]{.stat-label}
+[41%]{.stat-value}
+[would switch for a lower price]{.stat-label}
 :::
 
 ::: {.tile}
-[22%]{.stat-value}
-[are advocates who would recommend without prompting]{.stat-label}
+[17%]{.stat-value}
+[have recommended it to a colleague]{.stat-label}
 :::
 ::::
 

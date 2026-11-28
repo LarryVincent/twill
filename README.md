@@ -103,7 +103,7 @@ Every slide title carries a short rule above it. The rule is dark on light slide
 | Quote columns | Several short serif quotes side by side | `::: {.quote-columns}` around a bulleted list |
 | Quote list | Short serif quotes stacked, each with a pilcrow | `::: {.quote-list}` around a bulleted list |
 | Tiles | Two to six equal columns | `:::: {.tiles-3}` with `::: {.tile}` children; add `.ruled` or `.centered` |
-| Stat | A large figure with a short label | `[58%]{.stat-value}` and `[label]{.stat-label}` |
+| Stat | A large figure with a short label | `[41%]{.stat-value}` and `[label]{.stat-label}` |
 | Box | A rounded, outlined panel | `::: {.box}`; add `.white` for a white fill |
 | Margin reference | A citation in the right margin of the slide | `::: {.margin-ref}` |
 | Icon bullets | A list with an icon for each bullet | `<ul class="fa-ul">`; needs a Font Awesome kit |
