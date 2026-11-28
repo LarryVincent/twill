@@ -153,6 +153,16 @@ $twill-muted: mix($twill-ink, $twill-bg, 55%) !default;   // mousetype, roles
 $twill-rule: mix($twill-ink, $twill-bg, 30%) !default;    // hairlines
 $twill-faint: mix($twill-ink, $twill-bg, 12%) !default;   // quote marks, fills
 
+// The border of .boxed tiles (section 10). It follows the accent color. To
+// change it for one deck, do either of these in deck.scss:
+//
+//   in scss:defaults, with a hex code (brand names are not defined yet there):
+//       $twill-tile-border: #DBA940;
+//
+//   in scss:rules, with a brand color name:
+//       .reveal [class*="tiles-"].boxed > .tile { border-color: $brand-honey; }
+$twill-tile-border: $twill-accent !default;
+
 // The same grays for dark slides.
 $twill-muted-on-dark: mix($twill-light, $twill-dark, 60%) !default;
 $twill-rule-on-dark: mix($twill-light, $twill-dark, 35%) !default;
@@ -712,13 +722,20 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
 //   :::
 //   ::::
 //
+// Tiles in a row are always the same height: the row stretches every tile to
+// match the tallest one, so borders and bottom rules line up even when the
+// text in each tile runs to a different number of lines.
+//
 // Modifiers, added to the .tiles-N container:
 //   .ruled      a heavy rule above and a hairline below each tile
+//   .boxed      a thin rounded border around each tile
 //   .centered   center the content of each tile
+//
+//   :::: {.tiles-3 .boxed .centered}
 @for $n from 2 through 6 {
   .reveal .tiles-#{$n} {
     display: flex;
-    align-items: flex-start;
+    align-items: stretch;
     column-gap: $twill-gap;
 
     > .tile {
@@ -732,6 +749,16 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
   padding: 10px 0 40px 0;
   border-top: 2px solid $twill-ink;
   border-bottom: 1px solid $twill-rule;
+}
+
+// The border color is $twill-tile-border (section 2), which follows the
+// brand's `primary` color unless a deck overrides it. box-sizing keeps the
+// padding and border inside each tile's share of the row.
+.reveal [class*="tiles-"].boxed > .tile {
+  box-sizing: border-box;
+  padding: 2em 1em;
+  border: 1px solid $twill-tile-border;
+  border-radius: 6px;
 }
 
 .reveal [class*="tiles-"].centered > .tile {

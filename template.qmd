@@ -212,7 +212,7 @@ Use `.tiles-2` through `.tiles-6`.
 
 ## Stats make a number the headline
 
-:::: {.tiles-3 .centered}
+:::: {.tiles-3 .centered .boxed}
 ::: {.tile}
 [3 in 4]{.stat-value}
 [use the product every week]{.stat-label}
