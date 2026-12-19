@@ -1,5 +1,5 @@
 # =============================================================================
-# Twill: house style for R output: colors, palettes, ggplot theme, and tables
+# Twill: R setup for a deck: chart defaults, tables, and drawing helpers
 # -----------------------------------------------------------------------------
 # Source this file in a deck's setup chunk:
 #
@@ -8,39 +8,155 @@
 # Inside a Quarto chunk, paths are relative to the .qmd, so this finds the
 # copy that sits beside the deck. That holds wherever the deck folder lives
 # in a larger project (for example root/reports/my-deck/). Do not wrap the
-# path in here(): here() points at the project root, not at the deck.
+# path in here(): here() points at the project root.
 #
-# It reads _brand.yml so plots and tables use the same colors as the slides
-# (see "Colors" below for how it finds the file). Running it also sets the
-# default ggplot theme.
+# Charts and tables are styled by the maison package. This file holds no
+# theme and no palette of its own. It sets maison up once for slides, so a
+# deck needs no `knitr:` block in its front matter and no theme call in its
+# chunks:
+#
+#   charts   theme_maison() in Newsreader on a transparent background, drawn
+#            with the ragg device at 200 dpi. One inch of figure is 96 px of
+#            slide, so a 10 in figure fills the 960 px text column.
+#   tables   every tinytable gets the house alignment (first column left, the
+#            rest right). The faces, sizes and rules come from twill.scss.
 #
 # What it gives you:
-#   brand_color()                      one or more brand colors by name
-#   twill_pal()                        a palette as a vector of hex codes
-#   scale_fill_twill(), scale_color_twill()        discrete scales
-#   scale_fill_twill_c(), scale_color_twill_c()    continuous scales
-#   theme_twill()                      the plot theme (light or dark slides)
-#   twill_table()                      the house data table
+#   twill_px()         a size in slide pixels, for geom_text(size = )
+#   twill_canvas()     scales for drawing a chart in slide pixels
+#   twill_words()      marks a tinytable as a table of words (Newsreader)
+#   twill_table()      tt() with a width, caption, notes and alignment
+#   brand_color()      one or more _brand.yml palette colors by name
+#   brand_role()       a _brand.yml color role as a hex code
 #
-# Requires: ggplot2, tinytable, yaml, stringr
-# Recommended: hrbrthemes (the plot theme falls back to theme_minimal without it)
+# Requires: ggplot2, tinytable, maison, yaml
 #
-# This file overlaps with R/tweed.R in the Tweed report format. Both will move
-# into one R package; until then, keep shared changes in step by hand.
+# To change a default for one deck, set an option BEFORE sourcing this file:
+#   options(twill.font_size = 22)                   # match $twill-font-size
+#   options(twill.base_family = "Hanken Grotesk")   # chart text face
+#   options(twill.base_size = 16)                   # axis text size, in pt
+#   options(twill.dpi = 300)
 # =============================================================================
 
 library(ggplot2)
 library(tinytable)
+library(maison)
 
 # `%||%` is built into R 4.4+; define it for older versions.
 if (!exists("%||%", baseenv())) `%||%` <- function(x, y) if (is.null(x)) y else x
 
 
 # -----------------------------------------------------------------------------
+# Chart defaults
+# -----------------------------------------------------------------------------
+# Charts are set in the serif, like the slide around them. The sans-serif
+# (Hanken Grotesk) is used only for caps legends and facet labels, the same
+# job it has on the slides.
+#
+# Sizes: a figure is shown at 96 slide pixels to the inch, so 1 pt of chart
+# text is 1.333 px on the slide. Chart text follows the deck's base size, the
+# same number as $twill-font-size in twill.scss. If a deck changes one, it
+# should change the other:
+#
+#   options(twill.font_size = 22)    # before source("twill.R")
+
+twill_font_size <- getOption("twill.font_size", 20)
+
+# The type scale for charts, in slide pixels. These are the same multiples of
+# the base size that twill.scss uses for the matching text on the slide.
+twill_type <- list(
+  body  = twill_font_size,             # row labels and figures in a ledger
+  chart = twill_font_size * 0.8636,    # axis and category labels
+  value = twill_font_size * 0.7727,    # figures printed on a bar
+  note  = twill_font_size * 0.6818,    # small italic labels under a bar
+  caps  = twill_font_size * 0.5455     # caps legends and panel labels
+)
+
+twill_serif <- getOption("twill.base_family", "Newsreader")
+twill_sans <- "Hanken Grotesk"
+# In points: the `chart` size above.
+twill_base_size <- getOption("twill.base_size", twill_type$chart * 0.75)
+
+# theme_maison() with the slide defaults. Pass any theme_maison() argument to
+# vary one chart: twill_theme(grid = FALSE), twill_theme(dark = TRUE).
+twill_theme <- function(base_family = twill_serif, base_size = twill_base_size,
+                        background = "transparent", ...) {
+  theme_maison(
+    base_family = base_family,
+    base_size = base_size,
+    background = background,
+    ...
+  )
+}
+
+theme_set(twill_theme())
+
+# Text drawn by geom_text() and geom_label() takes the same face.
+update_geom_defaults("text", list(family = twill_serif))
+update_geom_defaults("label", list(family = twill_serif))
+
+# The device and resolution, set once for every chunk that follows. A deck
+# sets only the size of each figure (fig-width, fig-height, in inches).
+if (isTRUE(getOption("knitr.in.progress"))) {
+  knitr::opts_chunk$set(
+    dev = "ragg_png",
+    dpi = getOption("twill.dpi", 200),
+    dev.args = list(bg = "transparent")
+  )
+}
+
+
+# -----------------------------------------------------------------------------
+# Drawing in slide pixels
+# -----------------------------------------------------------------------------
+# A chart that has to line up with the slide (a ledger, a row of bars under
+# caps labels) is easiest to draw in the slide's own pixels: x runs left to
+# right, y runs top to bottom, and every size is the px value from the
+# design. Give the chunk the same size in inches (px / 96) and show it at
+# that many pixels:
+#
+#   #| fig-width: 9.375      # 900 / 96
+#   #| fig-height: 2.625     # 252 / 96
+#   #| out-width: "900px"
+#
+#   ggplot(df) +
+#     geom_text(aes(x = 0, y = y, label = name), hjust = 0,
+#               size = twill_px(twill_type$body)) +
+#     twill_canvas(900, 252)
+
+# A text size in slide pixels, for the `size` of geom_text() and annotate().
+twill_px <- function(px) px * 0.75 / .pt
+
+# Scales and an empty theme for a chart `width` x `height` slide pixels.
+twill_canvas <- function(width, height) {
+  list(
+    scale_x_continuous(limits = c(0, width), expand = expansion(0)),
+    scale_y_reverse(limits = c(height, 0), expand = expansion(0)),
+    coord_cartesian(clip = "off"),
+    theme_void(),
+    theme(plot.margin = margin(0, 0, 0, 0))
+  )
+}
+
+# A caps label, as on the slides: Hanken Grotesk bold, 12 px, widely spaced.
+# ggplot cannot track letters, so thin spaces are put between them instead.
+# Use it for legends and panel labels:
+#
+#   geom_text(aes(x, y, label = twill_caps(name)), family = twill_sans,
+#             fontface = "bold", size = twill_px(twill_type$caps))
+twill_caps <- function(x) {
+  toupper(x) |>
+    strsplit("") |>
+    vapply(\(chars) paste(chars, collapse = "\u200a"), character(1))
+}
+
+
+# -----------------------------------------------------------------------------
 # Colors
 # -----------------------------------------------------------------------------
-# One source of truth: _brand.yml. Add or change a color there, and the slides
-# (SCSS) and the plots (R) both pick it up.
+# brand_color() reads the deck's _brand.yml, so a chart can name a color the
+# same way the slides do. The maison palette (maison_colors) holds the house
+# colors; brand_color() is for a deck whose _brand.yml differs from it.
 #
 # FINDING _brand.yml
 # A deck usually lives in a subfolder of a project (root/reports/my-deck/), so
@@ -119,7 +235,7 @@ brand_color <- function(name) {
 
 # A brand ROLE (background, foreground, dark, light, primary, ...) as a hex
 # code. In _brand.yml a role is either a palette name or a hex code; this
-# resolves both. Used by the theme so plots follow the same roles as the SCSS.
+# resolves both.
 brand_role <- function(role) {
   value <- twill_brand$color[[role]]
   if (is.null(value)) stop("_brand.yml has no color role: ", role)
@@ -128,188 +244,57 @@ brand_role <- function(role) {
 
 
 # -----------------------------------------------------------------------------
-# Palettes
-# -----------------------------------------------------------------------------
-# Each palette is a short list of anchor colors, by brand name. twill_pal()
-# returns the anchors themselves or, when you ask for a different number of
-# colors, a smooth ramp through them.
-#
-#   categorical  Unordered groups. Red highlights, plum carries, honey is a
-#                third accent. Use the colors in order; do not ramp.
-#   sequential   Low to high: background through the plums to near-black.
-#   diverging    Two poles around the background color: charcoal vs. red.
-#   likert       Agreement scales: rust (disagree), sand (neutral), green
-#                (agree). Five hand-picked steps, so a 5-point scale gets
-#                them exactly; other lengths are ramped.
-#
-# A project with a different _brand.yml palette edits the names here.
-
-twill_palettes <- list(
-  categorical = c("red", "plum", "mauve", "honey", "charcoal"),
-  sequential  = c("warm-white", "mauve", "plum", "charcoal"),
-  diverging   = c("charcoal", "plum", "warm-white", "red"),
-  likert      = c("rust", "rust-light", "sand", "green-light", "green")
-)
-
-# twill_pal("likert", 5) returns five colors from rust to green.
-# twill_pal("categorical") returns the five categorical colors.
-#
-#   n          how many colors. NULL returns the anchors as they are.
-#   reverse    TRUE flips the order.
-twill_pal <- function(palette = "categorical", n = NULL, reverse = FALSE) {
-  if (!palette %in% names(twill_palettes)) {
-    stop(
-      "Unknown palette: ", palette,
-      ". Choose one of: ", paste(names(twill_palettes), collapse = ", ")
-    )
-  }
-  anchors <- brand_color(twill_palettes[[palette]])
-
-  colors <- if (is.null(n) || n == length(anchors)) {
-    anchors
-  } else if (palette == "categorical") {
-    if (n > length(anchors)) {
-      stop("The categorical palette has ", length(anchors), " colors; ", n, " were requested.")
-    }
-    anchors[seq_len(n)]
-  } else {
-    grDevices::colorRampPalette(anchors)(n)
-  }
-
-  if (reverse) rev(colors) else colors
-}
-
-# Discrete scales. `palette` is any name in twill_palettes; ramped palettes
-# stretch to the number of groups in the data.
-#
-#   ggplot(df, aes(x, y, fill = segment)) + geom_col() + scale_fill_twill()
-#   ... + scale_fill_twill("likert")       # for a 5-point agreement scale
-scale_fill_twill <- function(palette = "categorical", reverse = FALSE, ...) {
-  twill_discrete_scale("fill", palette, reverse, ...)
-}
-
-scale_color_twill <- function(palette = "categorical", reverse = FALSE, ...) {
-  twill_discrete_scale("colour", palette, reverse, ...)
-}
-
-# The shared builder behind the two discrete scales. ggplot2 before 3.5.0
-# requires a `scale_name` argument that later versions deprecate, so it is
-# passed only where it is needed.
-twill_discrete_scale <- function(aesthetic, palette, reverse, ...) {
-  args <- list(
-    aesthetics = aesthetic,
-    palette = function(n) twill_pal(palette, n, reverse),
-    ...
-  )
-  if (utils::packageVersion("ggplot2") < "3.5.0") args$scale_name <- "twill"
-  do.call(discrete_scale, args)
-}
-
-# Continuous scales (heatmaps, gradients).
-#
-#   ... + scale_fill_twill_c()               # sequential
-#   ... + scale_fill_twill_c("diverging")    # centered on the background color
-scale_fill_twill_c <- function(palette = "sequential", reverse = FALSE, ...) {
-  scale_fill_gradientn(colours = twill_pal(palette, reverse = reverse), ...)
-}
-
-scale_color_twill_c <- function(palette = "sequential", reverse = FALSE, ...) {
-  scale_color_gradientn(colours = twill_pal(palette, reverse = reverse), ...)
-}
-
-# Highlight one category and mute the rest: a named vector for
-# scale_fill_manual(values = ...).
-#
-#   scale_fill_manual(values = twill_highlight(df$brand, "Acme"))
-twill_highlight <- function(categories, highlight,
-                            color = "red", base = "plum") {
-  categories <- unique(as.character(categories))
-  values <- stats::setNames(rep(brand_color(base), length(categories)), categories)
-  values[highlight] <- brand_color(color)
-  values
-}
-
-
-# -----------------------------------------------------------------------------
-# ggplot theme
-# -----------------------------------------------------------------------------
-# hrbrthemes::theme_ipsum in the house sans-serif, with the plot background
-# matched to the slide so a chart sits on the slide without a visible box.
-#
-#   theme_twill()              for light slides (the default, set below)
-#   theme_twill(dark = TRUE)   for charts on statement, dark, or title slides
-#
-# Conventions used with it in the decks:
-#   - the slide title states the finding; the plot title names the measure
-#   - one highlight color per chart (red); everything else in the plums
-#   - colors from brand_color() and twill_pal(); no pie charts
-#
-# Aktiv Grotesk is an Adobe font: it must be activated on the machine that
-# renders the deck. Pass base_family = "sans" to use the system font.
-
-theme_twill <- function(base_family = "Aktiv Grotesk", dark = FALSE, ...) {
-  base <- if (requireNamespace("hrbrthemes", quietly = TRUE)) {
-    hrbrthemes::theme_ipsum(base_family = base_family, ...)
-  } else {
-    warning("hrbrthemes is not installed; using theme_minimal() instead.")
-    theme_minimal(base_family = base_family, ...)
-  }
-
-  background <- brand_role(if (dark) "dark" else "background")
-  text <- brand_role(if (dark) "light" else "foreground")
-  # Grid lines: the text color mixed most of the way into the background.
-  grid <- grDevices::colorRampPalette(c(background, text))(10)[if (dark) 3 else 2]
-
-  base +
-    theme(
-      plot.background = element_rect(fill = background, colour = NA),
-      panel.background = element_rect(fill = background, colour = NA),
-      legend.background = element_rect(fill = background, colour = NA),
-      legend.key = element_rect(fill = background, colour = NA),
-      text = element_text(colour = text),
-      axis.text = element_text(colour = text),
-      panel.grid.major = element_line(colour = grid),
-      panel.grid.minor = element_blank(),
-      plot.title.position = "plot",
-      plot.title = element_text(size = 14, margin = margin(b = 8, unit = "pt")),
-      plot.subtitle = element_text(size = 10),
-      # A little room on the right so the last axis label is not clipped.
-      plot.margin = margin(4, 12, 4, 0, unit = "pt")
-    )
-}
-
-theme_set(theme_twill())
-
-
-# -----------------------------------------------------------------------------
 # Tables
 # -----------------------------------------------------------------------------
-# The house table: hairline rules between rows, a heavier rule under the last
-# row, bold column headers, and the first column left-aligned with the rest
-# right-aligned (override with `align`, e.g. "llrr"). The monospace face and
-# font size come from twill.scss in the Twill extension (section 12).
+# Set a table by what the reader does with it, and never mix faces in one
+# table.
+#
+#   Data tables     The reader compares numbers down the columns. Set entirely
+#                   in IBM Plex Mono. This is the default: any tt() is one.
+#   Tables of words The reader reads across the rows (voice attributes, plans,
+#                   definitions). Set in Newsreader. Pipe the table through
+#                   twill_words(), or wrap the chunk in a `::: {.words}` div.
+#
+# The faces, sizes and rules are drawn by twill.scss (section 12), not here,
+# so a table follows the deck's type scale. This file only sets the
+# alignment: first column left, the rest right for a data table; every
+# column left for a table of words.
+
+# The theme tinytable applies to every tt() in the deck.
+twill_tt_theme <- function(x, ...) {
+  k <- ncol(x)
+  x <- style_tt(x, i = 0:nrow(x), j = 1, align = "l")
+  if (k > 1) x <- style_tt(x, i = 0:nrow(x), j = 2:k, align = "r")
+  x
+}
+
+options(tinytable_tt_theme = twill_tt_theme)
+
+# Mark a table as a table of words: Newsreader, every column left-aligned.
+#
+#   tt(voice) |> twill_words()
+#
+#   stub   TRUE sets the first column as caps labels, for a table whose rows
+#          are each named by one or two words.
+twill_words <- function(x, stub = FALSE) {
+  class <- if (stub) "tinytable words stub" else "tinytable words"
+  x |>
+    theme_html(class = class) |>
+    style_tt(i = 0:nrow(x), j = seq_len(ncol(x)), align = "l")
+}
+
+# tt() with the usual arguments in one call.
 #
 #   twill_table(df, width = 0.8, notes = "Base: all respondents (n = 250).")
 #
-#   width     share of the slide width, 0 to 1
-#   caption   a title above the table (optional)
+#   width     share of the slide's text column, 0 to 1, or one share per column
+#   caption   a title above the table (optional). In a chunk with a `tbl-`
+#             label, use the chunk's tbl-cap instead so the table is numbered
 #   notes     a note below the table (optional)
 #   align     one letter per column: l, c, or r
-#   dark      TRUE for a table on a statement, dark, or title slide
 twill_table <- function(df, width = 1, caption = NULL, notes = NULL,
-                        align = NULL, dark = FALSE) {
-  n <- nrow(df)
-  align <- align %||% stringr::str_c("l", strrep("r", ncol(df) - 1))
-
-  strong <- brand_role(if (dark) "light" else "foreground")
-  background <- brand_role(if (dark) "dark" else "background")
-  hairline <- grDevices::colorRampPalette(c(background, strong))(10)[3]
-
-  df |>
-    tt(width = width, caption = caption, notes = notes) |>
-    style_tt(i = 1:n, line = "b", line_width = 0.05, line_color = hairline) |>
-    style_tt(i = n, line = "b", line_width = 0.15, line_color = strong) |>
-    style_tt(i = 0, line = "b", line_width = 0.05, line_color = strong) |>
-    style_tt(i = 0, bold = TRUE) |>
-    style_tt(i = 0:n, align = align)
+                        align = NULL) {
+  table <- tt(df, width = width, caption = caption, notes = notes)
+  if (!is.null(align)) table <- style_tt(table, i = 0:nrow(df), align = align)
+  table
 }

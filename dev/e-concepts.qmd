@@ -1,0 +1,549 @@
+---
+# Test deck: the direction-E concept slides, rebuilt with the Twill format so
+# the render can be compared against the design canvas. All data is made up.
+#
+# Each slide names the concept board it rebuilds in a comment under its
+# title. Charts are drawn in slide pixels (see "Drawing in slide pixels" in
+# twill.R) so they line up with the type around them.
+title: "Reputation Study No. 12"
+subtitle: "What keeps customers committed"
+client: "[Client]"
+date: "[Month Year]"
+context: "Work session"
+title-logo: images/Conclusive_logo_VintageBlack.png
+brand: ../_brand.yml
+format: twill-revealjs
+---
+
+```{r setup}
+library(dplyr)
+library(tidyr)
+library(forcats)
+library(stringr)
+
+# Chart and table defaults: maison theme, Newsreader, ragg, transparent
+# background. This deck sits one folder below twill.R.
+source("../twill.R")
+
+# maison colors, by hex.
+red <- maison_colors[["red"]]         # #C0292D
+plum <- maison_colors[["plum"]]       # #463752
+mauve <- maison_colors[["mauve"]]     # #7A6880
+ink <- maison_colors[["ink"]]         # #28282B
+muted <- "#655F6B"                    # secondary figures
+note <- "#4A4550"                     # small italic labels
+pale <- "#B8B6B7"                     # connectors, bars below average
+hairline <- "#EEEAE6"                 # row rules in a ledger
+
+# A caps label in a chart: Hanken Grotesk bold with letter spacing.
+caps_text <- function(mapping, data = NULL, ...) {
+  geom_text(
+    mapping, data = data, hjust = 0, family = twill_sans, fontface = "bold",
+    size = twill_px(twill_type$caps), colour = ink, ...
+  )
+}
+```
+
+# Section II<br>Performance — How much does reputation matter when customers decide to renew? {.divider}
+
+<!-- E-Section -->
+
+:::: {.fields}
+::: {.field}
+[05]{.label}
+
+Familiarity
+:::
+
+::: {.field}
+[06]{.label}
+
+Credibility
+:::
+
+::: {.field}
+[07]{.label}
+
+Commitment
+:::
+
+::: {.field}
+[08]{.label}
+
+Advocacy
+:::
+::::
+
+## Customers trust your competence,<br>but question your intentions.
+
+<!-- E-Finding -->
+
+::: {.keyline}
+Ability is not the problem: \[Client\] leads the benchmark on expertise and reliability. Intent is, trailing by 17 points on listening and acting in the customer’s interest.
+:::
+
+```{r}
+#| label: fig-trust
+#| fig-cap: "*Agreement with each statement, % top-two-box*"
+#| fig-width: 9.375
+#| fig-height: 2.625
+#| out-width: "900px"
+
+# A ledger, drawn in slide pixels: the chart is 900 px wide and 252 px tall
+# (the 9.375 x 2.625 in figure shown at 900 px). Labels sit at the left edge,
+# the scale runs from 240 to 800 px, the values are right-aligned at 900.
+# Each row is 46 px with a hairline under it and a rule above the first.
+trust <- tribble(
+  ~statement,              ~client, ~benchmark,
+  "Expertise",                  78,         71,
+  "Reliability",                74,         69,
+  "Transparency",               52,         63,
+  "Listens to customers",       41,         58,
+  "Acts in our interest",       38,         55
+) |>
+  mutate(
+    row = row_number(),
+    y = 22 + 46 * (row - 0.5),          # row center, px from the top
+    x_client = 240 + 5.6 * client,      # 0 to 100 onto 240 to 800 px
+    x_bench  = 240 + 5.6 * benchmark
+  )
+
+legend <- tibble(
+  x = c(245, 351), label = twill_caps(c("[Client]", "Benchmark")), colour = c(red, mauve)
+)
+
+ggplot(trust) +
+  # the rule above the first row and a hairline under every row
+  annotate("segment", x = 0, xend = 900, y = 22, yend = 22,
+           colour = ink, linewidth = twill_px(1)) +
+  geom_segment(aes(x = 0, xend = 900, y = y + 23, yend = y + 23),
+               colour = hairline, linewidth = twill_px(1)) +
+  geom_segment(aes(x = x_bench, xend = x_client, y = y, yend = y),
+               colour = pale, linewidth = twill_px(2)) +
+  geom_point(aes(x = x_bench, y = y), colour = mauve, size = 5.3) +
+  geom_point(aes(x = x_client, y = y), colour = red, size = 5.3) +
+  geom_text(aes(x = 0, y = y, label = statement), hjust = 0,
+            size = twill_px(twill_type$body), colour = ink) +
+  geom_text(aes(x = 856, y = y, label = client), hjust = 1,
+            size = twill_px(twill_type$body), colour = red) +
+  geom_text(aes(x = 900, y = y, label = paste("/", benchmark)), hjust = 1,
+            fontface = "italic", size = twill_px(twill_type$body), colour = muted) +
+  # legend: caps Hanken over the scale
+  geom_point(aes(x = x, y = 6), data = legend, colour = legend$colour, size = 3.2) +
+  caps_text(aes(x = x + 13, y = 6, label = label), data = legend) +
+  twill_canvas(900, 252)
+```
+
+::: {.source}
+All respondents, n = \[N\]. Illustrative data.
+:::
+
+## The drivers that matter most<br>are the ones that lag.
+
+<!-- J-Table-allmono: a data table, set entirely in IBM Plex Mono -->
+
+```{r}
+#| label: tbl-drivers
+#| tbl-cap: "*Commitment drivers, ranked by importance*"
+
+drivers <- tribble(
+  ~rank, ~driver,               ~importance, ~performance, ~benchmark,
+      1, "Roadmap clarity",            0.42,           38,         52,
+      2, "Responsiveness",             0.37,           44,         53,
+      3, "Pricing stability",          0.31,           31,         48,
+      4, "Product reliability",        0.28,           72,         66,
+      5, "Ease of integration",        0.19,           58,         56
+) |>
+  mutate(gap = performance - benchmark)
+
+drivers |>
+  transmute(
+    Rank = rank,
+    Driver = driver,
+    Importance = sprintf("%.2f", importance),
+    Performance = paste0(performance, "%"),
+    Benchmark = paste0(benchmark, "%"),
+    # A true minus sign, and a plus sign on the gains.
+    Gap = sprintf("%+d", gap) |> str_replace("-", "\u2212")
+  ) |>
+  tt() |>
+  style_tt(j = 2, align = "l") |>
+  style_tt(i = seq_len(nrow(drivers)), j = c(1, 5), color = muted) |>
+  style_tt(i = which(drivers$gap < 0), j = 6, color = red)
+```
+
+::: {.source}
+Importance is derived from intent to renew. Performance is % top-two-box. Illustrative data.
+:::
+
+##
+
+<!-- E-Quote -->
+
+::: {.pull-quote}
+“They’re a vendor, not a partner. Every renewal feels like a negotiation we have to win.”
+
+[IT director]{.quote-name}
+[Enterprise customer, detractor<br>One of \[N\] verbatims on partnership]{.quote-role}
+:::
+
+## Three numbers<br>to carry into the room.
+
+<!-- E-Numbers -->
+
+:::: {.fields}
+::: {.field}
+[Expertise]{.label}
+
+[78]{.stat-value}
+
+Top-two-box. Leads the benchmark by 7.
+:::
+
+::: {.field}
+[Acts in our interest]{.label}
+
+[38]{.stat-value .emphasize}
+
+Top-two-box. Trails the benchmark by 17.
+:::
+
+::: {.field}
+[Intent to renew]{.label}
+
+[64]{.stat-value}
+
+Definitely or probably will renew.
+:::
+::::
+
+::: {.source}
+All respondents, n = \[N\]. Illustrative data.
+:::
+
+## Almost half of customers<br>are a flight risk.
+
+<!-- F-Stacked -->
+
+```{r}
+#| label: fig-risk
+#| fig-cap: "*Three signals of flight risk, % of respondents*"
+#| fig-width: 10
+#| fig-height: !expr 275 / 96
+#| out-width: "960px"
+
+signals <- tribble(
+  ~signal,                          ~answer,           ~share, ~tone,
+  "Intent to renew",                "Definitely",          31, "held",
+  "Intent to renew",                "Probably",            24, "leaning",
+  "Intent to renew",                "Unsure",              27, "unsure",
+  "Intent to renew",                "Probably not",        12, "at risk",
+  "Intent to renew",                "Definitely not",       6, "leaving",
+  "Planned usage, next 12 months",  "Increase",            18, "held",
+  "Planned usage, next 12 months",  "Same",                37, "leaning",
+  "Planned usage, next 12 months",  "Decrease",            29, "at risk",
+  "Planned usage, next 12 months",  "Replace",             16, "leaving",
+  "Evaluates alternatives",         "Never",               22, "held",
+  "Evaluates alternatives",         "Every few years",     33, "leaning",
+  "Evaluates alternatives",         "Every year",          28, "at risk",
+  "Evaluates alternatives",         "Constantly",          17, "leaving"
+) |>
+  mutate(signal = fct_inorder(signal)) |>
+  group_by(signal) |>
+  mutate(start = cumsum(share) - share, end = start + share) |>
+  ungroup()
+
+# Plum for customers who are staying; red, in three strengths, for the share
+# at risk. `on` is the color of the figure printed on each fill.
+tones <- tribble(
+  ~tone,      ~fill,     ~on,
+  "held",     plum,      "#FFFFFF",
+  "leaning",  "#B3A6B8", ink,
+  "unsure",   "#F2C4C5", ink,
+  "at risk",  "#DB7A7C", "#FFFFFF",
+  "leaving",  red,       "#FFFFFF"
+)
+
+# Three stacked bars, drawn in slide pixels on a 960 px wide chart. Each
+# signal is a block: a caps label (16 px), 8 px, the bar, 4 px, a line of
+# answer labels (19 px). `bar` is the bar's height and `gap` the space
+# between blocks, so the same chart can be drawn tighter under a keyline.
+# The chart's height is 3 * (47 + bar) + 2 * gap.
+risk_chart <- function(bar = 30, gap = 22) {
+  block <- 16 + 8 + bar + 4 + 19
+  bars <- signals |>
+    left_join(tones, by = "tone") |>
+    mutate(
+      top = (as.integer(signal) - 1) * (block + gap),
+      bar_top = top + 24,
+      left = start * 9.6,                           # 0 to 100 onto 0 to 960 px
+      right = if_else(end == 100, 960, end * 9.6 - 2),   # 2 px between segments
+      last = end == 100
+    )
+
+  ggplot(bars) +
+    caps_text(aes(x = 0, y = top + 8, label = twill_caps(signal)),
+              data = distinct(bars, signal, top)) +
+    geom_rect(aes(xmin = left, xmax = right, ymin = bar_top, ymax = bar_top + bar,
+                  fill = fill)) +
+    geom_text(aes(x = left + 8, y = bar_top + bar / 2, label = share, colour = on),
+              hjust = 0, size = twill_px(twill_type$value)) +
+    # Answer labels start at their segment's left edge. The last one is set
+    # flush right instead, because its segment can be narrower than its label.
+    geom_text(aes(x = if_else(last, 960, left + 8), y = bar_top + bar + 14,
+                  label = answer, hjust = if_else(last, 1, 0)),
+              fontface = "italic", colour = note, size = twill_px(twill_type$note)) +
+    scale_fill_identity() +
+    scale_colour_identity() +
+    twill_canvas(960, 3 * block + 2 * gap)
+}
+
+risk_chart()
+```
+
+::: {.source}
+Red marks the share at risk. All respondents, n = \[N\]. Illustrative data.
+:::
+
+## Almost half of customers<br>are a flight risk.
+
+<!-- F-Stacked-keyline: the same chart, tighter, with a keyline above it -->
+
+::: {.keyline}
+Intent is only the first signal. Nearly as many plan to use less, and a third are already shopping, so the risk is wider than the renewal question suggests.
+:::
+
+```{r}
+#| label: fig-risk-keyline
+#| fig-cap: "*Three signals of flight risk, % of respondents*"
+#| fig-width: 10
+#| fig-height: !expr 253 / 96
+#| out-width: "960px"
+
+risk_chart(bar = 28, gap = 14)
+```
+
+::: {.source}
+Red marks the share at risk. All respondents, n = \[N\]. Illustrative data.
+:::
+
+## Each segment is held<br>by a different force.
+
+<!-- F-Multiples -->
+
+::: {.keyline}
+Advocates sit well above average on affective, normative and economic commitment. Hostages sit just as far below, held by force and habit. The Unanchored barely move from the average, and that is the finding: nothing strong holds them or pushes them away.
+:::
+
+```{r}
+#| label: fig-commitment
+#| fig-cap: "*Deviation from the average on five types of commitment, by segment*"
+#| fig-width: 10
+#| fig-height: !expr 230 / 96
+#| out-width: "960px"
+
+# Small multiples, drawn in slide pixels on a 960 x 230 px chart: a 150 px
+# column of row labels, then three panels 242 px wide with 28 px between.
+# Each row is 40 px with an 18 px bar; a panel's scale runs -14 to +14.
+panel_width <- (960 - 150 - 3 * 28) / 3
+
+commitment <- tribble(
+  ~type,        ~Advocates, ~Hostages, ~Unanchored,
+  "Affective",          11,       -10,           1,
+  "Normative",           9,        -7,          -1,
+  "Economic",            6,        -3,           0,
+  "Forced",             -8,        12,          -2,
+  "Habitual",           -4,         9,           1
+) |>
+  mutate(row_top = 30 + 40 * (row_number() - 1)) |>
+  pivot_longer(c(Advocates, Hostages, Unanchored),
+               names_to = "segment", values_to = "deviation") |>
+  mutate(
+    segment = fct_inorder(segment),
+    panel_left = 150 + 28 + (as.integer(segment) - 1) * (panel_width + 28),
+    zero = panel_left + panel_width / 2,
+    end = zero + deviation / 28 * panel_width
+  )
+
+ggplot(commitment) +
+  geom_text(aes(x = 0, y = row_top + 20, label = type), hjust = 0,
+            data = distinct(commitment, type, row_top),
+            size = twill_px(twill_type$chart), colour = ink) +
+  caps_text(aes(x = panel_left, y = 8, label = twill_caps(segment)),
+            data = distinct(commitment, segment, panel_left)) +
+  # Plum above the average, pale gray below it.
+  geom_rect(aes(xmin = pmin(zero, end), xmax = pmax(zero, end),
+                ymin = row_top + 11, ymax = row_top + 29,
+                fill = if_else(deviation >= 0, plum, pale))) +
+  geom_segment(aes(x = zero, xend = zero, y = 30, yend = 230),
+               data = distinct(commitment, zero),
+               colour = ink, linewidth = twill_px(1)) +
+  scale_fill_identity() +
+  twill_canvas(960, 230)
+```
+
+## Relevance is<br>highly polarized. {.wide}
+
+<!-- F-Split -->
+
+::::: {.split-quote}
+:::: {.columns}
+
+::: {.column width="50%"}
+### The good
+
+[“They represent our history and our future.”]{.quote-text}
+
+[Customer]{.quote-name}
+[Information technology]{.quote-role}
+:::
+
+::: {.column width="50%"}
+### The not so good
+
+[“They used to lead the market. Now they’re becoming less relevant.”]{.quote-text}
+
+[Customer]{.quote-name}
+[Information technology]{.quote-role}
+:::
+
+::::
+:::::
+
+## This is not<br>a messaging problem.
+
+<!-- F-Contrast -->
+
+::: {.keyline}
+Resist treating these findings as a campaign brief. In service relationships, reputation follows operational consistency, not communications.
+:::
+
+:::: {.tiles-2}
+::: {.tile .muted}
+[Not this]{.label}
+
+New messaging, repositioning or price concessions
+:::
+
+::: {.tile}
+[This]{.label}
+
+Operational changes customers can feel
+:::
+::::
+
+:::: {.fields .ruled}
+::: {.field}
+[Surprise and delight]{.label}
+
+Small gestures that show the account is watched
+:::
+
+::: {.field}
+[Keep support teams]{.label}
+
+Less turnover, so customers stop re-explaining
+:::
+
+::: {.field}
+[Compete on service]{.label}
+
+Make reliability the reason to stay
+:::
+::::
+
+::: {.source}
+Heskett, J. L., Jones, T. O., Loveman, G. W., Sasser, W. E., and Schlesinger, L. A. (2008). Putting the service-profit chain to work. *Harvard Business Review*, 86(7/8), 118–129.
+:::
+
+## Four values,<br>one standard. {.wide}
+
+<!-- F-Values -->
+
+:::: {.tiles-4 .ruled}
+::: {.tile}
+[Evidence]{.label}
+
+We show the proof people need before they decide.
+
+::: {.mousetype}
+Every claim rests on data our customers can check, and it arrives early enough to shape the decision.
+:::
+:::
+
+::: {.tile}
+[Customers first]{.label}
+
+We design around the person who has to live with the outcome.
+
+::: {.mousetype}
+Each step is built to take work off the people we serve and to make their next choice simpler.
+:::
+:::
+
+::: {.tile}
+[Keep learning]{.label}
+
+We get sharper with every project, and size becomes an advantage.
+
+::: {.mousetype}
+A large and growing record of past work teaches us to act sooner and to improve what we recommend.
+:::
+:::
+
+::: {.tile}
+[Shared purpose]{.label}
+
+We answer to a purpose larger than any one product.
+
+::: {.mousetype}
+Our work earns attention. Our people earn trust. We hold ourselves to the standard the company was founded on.
+:::
+:::
+::::
+
+## How the brand<br>sounds. {.dense .wide}
+
+<!-- F-TextTable: a table of words, set in Newsreader -->
+
+```{r}
+#| label: tbl-voice
+#| tbl-cap: "*Voice attributes*"
+
+voice <- tribble(
+  ~Attribute, ~`What it means`, ~Feels, ~`But not`,
+  "Level",
+  "Calm, even when the news is exciting. We write from beside the people we serve, never from above them.",
+  "Steady, cooperative, respectful",
+  "Passive, timid, unambitious",
+  "Purposeful",
+  "Urgent with a reason. Verbs are active and often imperative, with a rhythm that moves the reader forward.",
+  "Directed, energetic, ambitious",
+  "Dogmatic, frantic, narrow",
+  "Warm",
+  "We name worries and hopes plainly. Warmth comes from accuracy and care, not adjectives.",
+  "Kind, attentive, human",
+  "Sentimental, soft, vague",
+  "Exact",
+  "Every word earns its place. Claims are specific and sourced, and jargon is translated.",
+  "Clear, specific, confident",
+  "Stiff, cold, pedantic"
+)
+
+# A table of words: Newsreader, with the first column as caps labels.
+voice |>
+  tt(width = c(0.15, 0.49, 0.18, 0.18)) |>
+  twill_words(stub = TRUE) |>
+  style_tt(i = seq_len(nrow(voice)), j = 3:4, italic = TRUE) |>
+  style_tt(i = seq_len(nrow(voice)), j = 4, color = "#8A848F")
+```
+
+## Customers forgive a slow vendor. They don’t forgive an unpredictable one. {.statement}
+
+<!-- F-Statement, on white. Add .dark for a dark one. -->
+
+## End. {.fin}
+
+<!-- H-Closing-fin-mauve. Client decks close on "End." with no line or image.
+     A teaching deck closes on "Fin.", a line such as "To be continued, next
+     week." and the drawing (not in the repo: see dev/README.md). -->

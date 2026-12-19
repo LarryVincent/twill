@@ -45,17 +45,29 @@
    editing _brand.yml, not this file.
 
    FONTS
-   The sans-serif (slide text and titles) and the monospace (tables) come
-   from _brand.yml. The serif is named in $twill-serif below and must also be
-   in the _brand.yml font list so it loads. A deck can swap the sans or serif
+   Three faces, each with one job. The serif (Newsreader) sets nearly
+   everything: slide titles, keylines, body text, quotes, captions, tables of
+   words. It is the `base` and `headings` font in _brand.yml. The sans-serif
+   (Hanken Grotesk) sets only the small capital labels and the page number.
+   The monospace (IBM Plex Mono) sets data tables and code. The last two are
+   named in $twill-sans and $twill-mono below and must also be in the
+   _brand.yml font list so they load. A deck can swap the serif or the sans
    for an Adobe Fonts face with a `twill:` block in its front matter; see
    twill.lua.
 
-   UNITS
-   Sizes written in `em` scale with the slide's base size ($twill-font-size).
-   Sizes written in `rem` are fixed: in a revealjs deck 1rem is always 16px,
-   whatever the base size. Small text (keylines, mousetype, tables, quotes'
-   attributions) uses rem so it stays the same when the base size changes.
+   SIZES
+   The slide is 1280 x 720 (set in _extension.yml). Every size in this file
+   is a variable in section 1. Type sizes are multiples of one base size,
+   $twill-font-size, so changing that one number rescales the type. Edges,
+   gaps, and line weights are their own variables. No rule below section 1
+   should contain a bare px value for anything section 1 covers; a format
+   for a different room (a projector, say) can then be made by resetting
+   variables alone.
+
+   The slides scale to the window as a whole; nothing reflows at a narrow
+   width. A few older components (quote columns, quote list, text sizes)
+   still size their text in `rem`. In a revealjs deck 1rem is always 16px,
+   whatever the base size.
 
    SIZE MODIFIERS
    Components that come in more than one size share one suffix scale, as in
@@ -65,19 +77,20 @@
    CONTENTS
      1. Variables
      2. Brand roles and derived colors
-     3. Base typography
+     3. Base typography and the slide edges
      4. Title slide
-     5. Slide titles and the title rule
-     6. Statement, dark, and accent slides
+     5. Slide titles and the tick
+     6. Statement, dark, accent, wide, and dense slides
      7. Divider slides
-     8. Text components (keyline, mousetype, sizes, widths, emphasis)
+     8. Text components (keyline, fields, big numbers, mousetype, sizes,
+        widths, emphasis)
      9. Quotes
     10. Layout components (tiles, stats, bordered plot, box, margin reference)
     11. Lists
     12. Tables
     13. Figures and captions
-    14. Slide number
-    15. Small screens
+    14. Footer and page number
+    15. Closing slide
     16. Print
    ============================================================================= */
 
@@ -90,41 +103,230 @@
 // Every variable is !default, so a deck can override one in the scss:defaults
 // section of its own deck.scss:
 //
-//     $twill-title-gutter: 200px;
+//     $twill-font-size: 24px;
+//
+// The px values in the comments are what each variable works out to at a
+// base size of 22px, the size the design was drawn at, on the 1280 x 720
+// slide.
 
-// Base size of slide text. Quarto's own default is 40px, which suits bullet
-// slides; Twill decks carry charts and short paragraphs, so the base is small
-// and the statement slides are scaled up from it.
-$twill-font-size: 24px !default;
+// --- Type ---------------------------------------------------------------------
 
-// The serif face for keylines, dividers, and quotes. Add the family to the
-// font list in _brand.yml so it loads.
-$twill-serif: "Newsreader", Georgia, serif !default;
+// The base size. Body text and keylines are set at this size and every other
+// type size below is a multiple of it.
+$twill-font-size: 20px !default;
 
-// The short rule above every slide title.
-$twill-title-rule-width: 100px !default;
-$twill-title-rule-weight: 8px !default;
+// The sans-serif face for caps labels and the page number. Add the family to
+// the font list in _brand.yml so it loads. (The serif is the `base` font in
+// _brand.yml.)
+$twill-sans: "Hanken Grotesk" !default;
 
-// Space kept clear to the right of a slide title, so titles break into short
-// lines instead of running the full width of the slide.
-$twill-title-gutter: 350px !default;
+// Slide title (a `##` heading).
+$twill-headline-size: $twill-font-size * 2 !default;          // 44px
+$twill-headline-leading: 1.02 !default;
+$twill-headline-weight: 400 !default;
+$twill-headline-gap: $twill-font-size * 1.1 !default;        // 16px below it
 
-// Gap between columns in tile layouts.
-$twill-gap: 20px !default;
+// Keyline: the paragraph under the title.
+$twill-keyline-size: $twill-font-size !default;               // 22px
+$twill-keyline-leading: 1.4 !default;
+$twill-keyline-width: 780px !default;
+$twill-keyline-gap: $twill-font-size * 1.35 !default;         // 30px below it
 
-// Title slide measurements.
-$twill-title-inset: 50px !default;      // left edge of the title block
-$twill-title-top: 75px !default;        // space above the title
-$twill-title-meta-top: 180px !default;  // space between title and meta row
+// Caps labels: small, bold, widely spaced capitals in the sans-serif.
+$twill-label-size: $twill-font-size * 0.5455 !default;        // 12px
+$twill-label-weight: 700 !default;
+$twill-label-tracking: 0.14em !default;
 
-// Data tables.
-$twill-table-font-size: 0.85rem !default;
+// --- Slide edges --------------------------------------------------------------
 
-// The width at which layouts switch to their phone versions.
-$twill-breakpoint-sm: 768px !default;
+// Everything is flush left on one edge.
+$twill-edge-left: 160px !default;
+// Where text stops on the right.
+$twill-edge-right: 160px !default;
+// Top of the slide to the top of the tick.
+$twill-edge-top: 64px !default;
+// Space kept clear at the bottom for the footer.
+$twill-edge-bottom: 80px !default;
+
+// Extra space kept clear to the right of a slide title. Raise it to make
+// titles break into shorter lines.
+$twill-title-gutter: 0px !default;
+
+// --- The tick -----------------------------------------------------------------
+
+// The short colored bar above every slide title.
+$twill-tick-width: 48px !default;
+$twill-tick-weight: 3px !default;
+// Top of the tick to the top of the title.
+$twill-tick-offset: 24px !default;
+
+// --- Hairlines ----------------------------------------------------------------
+
+$twill-hairline-weight: 1px !default;
+
+// --- Footer -------------------------------------------------------------------
+
+// Bottom of the slide up to the footer hairline.
+$twill-footer-height: 58px !default;
+// Bottom of the slide up to the middle of the footer's line of text.
+$twill-footer-center: 36px !default;
+// Where the footer hairline and the page number stop on the right. The
+// footer lines up with the right edge of the text column (symmetrical 160px margins).
+$twill-footer-edge-right: 160px !default;
+// Height of a logo in the footer.
+$twill-footer-logo-height: 14px !default;
+// The web address in the footer.
+$twill-footer-url-size: $twill-font-size * 0.7273 !default;   // 16px
+// Room kept clear for the page number, right of the web address.
+$twill-footer-number-space: 64px !default;
+
+// --- Title slide --------------------------------------------------------------
+
+$twill-title-top: 96px !default;                  // slide top to the tick
+$twill-title-size: $twill-font-size * 2.182 !default;         // 48px
+$twill-title-fields-gap: 38px !default;           // title block to the columns
+$twill-title-field-width: 220px !default;         // one column
+$twill-title-field-size: $twill-font-size * 0.9545 !default;  // 21px
+$twill-title-field-leading: 1.3 !default;
+$twill-title-label-gap: 6px !default;             // label to the line under it
+$twill-title-rule-bottom: 110px !default;         // slide bottom to the hairline
+$twill-title-logo-bottom: 76px !default;          // slide bottom to the logo
+$twill-title-logo-height: 20px !default;
+$twill-title-wordmark-size: $twill-font-size * 0.8182 !default; // 18px
+
+// --- Components ---------------------------------------------------------------
+// The px values in the comments are for a base size of 22px, the size the
+// design was drawn at. At the default 20px each one is about 9% smaller.
+
+// The monospace face: data tables and code. Add the family to the font list
+// in _brand.yml so it loads.
+$twill-mono: "IBM Plex Mono" !default;
+
+// A slide with the class .wide runs its content out to the footer's right
+// edge instead of stopping at $twill-edge-right.
+// (No variable: it reuses $twill-footer-edge-right.)
+
+// Fields: columns of a caps label over an italic line.
+$twill-field-width: 300px !default;            // one column, up to three in a row
+$twill-field-width-narrow: 200px !default;     // one column, four or more in a row
+$twill-field-gutter: 30px !default;            // kept clear at the right of a column
+$twill-field-size: $twill-font-size * 0.9545 !default;        // 21px
+$twill-field-leading: 1.3 !default;
+$twill-field-label-gap: 6px !default;          // label to the line under it
+$twill-fields-top: 86px !default;              // slide title to the fields
+$twill-fields-bottom: 64px !default;           // fields to a source note
+$twill-fields-rule-top: 30px !default;         // space above the hairline of .fields.ruled
+$twill-fields-rule-gap: 26px !default;         // that hairline to the text
+$twill-divider-fields-gap: 60px !default;      // divider title to its fields
+
+// Big numbers (a .stat-value inside a field).
+$twill-number-size: $twill-font-size * 5.091 !default;        // 112px
+$twill-number-top: 4px !default;               // extra space above the number
+$twill-number-gap: 12px !default;              // number to the line under it
+
+// Attribution and notes: the italic lines under a quote or a caps label.
+$twill-attribution-size: $twill-font-size * 0.9091 !default;  // 20px
+$twill-attribution-leading: 1.15 !default;
+
+// Pull quote.
+$twill-quote-size: $twill-font-size * 2.182 !default;         // 48px
+$twill-quote-leading: 1.16 !default;
+$twill-quote-width: 940px !default;
+$twill-quote-top: 120px !default;              // slide top to the tick, on a quote slide
+$twill-quote-role-gap: 56px !default;          // quote to the caps role
+
+// Split quote.
+$twill-split-quote-size: $twill-font-size * 1.727 !default;   // 38px
+$twill-split-quote-top: 66px !default;         // slide title to the quotes
+$twill-split-quote-gap: 64px !default;         // between the two columns
+$twill-split-quote-label-gap: 14px !default;   // caps label to the quote
+$twill-split-quote-role-gap: 40px !default;    // quote to the caps role
+
+// Tiles.
+$twill-tile-gap: 40px !default;                // between tiles
+$twill-tile-gap-wide: 64px !default;           // between the two tiles of .tiles-2
+$twill-tiles-top: 52px !default;               // slide title or keyline to the tiles
+$twill-tile-label-gap: 8px !default;           // caps label to the text
+$twill-tile-text-gap: 10px !default;           // between paragraphs in a tile
+$twill-tile-size-lg: $twill-font-size * 1.273 !default;       // 28px, two tiles
+$twill-tile-size: $twill-font-size * 1.091 !default;          // 24px, three tiles
+$twill-tile-size-sm: $twill-font-size * 0.9545 !default;      // 21px, four or more
+$twill-tile-weight-sm: 500 !default;
+$twill-tile-leading: 1.2 !default;
+$twill-tile-rule-gap: 22px !default;           // the rule of .ruled to the tiles
+
+// Mousetype: small italic notes.
+$twill-mousetype-size-sm: $twill-font-size * 0.6364 !default; // 14px
+$twill-mousetype-size: $twill-font-size * 0.7727 !default;    // 17px
+$twill-mousetype-size-lg: $twill-font-size * 0.9091 !default; // 20px
+$twill-mousetype-leading: 1.32 !default;
+
+// Lists.
+$twill-list-size: $twill-font-size * 0.9091 !default;         // 20px
+
+// Statement slides.
+$twill-statement-top: 196px !default;          // slide top to the tick
+$twill-statement-leading: 1.06 !default;
+$twill-statement-size: $twill-font-size * 3.273 !default;     // 72px
+$twill-statement-size-sm: $twill-font-size * 2.727 !default;  // 60px
+$twill-statement-size-xs: $twill-font-size * 1.818 !default;  // 40px
+
+// Tables. A data table is set in the monospace; a table of words (.words) in
+// the serif.
+$twill-table-size: $twill-font-size * 0.8182 !default;        // 18px
+$twill-table-leading: 1.3 !default;
+$twill-table-header-weight: 600 !default;
+$twill-table-cell-pad: 11px !default;          // above and below a row
+$twill-table-header-pad: 10px !default;        // header text to its rule
+$twill-table-gutter: 24px !default;            // between columns
+$twill-table-rule-weight: 1px !default;        // under the header and each row
+$twill-table-end-weight: 2px !default;         // under the last row
+$twill-table-end-color: #111111 !default;
+$twill-table-note-size: $twill-font-size * 0.6364 !default;   // 14px
+$twill-table-note-leading: 1.45 !default;
+$twill-table-note-gap: 12px !default;
+$twill-table-words-size: $twill-font-size * 0.9545 !default;  // 21px
+$twill-table-words-leading: 1.28 !default;
+$twill-table-words-pad: 12px !default;
+
+// Dense slides (.dense): one step down for a slide that carries a lot of
+// text.
+$twill-dense-size: $twill-font-size * 0.8636 !default;        // 19px body and keyline
+$twill-dense-table-size: $twill-font-size * 0.7273 !default;  // 16px data table
+$twill-dense-table-words-size: $twill-font-size * 0.8182 !default; // 18px table of words
+
+// Slide title to a figure or table directly under it. (These "title to"
+// gaps take the place of the title's own gap, $twill-headline-gap; they are
+// not added to it.)
+$twill-float-top: 36px !default;
+
+// The closing slide (.fin).
+$twill-fin-ink: #1A181A !default;              // its text, tick and footer rule
+$twill-fin-size: $twill-font-size * 10.909 !default;          // 240px
+$twill-fin-weight: 500 !default;
+$twill-fin-leading: 0.9 !default;
+$twill-fin-indent: -12px !default;             // pulls the large F back to the left edge
+$twill-fin-bottom: 96px !default;              // slide bottom to the bottom of the word
+$twill-fin-note-size: $twill-font-size * 1.273 !default;      // 28px
+$twill-fin-image-height: 280px !default;
+$twill-fin-image-bottom: 54px !default;        // image bottom above the word's bottom
+
+// Captions and source notes.
+$twill-caption-size: $twill-font-size * 0.9545 !default;      // 21px
+$twill-caption-leading: 1.3 !default;
+$twill-caption-gap: 14px !default;             // caption to figure
+$twill-source-size: $twill-font-size * 0.8182 !default;       // 18px
+$twill-source-leading: 1.35 !default;
 
 
 /*-- scss:rules --*/
+
+// Newsreader with its optical-size axis. _brand.yml loads fixed weights only,
+// which gives every size the same 16 pt cut: headlines look thin and body
+// text runs wide. Loading the opsz axis lets the browser pick the right cut
+// for each size, as the design canvas does. Declared after the brand fonts,
+// so these faces win.
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap");
 
 // -----------------------------------------------------------------------------
 // 2. Brand roles and derived colors
@@ -143,56 +345,72 @@ $primary: #C0292D !default;
 // The five roles the theme draws with.
 $twill-bg: $body-bg !default;         // light slides
 $twill-ink: $body-color !default;     // text on light slides
-$twill-dark: $dark !default;          // title, statement, and dark slides
+$twill-dark: $dark !default;          // statement and dark slides
 $twill-light: $light !default;        // text and rules on dark slides
-$twill-accent: $primary !default;     // links, emphasis
+$twill-accent: $primary !default;     // the tick, links, emphasis
 
 // Grays are mixed from ink and background rather than named, so they stay in
 // key with whatever palette the brand file supplies.
-$twill-muted: mix($twill-ink, $twill-bg, 55%) !default;   // mousetype, roles
-$twill-rule: mix($twill-ink, $twill-bg, 30%) !default;    // hairlines
-$twill-faint: mix($twill-ink, $twill-bg, 12%) !default;   // quote marks, fills
-
-// The border of .boxed tiles (section 10). It follows the accent color. To
-// change it for one deck, do either of these in deck.scss:
-//
-//   in scss:defaults, with a hex code (brand names are not defined yet there):
-//       $twill-tile-border: #DBA940;
-//
-//   in scss:rules, with a brand color name:
-//       .reveal [class*="tiles-"].boxed > .tile { border-color: $brand-honey; }
-$twill-tile-border: $twill-accent !default;
+$twill-muted: mix($twill-ink, $twill-bg, 55%) !default;     // mousetype, roles
+$twill-rule: mix($twill-ink, $twill-bg, 30%) !default;      // rules in components
+$twill-hairline: mix($twill-ink, $twill-bg, 18%) !default;  // footer and title-slide hairlines
+$twill-faint: mix($twill-ink, $twill-bg, 12%) !default;     // quote marks, fills
 
 // The same grays for dark slides.
 $twill-muted-on-dark: mix($twill-light, $twill-dark, 60%) !default;
 $twill-rule-on-dark: mix($twill-light, $twill-dark, 35%) !default;
+// Translucent, so it also works on an accent slide.
+$twill-hairline-on-dark: rgba($twill-light, 0.3) !default;
 
-// The monospace face from _brand.yml, followed by system fallbacks. Brand
-// fonts arrive as a bare family name, so without the fallbacks a reader who
-// is offline would see tables in the browser's default serif.
-$twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, monospace !default;
+// Notes: source lines, attribution, the line under a big number.
+$twill-source-color: mix($twill-ink, $twill-bg, 85%) !default;
+// The row hairline in a table of words; paler than $twill-hairline.
+$twill-faint-rule: mix($twill-ink, $twill-bg, 8%) !default;
+// Struck-through text in a .muted tile.
+$twill-struck: mix($twill-ink, $twill-bg, 47%) !default;
 
 
 // -----------------------------------------------------------------------------
-// 3. Base typography
+// 3. Base typography and the slide edges
 // -----------------------------------------------------------------------------
 // revealjs reads its fonts and sizes from CSS variables on :root.
 //
 // --twill-sans and --twill-serif are set by twill.lua when a deck's front
 // matter asks for an Adobe Fonts face. When they are absent, var() falls back
-// to the _brand.yml font ($mainFont, $headingFont) and to $twill-serif.
+// to the _brand.yml font ($mainFont, $headingFont) and to $twill-sans.
 
 :root {
-  --r-main-font: var(--twill-sans, #{inspect($mainFont)}), system-ui, sans-serif;
-  --r-heading-font: var(--twill-sans, #{inspect($headingFont)}), system-ui, sans-serif;
+  --twill-serif-stack: var(--twill-serif, #{inspect($mainFont)}), Georgia, serif;
+  --twill-heading-stack: var(--twill-serif, #{inspect($headingFont)}), Georgia, serif;
+  --twill-sans-stack: var(--twill-sans, #{inspect($twill-sans)}), system-ui, sans-serif;
+  --twill-mono-stack: #{inspect($twill-mono)}, ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --r-main-font: var(--twill-serif-stack);
+  --r-heading-font: var(--twill-heading-stack);
   --r-main-font-size: #{$twill-font-size};
-  --r-heading-line-height: 1;
-  --r-heading-margin: 12px #{$twill-title-gutter} 48px 0;
-  --twill-serif-stack: var(--twill-serif, #{$twill-serif});
+  --r-heading-font-weight: #{$twill-headline-weight};
+  --r-heading-line-height: #{$twill-headline-leading};
+  --r-heading-margin: 0 #{$twill-title-gutter} #{$twill-headline-gap} 0;
+  --r-heading2-size: #{$twill-headline-size};
+}
+
+// The slide edges. The slide fills the whole 1280 x 720 frame (margin is 0 in
+// _extension.yml), and this padding holds the content to the left edge. A
+// slide whose title is a `#` heading followed by `##` slides is wrapped in an
+// outer <section class="stack">; only the inner slides get the padding.
+.reveal .slides section:not(.stack) {
+  // How far a rule may run past the text edge to reach the footer's edge.
+  --twill-bleed: #{$twill-edge-right - $twill-footer-edge-right};
+  box-sizing: border-box;
+  padding: $twill-edge-top $twill-edge-right $twill-edge-bottom $twill-edge-left;
+  text-align: left;
+}
+
+.reveal .slides section.stack {
+  padding: 0;
 }
 
 // revealjs lightens text on dark slides to pure white; use the brand's light
-// color instead so it matches the title slide.
+// color instead.
 .reveal .slides section.has-dark-background,
 .reveal .slides section.has-dark-background h1,
 .reveal .slides section.has-dark-background h2,
@@ -209,140 +427,218 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
 // Inline code takes the color of the text around it. (Quarto's default is a
 // blue that belongs to no brand.) Code blocks keep their syntax colors.
 .reveal :not(pre) > code {
-  font-family: $twill-mono;
+  font-family: var(--twill-mono-stack);
   font-size: 0.9em;
   color: inherit;
+}
+
+// Caps label: small, bold, widely spaced capitals. The title slide, the
+// footer wordmark, and the page number all use this style. In a slide:
+//
+//   [Base]{.label}
+@mixin twill-label {
+  font-family: var(--twill-sans-stack);
+  font-size: $twill-label-size;
+  font-style: normal;
+  font-weight: $twill-label-weight;
+  letter-spacing: $twill-label-tracking;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.reveal .label {
+  @include twill-label;
 }
 
 
 // -----------------------------------------------------------------------------
 // 4. Title slide
 // -----------------------------------------------------------------------------
-// Markup comes from title-slide.html. The slide is dark by default (twill.lua
-// sets the background), so everything here is drawn in the light color.
+// Markup comes from title-slide.html. The slide is white like every other
+// slide. To make it dark, set a background in the front matter and the text
+// turns light by itself:
+//
+//   title-slide-attributes:
+//     data-background-color: "#251E2B"
 //
 //   +--------------------------------------------------+
-//   |  ______________________________                  |
-//   |  Deck Title                                      |
+//   |        __                                        |
+//   |        Deck Title                                |
+//   |        Subtitle in italic                        |
 //   |                                                  |
-//   |  ______________________________________________  |
-//   |  SUBTITLE            Presented by  Presented to  |
-//   |  Summary sentence.   Name          Client        |
-//   |                      Role          Date    LOGO  |
+//   |        CLIENT      DATE        CONTEXT           |
+//   |        Name        Month Year  Work session      |
+//   |                                                  |
+//   |        ________________________________________  |
+//   |        LOGO                                      |
 //   +--------------------------------------------------+
 
-// Quarto centers its title slide; every text-align below undoes that.
+// Quarto centers its title slide; the rules below undo that.
 .reveal .slides section.twill-title {
+  height: 100%;
+  padding-top: $twill-title-top;
   text-align: left;
-  color: $twill-light;
 
-  h1.title {
+  // The tick, then the title (roman) and the subtitle (italic) as one block
+  // of serif lines at the same size.
+  .twill-title-block::before {
+    content: "";
+    display: block;
+    width: $twill-tick-width;
+    height: $twill-tick-weight;
+    margin-bottom: $twill-tick-offset - $twill-tick-weight;
+    background-color: $twill-accent;
+  }
+
+  h1.title,
+  p.subtitle {
+    margin: 0;
+    font-family: var(--twill-heading-stack);
+    font-size: $twill-title-size;
+    font-weight: $twill-headline-weight;
+    line-height: $twill-headline-leading;
     text-align: left;
-    margin: $twill-title-top 0 0 $twill-title-inset;
-    max-width: 62%;
-    padding-top: 24px;
-    border-top: 7px solid $twill-light;
-    font-size: 4em;
-    font-weight: 600;
-    line-height: 1;
-    color: $twill-light;
+    text-transform: none;
+  }
+
+  p.subtitle {
+    font-style: italic;
+  }
+
+  // An optional sentence or two under the title (`summary:`).
+  p.twill-title-summary {
+    max-width: $twill-keyline-width;
+    margin: $twill-headline-gap 0 0 0;
+    font-size: $twill-keyline-size;
+    line-height: $twill-keyline-leading;
   }
 }
 
-// The row under the title: summary on the left, then two narrow columns.
-.twill-title-meta {
+// The row of columns under the title: CLIENT, DATE, CONTEXT. Each is a caps
+// label over an italic line. A column whose field is not set is left out.
+.reveal .twill-title-fields {
   display: flex;
-  column-gap: $twill-gap;
-  margin: $twill-title-meta-top 0 0 $twill-title-inset;
-  padding: 12px 140px 0 0;
-  border-top: 1px solid $twill-light;
-  font-size: 0.6em;
-  line-height: 1.15;
-  text-align: left;
+  margin-top: $twill-title-fields-gap;
+}
+
+.reveal .twill-title-field {
+  width: $twill-title-field-width;
 
   p {
     margin: 0;
+    font-size: $twill-title-field-size;
+    font-style: italic;
+    line-height: $twill-title-field-leading;
     text-align: left;
   }
-}
 
-.twill-title-summary {
-  width: 50%;
-  padding-right: 60px;
-}
-
-.twill-title-col {
-  width: 25%;
-
-  p + p {
-    margin-top: 0.5em;
+  p.twill-title-label {
+    @include twill-label;
+    margin-bottom: $twill-title-label-gap;
   }
 }
 
-// Small caps labels: the subtitle, "Presented by", "Presented to".
-.twill-title-label {
-  padding-bottom: 3px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+// The hairline and the logo (or wordmark) at the bottom left. These two are
+// placed from the bottom of the slide, so they stay put however long the
+// title runs.
+.reveal .slides section.twill-title .twill-title-rule {
+  position: absolute;
+  left: $twill-edge-left;
+  right: $twill-footer-edge-right;
+  bottom: $twill-title-rule-bottom;
+  border-top: $twill-hairline-weight solid $twill-hairline;
 }
 
-// Set with `title-logo:` in the front matter. The slide's content is centered
-// vertically, so the logo is placed below the content box, not at the bottom
-// of the screen.
-.reveal .slides section.twill-title img.twill-title-logo {
+.reveal .slides section.twill-title img.twill-title-logo,
+.reveal .slides section.twill-title p.twill-title-wordmark {
   position: absolute;
-  right: 0;
-  bottom: -125px;
-  width: 180px;
-  max-height: none;
+  left: $twill-edge-left;
+  bottom: $twill-title-logo-bottom;
   margin: 0;
 }
 
+.reveal .slides section.twill-title img.twill-title-logo {
+  width: auto;
+  height: $twill-title-logo-height;
+  max-width: none;
+  max-height: none;
+}
+
+.reveal .slides section.twill-title p.twill-title-wordmark {
+  @include twill-label;
+  font-size: $twill-title-wordmark-size;
+  line-height: 1;
+}
+
+.reveal .slides section.twill-title.has-dark-background .twill-title-rule {
+  border-top-color: $twill-hairline-on-dark;
+}
+
+// A one-color logo turned white, for dark and accent backgrounds. The title
+// slide and the footer do this by themselves; use the class for a logo
+// placed in a slide:  ![](images/logo.svg){.logo-reverse}
+.reveal .logo-reverse,
+.reveal .slides section.twill-title.has-dark-background img.twill-title-logo {
+  filter: brightness(0) invert(1);
+}
+
 
 // -----------------------------------------------------------------------------
-// 5. Slide titles and the title rule
+// 5. Slide titles and the tick
 // -----------------------------------------------------------------------------
-// Every slide title (a `##` heading) carries a short, heavy rule above it.
-// The rule is a ::before pseudo-element, so it needs no markup.
+// Every slide title (a `##` heading) carries a short colored tick above it.
+// The tick is a ::before pseudo-element, so it needs no markup.
+//
+// Titles are roman. Italic is kept for captions, source notes and the closing
+// slide: an italic phrase finishing a serif headline is the commonest look of
+// AI-made decks (Larry, 2026-12-19). To break a title onto two lines:
+//
+//   ## Customers trust your competence,<br>but question your intentions.
+//
+// or, without the <br>, with a span that starts its own line:
+//
+//   ## Customers trust your competence, [but question your intentions.]{.sub}
 
 .reveal .slides section > h2 {
   position: relative;
-  padding-top: 10px;
 
   &::before {
     content: "";
     display: block;
-    width: $twill-title-rule-width;
-    margin-bottom: 12px;
-    border-top: $twill-title-rule-weight solid $twill-ink;
+    width: $twill-tick-width;
+    height: $twill-tick-weight;
+    margin-bottom: $twill-tick-offset - $twill-tick-weight;
+    background-color: $twill-accent;
   }
 
-  // A slide with no title text gets no rule.
+  // A slide with no title text gets no tick.
   &:empty::before {
     content: none;
   }
+
+  .sub {
+    display: block;
+  }
 }
 
-// On a dark background the rule turns light by itself. revealjs measures each
-// slide's background color and adds .has-dark-background to the dark ones, so
-// no class is needed on the slide.
-.reveal .slides section.has-dark-background > h2::before {
-  border-top-color: $twill-light;
+// The tick is the accent color on light and dark slides alike. On an accent
+// slide, where it would vanish into the background, it turns light.
+.reveal .slides section.accent > h2::before {
+  background-color: $twill-light;
 }
 
-// Manual overrides. revealjs cannot measure a background IMAGE or VIDEO, so
-// on those slides say which rule you want:
+// Manual overrides, for a background image or video the accent color does
+// not show up on:
 //
 //   ## Title {.rule-light background-image="photo.jpg"}
 //   ## Title {.rule-dark  background-image="pale.jpg"}
 //   ## Title {.no-rule}
 .reveal .slides section.rule-light > h2::before {
-  border-top-color: $twill-light;
+  background-color: $twill-light;
 }
 
 .reveal .slides section.rule-dark > h2::before {
-  border-top-color: $twill-ink;
+  background-color: $twill-ink;
 }
 
 .reveal .slides section.no-rule > h2::before {
@@ -353,15 +649,19 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
 // -----------------------------------------------------------------------------
 // 6. Statement, dark, and accent slides
 // -----------------------------------------------------------------------------
-// A statement slide is one large sentence on a dark field. Use it to open a
-// section with its question or to land a finding.
+// A statement slide is one large sentence on a white slide, set lower than an
+// ordinary title. Use it to open a section with its question or to land a
+// finding.
 //
 //   ## What do customers want next? {.statement}
 //   ## A longer sentence that needs to step down a size {.statement-sm}
 //   ## A sentence with a supporting paragraph under it {.statement-xs}
 //
-// twill.lua gives these slides the brand's `dark` background. Two plain
-// background classes use the same mechanism:
+// Statements are white. Add .dark for a dark one:
+//
+//   ## What do customers want next? {.statement .dark}
+//
+// twill.lua gives these two classes a background from _brand.yml:
 //
 //   ## Any slide {.dark}      brand `dark` background
 //   ## Any slide {.accent}    brand `primary` background
@@ -372,33 +672,55 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
 .reveal .slides section.statement,
 .reveal .slides section.statement-sm,
 .reveal .slides section.statement-xs {
+  padding-top: $twill-statement-top;
+
   > h2 {
-    margin-top: 4vh;
     margin-right: 0;
-    font-style: normal;
-    font-weight: 700;
-    line-height: 1;
+    line-height: $twill-statement-leading;
   }
 }
 
 .reveal .slides section.statement > h2 {
-  font-size: 4em;
+  font-size: $twill-statement-size;
 }
 
 .reveal .slides section.statement-sm > h2 {
-  font-size: 3em;
+  font-size: $twill-statement-size-sm;
 }
 
 .reveal .slides section.statement-xs {
   > h2 {
-    font-size: 2em;
+    font-size: $twill-statement-size-xs;
   }
 
   // The supporting paragraph.
   p {
-    padding-right: 150px;
-    font-size: 1.6em;
-    line-height: 1;
+    max-width: $twill-keyline-width;
+    font-size: $twill-tile-size-lg;
+    line-height: $twill-tile-leading;
+  }
+}
+
+// A wide slide: content runs out to the footer's right edge instead of
+// stopping at the text edge. For a row of four tiles, a split quote, or a
+// wide table.
+//
+//   ## Four values, one standard. {.wide}
+.reveal .slides section.wide:not(.stack) {
+  --twill-bleed: 0px;
+  padding-right: $twill-footer-edge-right;
+}
+
+// Dense: one step down in size for a slide that carries a lot of text. Body
+// text, keylines and tables all step down.
+//
+//   ## How the brand sounds. {.dense}
+.reveal .slides section.dense {
+  font-size: $twill-dense-size;
+
+  .keyline,
+  .keyline-full {
+    font-size: $twill-dense-size;
   }
 }
 
@@ -406,22 +728,42 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
 // -----------------------------------------------------------------------------
 // 7. Divider slides
 // -----------------------------------------------------------------------------
-// A centered serif italic title for a part break. Unlike a statement slide,
-// it sits on the normal light background.
+// A part break: the tick and a title, flush left, starting a little lower
+// than an ordinary slide title. A row of fields under the title lists what
+// the part covers (see "Fields" in section 8).
 //
 //   # Part Two {.divider}
+//   # Section II<br>How much does reputation matter? {.divider}
 
 .reveal .slides section.divider {
-  width: 100%;
+  // Quarto centers `#` slides vertically with an inline style. Divider
+  // slides start from the top like the title slide.
+  top: 0 !important;
+  padding-top: $twill-title-top;
 
   h1 {
-    width: 100%;
-    margin: 0 auto;
-    font-family: var(--twill-serif-stack);
-    font-size: 4.3em;
-    font-style: italic;
-    font-weight: 400;
-    text-align: center;
+    margin: 0;
+    font-size: $twill-headline-size;
+    font-weight: $twill-headline-weight;
+    line-height: $twill-headline-leading;
+    text-align: left;
+
+    &::before {
+      content: "";
+      display: block;
+      width: $twill-tick-width;
+      height: $twill-tick-weight;
+      margin-bottom: $twill-tick-offset - $twill-tick-weight;
+      background-color: $twill-accent;
+    }
+
+    .sub {
+      display: block;
+    }
+  }
+
+  .fields {
+    margin-top: $twill-divider-fields-gap;
   }
 }
 
@@ -430,21 +772,21 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
 // 8. Text components
 // -----------------------------------------------------------------------------
 
-// Keyline: a short serif paragraph that states the finding, placed between
-// the slide title and the chart.
+// Keyline: a short paragraph that states the finding, placed between the
+// slide title and the chart. Keep it to two sentences.
 //
 //   ::: {.keyline}
 //   Four in ten respondents say ...
 //   :::
 //
-// .keyline holds the text to 60% of the slide so it reads as a paragraph;
-// .keyline-full spans the slide.
+// .keyline holds the text to a readable width; .keyline-full spans the slide.
 .reveal .keyline,
 .reveal .keyline-full {
-  width: 60%;
-  margin-bottom: 24px;
+  max-width: $twill-keyline-width;
+  margin-bottom: $twill-keyline-gap;
   font-family: var(--twill-serif-stack);
-  font-size: 1.1rem;
+  font-size: $twill-keyline-size;
+  line-height: $twill-keyline-leading;
 
   p {
     margin: 0;
@@ -452,38 +794,155 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
 }
 
 .reveal .keyline-full {
-  width: 100%;
+  max-width: none;
 }
 
-// Mousetype: small gray notes such as base sizes, question wording, method,
-// and sources.
+// Fields: a row of columns, each a caps label over an italic line. On a
+// divider they list what the part covers; under a slide title they carry
+// short supporting points. Up to three fields are wide columns; four or more
+// are narrow ones.
+//
+//   :::: {.fields}
+//   ::: {.field}
+//   [05]{.label}
+//
+//   Familiarity
+//   :::
+//
+//   ::: {.field}
+//   [06]{.label}
+//
+//   Credibility
+//   :::
+//   ::::
+//
+// (Not `.notes`: revealjs keeps that name for speaker notes.)
+//
+// With a .stat-value between the label and the line, a field is a big
+// number. Add .emphasize to make one number the accent color. Keep it to one.
+//
+//   ::: {.field}
+//   [Acts in our interest]{.label}
+//
+//   [38]{.stat-value .emphasize}
+//
+//   Top-two-box. Trails the benchmark by 17.
+//   :::
+//
+// Modifier, added to the .fields container:
+//   .ruled   a hairline above the row, for fields that close a slide
+.reveal .fields {
+  display: flex;
+
+  > .field {
+    box-sizing: border-box;
+    flex: none;
+    width: $twill-field-width;
+    padding-right: $twill-field-gutter;
+
+    p {
+      margin: 0;
+      font-size: $twill-field-size;
+      font-style: italic;
+      line-height: $twill-field-leading;
+    }
+  }
+
+  // Four or more in a row.
+  > .field:nth-last-child(n + 4),
+  > .field:nth-last-child(n + 4) ~ .field {
+    width: $twill-field-width-narrow;
+  }
+
+  // The big number, and the line under it.
+  .stat-value {
+    margin: $twill-number-top 0 $twill-number-gap 0;
+    font-size: $twill-number-size;
+    font-style: normal;
+    line-height: 1;
+  }
+
+  p:has(> .stat-value) ~ p {
+    padding-right: 20px;
+    color: $twill-source-color;
+  }
+}
+
+// A caps label on its own line, as the first thing in a field or a tile.
+.reveal .field > p:has(> .label:only-child),
+.reveal .tile > p:has(> .label:only-child) {
+  font-size: $twill-label-size;
+  font-style: normal;
+  line-height: 1.2;
+}
+
+.reveal .field > p:has(> .label:only-child) {
+  margin-bottom: $twill-field-label-gap;
+}
+
+.reveal .field .label,
+.reveal .tile .label {
+  display: block;
+}
+
+.reveal h2 + .fields {
+  margin-top: $twill-fields-top;
+}
+
+.reveal .fields + .source {
+  margin-top: $twill-fields-bottom;
+}
+
+// The hairline runs to the footer's right edge, past the text edge.
+.reveal .fields.ruled {
+  margin-top: $twill-fields-rule-top;
+  margin-right: calc(-1 * var(--twill-bleed));
+  padding-top: $twill-fields-rule-gap;
+  border-top: $twill-hairline-weight solid $twill-hairline;
+
+  > .field p:not(:has(> .label:only-child)) {
+    font-size: $twill-attribution-size;
+    line-height: $twill-attribution-leading;
+    color: $twill-source-color;
+  }
+}
+
+.reveal .has-dark-background .fields.ruled {
+  border-top-color: $twill-hairline-on-dark;
+}
+
+// Mousetype: small italic notes such as question wording, method, and a
+// short explanation under a tile's statement.
 //
 //   ::: {.mousetype}
 //   Base: all respondents (n = 250). Q12.
 //   :::
 //
-// Sizes: .mousetype-sm, .mousetype, .mousetype-lg.
+// Sizes: .mousetype-sm, .mousetype, .mousetype-lg. For the base or source
+// under a figure or table, use .source (section 13).
 .reveal .mousetype,
 .reveal .mousetype-sm,
 .reveal .mousetype-lg {
-  font-size: 0.8rem;
-  color: $twill-muted;
+  max-width: 67%;
+  font-size: $twill-mousetype-size;
+  font-style: italic;
+  line-height: $twill-mousetype-leading;
+  color: $twill-source-color;
 
   p {
     margin: 0 0 0.4em 0;
-  }
-
-  @media screen and (min-width: $twill-breakpoint-sm) {
-    width: 67%;
+    font-size: inherit;
+    font-weight: 400;
+    line-height: inherit;
   }
 }
 
 .reveal .mousetype-sm {
-  font-size: 0.65rem;
+  font-size: $twill-mousetype-size-sm;
 }
 
 .reveal .mousetype-lg {
-  font-size: 0.95rem;
+  font-size: $twill-mousetype-size-lg;
 }
 
 .reveal .has-dark-background .mousetype,
@@ -526,6 +985,11 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
   font-style: italic;
 }
 
+// On a big number the accent color is enough.
+.reveal .stat-value.emphasize {
+  font-style: normal;
+}
+
 // Center one block (an image, a logo) on the slide.
 .reveal .block-center {
   display: block;
@@ -538,71 +1002,90 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
 // 9. Quotes
 // -----------------------------------------------------------------------------
 
-// Pull quote: one large respondent quote with a name and a role beneath it.
-// The opening quote mark is drawn by CSS.
+// Attribution, shared by the pull quote and the split quote: a caps label
+// (who is speaking) over one or two italic lines (what they are). Both are
+// spans, each set on its own line.
+//
+//   [IT director]{.quote-name}
+//   [Enterprise customer, detractor]{.quote-role}
+.reveal .quote-name,
+.reveal .quote-role {
+  display: block;
+}
+
+.reveal .quote-name {
+  @include twill-label;
+}
+
+.reveal .quote-role {
+  margin-top: $twill-field-label-gap;
+  font-size: $twill-attribution-size;
+  font-style: italic;
+  line-height: $twill-attribution-leading;
+  color: $twill-source-color;
+}
+
+.reveal .has-dark-background .quote-role {
+  color: $twill-muted-on-dark;
+}
+
+// Pull quote: one large respondent quote in italic, with the attribution
+// beneath it. Type the quotation marks yourself; none are drawn.
+//
+//   ##
 //
 //   ::: {.pull-quote}
-//   The first year was easy. The renewal was not.
+//   “The first year was easy. The renewal was not.”
 //
 //   [Customer]{.quote-name}
 //   [Retail]{.quote-role}
 //   :::
+//
+// On a slide with no title (an empty `##`, as above) the quote carries the
+// tick and starts a little lower than a slide title would.
 .reveal .pull-quote {
-  position: relative;
+  max-width: $twill-quote-width;
   margin: 0;
   padding: 0;
 
-  // The mark.
-  &::before {
-    content: "\201C";
-    display: block;
-    height: 0.42em;
-    font-family: var(--twill-serif-stack);
-    font-size: 7em;
-    line-height: 1;
-    color: $twill-faint;
-  }
-
-  // The quote text. (.quote-text is the same style for use outside a
-  // pull quote.)
   > p {
-    margin-bottom: 1.2em;
-    font-size: 1.5em;
-    font-weight: 400;
-    line-height: 1.05;
+    margin: 0;
+  }
 
-    @media screen and (min-width: $twill-breakpoint-sm) {
-      max-width: 85%;
-    }
+  // The quote text.
+  > p:first-child {
+    margin-bottom: $twill-quote-role-gap;
+    font-size: $twill-quote-size;
+    font-style: italic;
+    font-weight: 400;
+    line-height: $twill-quote-leading;
   }
 }
 
+.reveal .slides section:has(> h2:empty + .pull-quote) {
+  padding-top: $twill-quote-top;
+
+  > h2:empty {
+    display: none;
+  }
+
+  > .pull-quote::before {
+    content: "";
+    display: block;
+    width: $twill-tick-width;
+    height: $twill-tick-weight;
+    margin-bottom: $twill-tick-offset - $twill-tick-weight;
+    background-color: $twill-accent;
+  }
+}
+
+// The quote style on its own, for use outside a pull quote (the split quote
+// uses it).
 .reveal .quote-text {
-  font-size: 1.5em;
+  font-size: $twill-split-quote-size;
+  font-style: italic;
   font-weight: 400;
-  line-height: 1.05;
-}
-
-// Attribution. Both are spans set on their own lines.
-.reveal .quote-name,
-.reveal .quote-role {
-  display: block;
-  line-height: 1.05;
-  text-transform: uppercase;
-}
-
-.reveal .quote-name {
-  font-size: 1.1rem;
-  font-weight: 600;
-}
-
-.reveal .quote-role {
-  font-size: 0.95rem;
-  font-weight: 300;
-}
-
-.reveal .has-dark-background .pull-quote::before {
-  color: $twill-rule-on-dark;
+  line-height: $twill-attribution-leading;
 }
 
 // Quote columns: several short quotes side by side, in serif.
@@ -666,40 +1149,59 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
   }
 }
 
-// Split quote: two opposing quotes in Quarto columns, divided by a rule.
+// Split quote: two opposing quotes in Quarto columns, each under a caps
+// label. The `###` heading is the label. Put .wide on the slide so the two
+// columns have room.
+//
+//   ## Relevance is highly polarized. {.wide}
 //
 //   ::::: {.split-quote}
 //   :::: {.columns}
 //   ::: {.column width="50%"}
 //   ### The good
-//   [Quote.]{.quote-text}
+//
+//   [“Quote.”]{.quote-text}
+//
+//   [Customer]{.quote-name}
+//   [Retail]{.quote-role}
 //   :::
 //   ::: {.column width="50%"}
 //   ### The not so good
-//   [Quote.]{.quote-text}
+//
+//   [“Quote.”]{.quote-text}
+//
+//   [Customer]{.quote-name}
+//   [Retail]{.quote-role}
 //   :::
 //   ::::
 //   :::::
 .reveal .split-quote {
-  // Padding must count inside each column's 50%, or the second column wraps.
+  margin-top: $twill-split-quote-top;
+
+  // The gap between the columns is padding, so it counts inside each
+  // column's 50% and the second column does not wrap.
   .column {
     box-sizing: border-box;
+    padding-right: $twill-split-quote-gap * 0.5;
   }
 
-  .column:first-child {
-    min-height: 450px;
-    padding-right: 36px;
-    border-right: 2px solid $twill-rule;
+  .column + .column {
+    padding-right: 0;
+    padding-left: $twill-split-quote-gap * 0.5;
   }
 
-  .column:last-child {
-    margin-left: -3px;
-    padding-left: 36px;
+  h3 {
+    @include twill-label;
+    margin: 0 0 $twill-split-quote-label-gap 0;
+  }
+
+  p {
+    margin: 0;
   }
 
   .quote-text {
     display: block;
-    padding-bottom: 1em;
+    margin-bottom: $twill-split-quote-role-gap;
   }
 }
 
@@ -708,69 +1210,120 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
 // 10. Layout components
 // -----------------------------------------------------------------------------
 
-// Tiles: two to six equal columns.
+// Tiles: two to six equal columns, each a caps label over a line or two of
+// text.
 //
 //   :::: {.tiles-3}
 //   ::: {.tile}
-//   First
+//   [First]{.label}
+//
+//   The point, in a sentence.
 //   :::
 //   ::: {.tile}
-//   Second
+//   [Second]{.label}
+//
+//   The next point.
 //   :::
 //   ::: {.tile}
-//   Third
+//   [Third]{.label}
+//
+//   The last one.
 //   :::
 //   ::::
 //
-// Tiles in a row are always the same height: the row stretches every tile to
-// match the tallest one, so borders and bottom rules line up even when the
-// text in each tile runs to a different number of lines.
+// A `###` heading in a tile is set as the caps label too. The text is larger
+// the fewer tiles there are: two tiles carry a phrase each, four or more
+// carry a sentence. A .mousetype block inside a tile is a small italic note
+// under the sentence.
+//
+// Tiles in a row are always the same height.
 //
 // Modifiers, added to the .tiles-N container:
-//   .ruled      a heavy rule above and a hairline below each tile
-//   .boxed      a thin rounded border around each tile
+//   .ruled      one thin rule above the whole row
 //   .centered   center the content of each tile
+// Modifier, added to one .tile:
+//   .muted      gray, struck-through text: the option being set aside in a
+//               "not this / this" pair
 //
-//   :::: {.tiles-3 .boxed .centered}
+//   :::: {.tiles-4 .ruled}
 @for $n from 2 through 6 {
+  $gap: if($n == 2, $twill-tile-gap-wide, $twill-tile-gap);
+  $size: if($n == 2, $twill-tile-size-lg, if($n == 3, $twill-tile-size, $twill-tile-size-sm));
+
   .reveal .tiles-#{$n} {
     display: flex;
     align-items: stretch;
-    column-gap: $twill-gap;
+    column-gap: $gap;
+    margin-top: $twill-tiles-top;
 
     > .tile {
-      width: calc((100% - #{$n - 1} * #{$twill-gap}) / #{$n});
+      width: calc((100% - #{$n - 1} * #{$gap}) / #{$n});
       margin: 0;
+      font-size: $size;
+
+      > p:not(:has(> .label:only-child)) {
+        font-size: $size;
+        @if $n > 3 {
+          font-weight: $twill-tile-weight-sm;
+        }
+      }
     }
   }
 }
 
-.reveal [class*="tiles-"].ruled > .tile {
-  padding: 10px 0 40px 0;
-  border-top: 2px solid $twill-ink;
-  border-bottom: 1px solid $twill-rule;
+.reveal .tile {
+  > p {
+    margin: 0 0 $twill-tile-text-gap 0;
+    line-height: $twill-tile-leading;
+  }
+
+  > p:has(> .label:only-child) {
+    margin-bottom: $twill-tile-label-gap;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  h3 {
+    @include twill-label;
+    margin: 0 0 $twill-tile-label-gap 0;
+  }
+
+  .mousetype,
+  .mousetype-sm,
+  .mousetype-lg {
+    max-width: none;
+  }
 }
 
-// The border color is $twill-tile-border (section 2), which follows the
-// brand's `primary` color unless a deck overrides it. box-sizing keeps the
-// padding and border inside each tile's share of the row.
-.reveal [class*="tiles-"].boxed > .tile {
-  box-sizing: border-box;
-  padding: 2em 1em;
-  border: 1px solid $twill-tile-border;
-  border-radius: 6px;
+.reveal .tile.muted > p:not(:has(> .label:only-child)) {
+  color: $twill-struck;
+  text-decoration: line-through;
+  text-decoration-thickness: $twill-hairline-weight;
+}
+
+.reveal [class*="tiles-"].ruled {
+  padding-top: $twill-tile-rule-gap;
+  border-top: $twill-hairline-weight solid $twill-ink;
+}
+
+.reveal .has-dark-background [class*="tiles-"].ruled {
+  border-top-color: $twill-light;
 }
 
 .reveal [class*="tiles-"].centered > .tile {
   text-align: center;
 
-  p {
+  p,
+  .stat-label {
     margin-left: auto;
     margin-right: auto;
   }
 }
 
-// Stat: a large figure with a short label, usually inside a tile.
+// Stat: a large figure with a short label, usually inside a tile. (For the
+// largest figures, three to a slide, use fields: see section 8.)
 //
 //   ::: {.tile}
 //   [41%]{.stat-value}
@@ -780,14 +1333,13 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
   display: block;
   margin: 0.2em 0 0.1em 0;
   font-size: 2em;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.05;
 }
 
 .reveal .stat-label {
   display: block;
   max-width: 80%;
-  margin: 0 auto;
   font-size: 0.85em;
   line-height: 1.2;
   color: $twill-muted;
@@ -837,7 +1389,7 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
 .reveal .margin-ref {
   position: absolute;
   top: 150px;
-  right: 0;
+  right: $twill-edge-right;
   max-width: 22%;
   font-size: 0.55em;
   line-height: 1.25;
@@ -853,11 +1405,9 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
 // smaller than body text.
 .reveal ul,
 .reveal ol {
-  @media (min-width: $twill-breakpoint-sm) {
-    max-width: 75%;
-    font-size: 1.25rem;
-    line-height: 1.15;
-  }
+  max-width: 75%;
+  font-size: $twill-list-size;
+  line-height: 1.15;
 }
 
 .reveal li {
@@ -896,100 +1446,467 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
 // -----------------------------------------------------------------------------
 // 12. Tables
 // -----------------------------------------------------------------------------
-// Data tables are set in the monospace face at a small size so columns of
-// numbers line up. Rule weights and borders come from twill_table() in R.
+// Set a table by what the reader does with it, and never mix faces inside
+// one table.
+//
+//   DATA TABLES (the default)
+//   The reader compares numbers down the columns: roughly half or more of the
+//   cells are figures. Every cell, the header and the note are set in the
+//   monospace (IBM Plex Mono), so figures line up. A rule under the header,
+//   hairlines between rows, a heavier rule under the last row.
+//
+//   TABLES OF WORDS (.words)
+//   The reader reads across the rows: voice attributes, plans, definitions.
+//   Set in the serif, with the column headers as caps labels and no closing
+//   rule. Wrap the chunk or the Markdown table in a div:
+//
+//     ::: {.words}
+//     ```{r}
+//     tt(voice)
+//     ```
+//     :::
+//
+//   or, in R, pipe the table through twill_words(). Add .stub
+//   (`::: {.words .stub}`, or twill_words(stub = TRUE)) to set the first
+//   column as caps labels too, for rows named by a word or two.
+//
+// A slide table with only one or two figures per row is a point, not data:
+// use a table of words, or a numbers slide (fields, section 8).
+//
+// The caption above a table is in the serif either way (section 13).
+// Alignment comes from R (twill.R); everything else is drawn here.
 
 // `.reveal` twice raises specificity above tinytable's own embedded rule
 // (.tinytable *:not(...) { font-family: inherit }), which loads later in the
 // page and would otherwise win the tie.
-.reveal.reveal table.tinytable td,
-.reveal.reveal table.tinytable th {
-  font-family: $twill-mono;
-  font-size: $twill-table-font-size;
-  line-height: 1.25;
-  // revealjs rules every table cell. Remove its rules so the only lines are
-  // the ones twill_table() draws.
-  border: none;
+.reveal.reveal table {
+  // A table fills the text column. tinytable writes `width: auto` and
+  // centering margins as inline styles, which only !important can override.
+  // A table given its own width in R, tt(df, width = 0.7), keeps it:
+  // tinytable marks that width !important too, and an inline style wins.
+  width: 100% !important;
+  margin: 0 auto 0 0 !important;
+  border-collapse: collapse;
+  font-size: $twill-table-size;
+
+  th,
+  td {
+    padding: $twill-table-cell-pad 0 $twill-table-cell-pad $twill-table-gutter;
+    // revealjs rules every table cell. Remove its rules; the ones below are
+    // the only lines.
+    border: none;
+    border-bottom: $twill-table-rule-weight solid $twill-hairline;
+    font-family: var(--twill-mono-stack);
+    font-size: inherit;
+    font-weight: 400;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: $twill-table-leading;
+    vertical-align: baseline;
+  }
+
+  th:first-child,
+  td:first-child {
+    padding-left: 0;
+  }
+
+  thead th {
+    padding-top: 0;
+    padding-bottom: $twill-table-header-pad;
+    border-bottom-color: $twill-ink;
+    font-weight: $twill-table-header-weight;
+  }
+
+  tbody tr:last-child td,
+  tbody tr:last-child th {
+    border-bottom: $twill-table-end-weight solid $twill-table-end-color;
+  }
+
+  // Table notes (tinytable puts them in <tfoot>).
+  tfoot td {
+    padding: $twill-table-note-gap 0 0 0;
+    border: none;
+    font-size: $twill-table-note-size;
+    line-height: $twill-table-note-leading;
+    color: $twill-source-color;
+    text-align: left !important;
+  }
 }
 
-// Table notes (tinytable puts them in <tfoot>).
-.reveal.reveal table.tinytable tfoot td {
-  text-align: left !important;
-  font-size: $twill-table-font-size * 0.9;
-  color: $twill-muted;
+// A .source note directly under a data table is set in the monospace too.
+.reveal .cell:has(table):not(:has(table.words)) + .source,
+.reveal table:not(.words) + .source {
+  margin-top: $twill-table-note-gap;
+  font-family: var(--twill-mono-stack);
+  font-size: $twill-table-note-size;
+  font-style: normal;
+  line-height: $twill-table-note-leading;
 }
 
-// The house style sets tables flush left. tinytable centers a table with an
-// inline style, which only !important can override.
-.reveal table.tinytable {
-  margin-left: 0 !important;
-  margin-right: auto !important;
+// Tables of words.
+.reveal.reveal .words table,
+.reveal.reveal table.words {
+  font-size: $twill-table-words-size;
+
+  th,
+  td {
+    padding: $twill-table-words-pad $twill-table-gutter $twill-table-words-pad 0;
+    border-bottom-color: $twill-faint-rule;
+    font-family: var(--twill-serif-stack);
+    line-height: $twill-table-words-leading;
+  }
+
+  th:last-child,
+  td:last-child {
+    padding-right: 0;
+  }
+
+  thead th {
+    @include twill-label;
+    padding-top: 0;
+    padding-bottom: $twill-table-header-pad;
+    border-bottom-color: $twill-ink;
+  }
+
+  tbody tr:last-child td,
+  tbody tr:last-child th {
+    border-bottom: none;
+  }
+
+  tfoot td {
+    font-size: $twill-table-note-size;
+    font-style: italic;
+  }
 }
 
-// Plain Markdown tables get the same face.
-.reveal table:not(.tinytable) td,
-.reveal table:not(.tinytable) th {
-  font-family: $twill-mono;
-  font-size: $twill-table-font-size;
+// .stub: the first column as caps labels.
+.reveal.reveal .words.stub table tbody td:first-child,
+.reveal.reveal table.words.stub tbody td:first-child,
+.reveal.reveal .words table tbody th,
+.reveal.reveal table.words tbody th {
+  @include twill-label;
+  line-height: $twill-table-words-leading;
+}
+
+// Dense slides: one step down.
+.reveal.reveal section.dense table {
+  font-size: $twill-dense-table-size;
+}
+
+.reveal.reveal section.dense .words table,
+.reveal.reveal section.dense table.words {
+  font-size: $twill-dense-table-words-size;
+}
+
+// Dark slides.
+.reveal.reveal .has-dark-background table {
+  th,
+  td {
+    border-bottom-color: $twill-hairline-on-dark;
+  }
+
+  thead th,
+  tbody tr:last-child td,
+  tbody tr:last-child th {
+    border-bottom-color: $twill-light;
+  }
+
+  tfoot td {
+    color: $twill-muted-on-dark;
+  }
 }
 
 
 // -----------------------------------------------------------------------------
 // 13. Figures and captions
 // -----------------------------------------------------------------------------
-// Captions are small, with a rule on the left edge.
+// A figure or table sits flush left at the text edge. Its caption goes above
+// it, in the serif, with the label in roman and the caption in italic:
+//
+//   Figure 6 — Agreement with each statement, % top-two-box
+//
+// The caption position and the em dash are set in _extension.yml. The italic
+// comes from writing the caption as `fig-cap: "*...*"`. Figures and tables
+// are numbered through the deck when the chunk has a `fig-` or `tbl-` label.
+// The base or source goes underneath in a .source note:
+//
+//   ::: {.source}
+//   All respondents, n = 250. Illustrative data.
+//   :::
 
+.reveal .quarto-float,
+.reveal .quarto-figure,
+.reveal .quarto-figure-center,
+.reveal figure {
+  margin: 0;
+  text-align: left;
+}
+
+// revealjs holds every image to 95% of the slide's width and height. A chart
+// is drawn at the size it is shown, so it is let out to the full column.
+.reveal .quarto-float img,
+.reveal .quarto-figure img {
+  display: block;
+  max-width: 100%;
+  max-height: none;
+  margin: 0;
+}
+
+// (The long selector outranks Quarto's own rule, which centers a table's
+// caption.)
+.reveal figure.quarto-float figcaption.quarto-float-caption,
 .reveal figcaption,
 .reveal p.caption {
-  padding-left: 6px;
-  border-left: 3px solid $twill-rule;
-  font-size: 0.9rem !important;
+  margin: 0 0 $twill-caption-gap 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--twill-serif-stack);
+  font-size: $twill-caption-size !important;
+  font-style: normal;
+  line-height: $twill-caption-leading;
+  color: $twill-ink;
   text-align: left;
+}
+
+// A figure or table directly under the slide title sits a little lower than
+// a keyline would.
+.reveal h2 + .cell,
+.reveal h2 + .quarto-float,
+.reveal h2 + .words {
+  margin-top: $twill-float-top;
+}
+
+.reveal .source {
+  margin-top: $twill-caption-gap;
+  font-size: $twill-source-size;
+  font-style: italic;
+  line-height: $twill-source-leading;
+  color: $twill-source-color;
+
+  p {
+    margin: 0;
+  }
+
+  // The note is italic, so a title marked *italic* inside it turns roman.
+  em {
+    font-style: normal;
+  }
 }
 
 
 // -----------------------------------------------------------------------------
-// 14. Slide number
+// 14. Footer and page number
 // -----------------------------------------------------------------------------
-// No number on the title slide.
+// Every slide but the title slide has the same footer: a pale hairline, the
+// deck's identity on the left, and the page number on the right.
+//
+//   ______________________________________________________________
+//   LOGO or WORDMARK                      example.com/deck      14
+//
+// The left side is the logo (`title-logo:` in the front matter) or, with no
+// logo, the wordmark (`wordmark:`). The web address is `url:`. With none of
+// the three set, the footer is the hairline and the page number alone.
+//
+// The hairline, identity, and address are one element, written once by
+// title-slide.html after the title slide. It sits inside the slide frame, so
+// it scales with the slides. A deck with no `title:` has no title slide and
+// so no footer.
 
+.reveal .slides > .twill-footer {
+  position: absolute;
+  left: $twill-edge-left;
+  right: $twill-footer-edge-right;
+  bottom: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  height: $twill-footer-height;
+  // Centers the line of text $twill-footer-center above the slide's bottom.
+  padding: 0 $twill-footer-number-space (2 * $twill-footer-center - $twill-footer-height) 0;
+  border-top: $twill-hairline-weight solid $twill-hairline;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: $twill-ink;
+  text-align: left;
+
+  p {
+    margin: 0;
+  }
+
+  img.twill-footer-logo {
+    display: block;
+    width: auto;
+    height: $twill-footer-logo-height;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+  }
+
+  .twill-footer-wordmark {
+    @include twill-label;
+    line-height: 1;
+  }
+
+  // The web address sits at the right, just left of the page number.
+  a.twill-footer-url {
+    margin-left: auto;
+    font-family: var(--twill-serif-stack);
+    font-size: $twill-footer-url-size;
+    font-style: italic;
+    line-height: 1;
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+// No footer on the title slide.
+.reveal .slides:has(> section.twill-title.present) > .twill-footer {
+  display: none;
+}
+
+// On a dark or accent slide the footer turns light. revealjs marks the whole
+// deck with .has-dark-background while such a slide is showing. A one-color
+// logo is turned white.
+.reveal.has-dark-background .slides > .twill-footer {
+  border-top-color: $twill-hairline-on-dark;
+  color: $twill-light;
+
+  img.twill-footer-logo {
+    filter: brightness(0) invert(1);
+  }
+}
+
+// On the closing slide the hairline takes that slide's ink.
+.reveal .slides:has(> section.fin.present) > .twill-footer,
+.reveal .slides:has(> section > section.fin.present) > .twill-footer {
+  border-top-color: $twill-fin-ink;
+  color: $twill-fin-ink;
+}
+
+// The page number is drawn by revealjs outside the slide frame, at a fixed
+// size and in the corner of the window. These rules move it to the right end
+// of the footer and scale it with the slides. revealjs publishes the frame's
+// size and current scale as the CSS variables used here. (`.reveal` twice
+// raises these rules above Quarto's own slide-number rules, which load later.)
+.reveal.reveal .slide-number {
+  @include twill-label;
+  --twill-scale: var(--slide-scale, 1);
+  position: absolute;
+  top: auto;
+  left: auto;
+  right: calc(50% - (var(--slide-width, 1280px) / 2 - #{$twill-footer-edge-right}) * var(--twill-scale));
+  bottom: calc(50% - (var(--slide-height, 720px) / 2 - #{$twill-footer-center}) * var(--twill-scale));
+  transform: translateY(50%);
+  padding: 0;
+  font-size: calc(#{$twill-label-size} * var(--twill-scale));
+  line-height: 1;
+  background-color: transparent;
+  color: $twill-ink;
+
+  a {
+    color: inherit;
+    font-weight: inherit;
+  }
+}
+
+.reveal.reveal.has-dark-background .slide-number {
+  color: $twill-light;
+}
+
+// No number on the title slide.
 .reveal .slide-number > a[href*="title-slide"] {
   display: none;
 }
 
 
 // -----------------------------------------------------------------------------
-// 15. Small screens
+// 15. Closing slide
 // -----------------------------------------------------------------------------
-// A deck opened on a phone: shorter title rule, smaller statements, and
-// tiles stacked in one column.
+// The last slide: a large italic word at the bottom left of a pale lavender
+// slide, a short italic line at the top, and an optional image at the right.
+// The slide title is the large word; the first paragraph is the line above.
+// This is the one place a title is italic.
+//
+//   ## Fin. {.fin}
+//
+//   To be continued, next week.
+//
+//   ![](images/drawing.png)
+//
+// twill.lua gives the slide its background: the `lavender` color in
+// _brand.yml's palette, or #D7D2D9 if the palette has none. The footer stays,
+// with its hairline in the slide's ink.
 
-@media (max-width: $twill-breakpoint-sm) {
-  .reveal .slides section > h2::before {
-    width: $twill-title-rule-width * 0.7;
-  }
+.reveal .slides section.fin {
+  // revealjs shows a slide by setting `display: block` on the element
+  // itself, so the grid needs !important. A slide that is not showing stays
+  // hidden: revealjs hides those with `visibility`, not `display`.
+  display: grid !important;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  padding-top: $twill-title-top;
+  padding-bottom: $twill-fin-bottom;
+  color: $twill-fin-ink;
 
-  .reveal .slides section.statement > h2 {
-    font-size: 3em;
-  }
+  // The large word, bottom left.
+  > h2 {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+    margin: 0 0 0 $twill-fin-indent;
+    font-size: $twill-fin-size;
+    font-style: italic;
+    font-weight: $twill-fin-weight;
+    // The largest optical size, whatever the font size.
+    font-variation-settings: "opsz" 72;
+    letter-spacing: -0.02em;
+    line-height: $twill-fin-leading;
+    color: $twill-fin-ink;
 
-  .reveal .slides section.statement-sm > h2 {
-    font-size: 2.5em;
-  }
-
-  .reveal .slides section.statement-xs p {
-    padding-right: 50px;
-    font-size: 1.4em;
-  }
-
-  .reveal [class*="tiles-"] {
-    flex-direction: column;
-    row-gap: $twill-gap;
-
-    > .tile {
-      width: 100%;
+    &::before {
+      content: none;
     }
   }
+
+  // The line at the top, under the tick.
+  > p:not(:has(img)) {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin: 0;
+    font-size: $twill-fin-note-size;
+    font-style: italic;
+    line-height: 1.2;
+
+    &::before {
+      content: "";
+      display: block;
+      width: $twill-tick-width;
+      height: $twill-tick-weight;
+      margin-bottom: $twill-tick-offset - $twill-tick-weight;
+      background-color: $twill-fin-ink;
+    }
+  }
+
+  // The image, bottom right.
+  > :has(img) {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    margin: 0 0 $twill-fin-image-bottom 0;
+  }
+
+  img {
+    display: block;
+    width: auto;
+    height: $twill-fin-image-height;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+  }
+}
+
+.reveal.reveal:has(.slides section.fin.present) .slide-number {
+  color: $twill-fin-ink;
 }
 
 
@@ -1000,10 +1917,51 @@ $twill-mono: $font-family-monospace, ui-monospace, "SF Mono", Menlo, Consolas, m
 // indents: px and rem indents can push content off the printed page. Keep the
 // `in` units here.
 
+// revealjs removes every slide's padding when it lays the deck out as pages.
+// Put the slide edges back.
+html.reveal-print .reveal .slides section:not(.stack) {
+  padding: $twill-edge-top $twill-edge-right $twill-edge-bottom $twill-edge-left !important;
+}
+
+html.reveal-print .reveal .slides section.twill-title:not(.stack),
+html.reveal-print .reveal .slides section.divider:not(.stack),
+html.reveal-print .reveal .slides section.fin:not(.stack) {
+  top: 0 !important;
+  height: 100% !important;
+  padding-top: $twill-title-top !important;
+}
+
+html.reveal-print .reveal .slides section.fin:not(.stack) {
+  padding-bottom: $twill-fin-bottom !important;
+}
+
+html.reveal-print .reveal .slides section.wide:not(.stack) {
+  padding-right: $twill-footer-edge-right !important;
+}
+
+html.reveal-print .reveal .slides section.statement:not(.stack),
+html.reveal-print .reveal .slides section.statement-sm:not(.stack),
+html.reveal-print .reveal .slides section.statement-xs:not(.stack) {
+  padding-top: $twill-statement-top !important;
+}
+
+// In a PDF each slide is its own page and the footer element cannot repeat on
+// every page, so it is left out. The page number stays.
+html.reveal-print .reveal .slides > .twill-footer {
+  display: none;
+}
+
+html.reveal-print .reveal .slides .pdf-page:has(> section.twill-title) .slide-number {
+  display: none !important;
+}
+
 @media print {
+  .reveal .slides > .twill-footer {
+    display: none;
+  }
+
   .reveal ul.fa-ul {
     max-width: 80%;
     margin-left: 0.3in;
-    font-size: 1.33rem;
   }
 }
