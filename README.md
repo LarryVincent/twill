@@ -252,6 +252,7 @@ The background is the `lavender` color in `_brand.yml`'s palette (`#D7D2D9` if t
 | Quote list | Short serif quotes stacked, each with a pilcrow | `::: {.quote-list}` around a bulleted list |
 | Tiles | Two to six equal columns, each a caps label over text. Two tiles carry a phrase; four or more carry a sentence | `:::: {.tiles-3}` with `::: {.tile}` children. `.ruled` draws one thin rule above the row; `.centered` centers each tile. `.muted` on a tile strikes its text through, for "not this / this" |
 | Mousetype | Small italic notes: question wording, method, the note under a tile's sentence | `::: {.mousetype}`; also `.mousetype-sm`, `.mousetype-lg` |
+| Tip | An instruction to whoever edits the deck, in cyan sans with a speech bubble. The starter template uses one per slide; delete them before a deck goes out | `::: {.tip}` |
 | Data table | A table the reader compares down the columns, set entirely in IBM Plex Mono | Any `tt()` or Markdown table |
 | Table of words | A table the reader reads across, set in Newsreader with caps headers | `twill_words()` in R, or a `::: {.words}` div around the table. `stub = TRUE` or `.stub` sets the first column as caps labels |
 | Stat | A large figure with a short label, in a tile | `[41%]{.stat-value}` and `[label]{.stat-label}` |

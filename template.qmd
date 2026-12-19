@@ -30,7 +30,7 @@ title-logo: images/logo-placeholder.svg
 # The deck's web address, printed at the right of the footer and linked.
 # Write it without "https://". To set one address for every deck in a
 # project, put `url:` in the project's _quarto.yml instead.
-# url: example.com/deck
+url: client-strategy.conclusivegroup.com
 # Colors and fonts. Naming the file here makes Quarto use the _brand.yml beside
 # this deck even when the deck sits inside a larger Quarto project.
 brand: _brand.yml
@@ -67,13 +67,15 @@ source("twill.R")
 ## A slide title states the finding
 
 ::: {.w-75}
-Every `##` heading starts a slide and carries a short red tick above it. Write the title as the finding, not the topic: "Four in ten customers would switch for a lower price," not "Pricing."
-
-Body text is held to three quarters of the slide with `.w-75`. Use `.w-66` or `.w-50` for a narrower measure.
+Customers stay for the people and leave over the renewal. The first year goes well; the trouble starts when billing, not the account team, handles the second.
 :::
 
-- Plain lists are a little smaller than body text.
-- They stop at three quarters of the slide.
+- Renewal rates fell in each of the last three years.
+- Most lost accounts never spoke to their account lead before leaving.
+
+::: {.tip}
+Every `##` heading starts a slide with a red tick. Write the title as the finding, not the topic. `.w-75` holds body text to three quarters of the slide; `.w-66` and `.w-50` are narrower. Lists are a little smaller than body text.
+:::
 
 ## A statement slide asks the section's question. {.statement}
 
@@ -83,21 +85,26 @@ Body text is held to three quarters of the slide with `.w-75`. Use `.w-66` or `.
 
 ## The smallest statement leaves room for a supporting paragraph. {.statement-xs}
 
-Use it when the sentence needs one more beat of explanation before the evidence starts.
+Customers who left rarely complained first. Most simply did not renew.
+
+::: {.tip}
+Use `.statement-xs` when the sentence needs one more beat before the evidence starts.
+:::
 
 ## A title can run to two lines,<br>with a break where you choose
 
 ::: {.keyline}
-Put `<br>` where the line should break. Titles stay roman: Twill keeps italic for captions, quotes and notes.
+The account team owns the first year and billing owns the renewal. Customers notice the handoff.
 :::
 
-- The footer below shows the logo or wordmark on the left and the page number on the right.
-- Set `url:` in the front matter to print the deck's web address beside the page number.
+::: {.tip}
+Put `<br>` where a title should break. Titles stay roman: italic is kept for captions, quotes and notes. The footer shows the logo or wordmark at left and the page number at right; `url:` in the front matter adds the deck's web address.
+:::
 
 ## A keyline sits between the title and the chart
 
 ::: {.keyline}
-A keyline is a short paragraph that says what the chart shows and why it matters. Keep it to two sentences. `.keyline-full` lets it span the slide.
+SUVs are the largest class in the sample. Compact and midsize cars follow close behind.
 :::
 
 ```{r}
@@ -112,7 +119,7 @@ mpg |>
   count(class) |>
   mutate(class = fct_reorder(str_to_title(class), n)) |>
   ggplot(aes(n, class, fill = class == "Suv")) +
-  geom_col(width = 0.6) +
+  geom_col(width = 0.85) +
   geom_text(aes(label = n), hjust = -0.3, size = twill_px(twill_type$value)) +
   scale_fill_manual(
     values = c(maison_colors[["plum"]], maison_colors[["red"]]), guide = "none"
@@ -121,11 +128,57 @@ mpg |>
   labs(x = NULL, y = NULL) +
   twill_theme(grid = FALSE) +
   theme(axis.text.x = element_blank())
+
 ```
 
 ::: {.source}
-All vehicles, n = 234. A `.source` note carries the base and the source.
+All vehicles, n = 234. Source: ggplot2::mpg.
 :::
+
+::: {.tip}
+A `.keyline` under the title says what the chart shows and why it matters, in two sentences at most (`.keyline-full` spans the slide). A `.source` note under the chart carries the base and the source.
+:::
+
+## The client trails the benchmark on every trust measure
+
+::: {.keyline}
+The gap is widest on listening and on acting in the customer's interest.
+:::
+
+```{r}
+#| label: fig-trust
+#| fig-cap: "*Agreement with each statement, % of respondents*"
+#| fig-width: 10
+#| fig-height: 3.2
+
+trust <- tribble(
+  ~statement,                   ~Client, ~Benchmark,
+  "Keeps its promises",              61,         66,
+  "Is transparent about price",      52,         63,
+  "Listens to customers",            41,         58,
+  "Acts in our interest",            38,         55
+) |>
+  mutate(statement = fct_rev(fct_inorder(statement))) |>
+  pivot_longer(c(Client, Benchmark), names_to = "group", values_to = "score") |>
+  mutate(group = factor(group, levels = c("Client", "Benchmark")))
+
+ggplot(trust, aes(score, statement)) +
+  geom_line(aes(group = statement), colour = maison_colors[["sand"]], linewidth = 1.5) +
+  geom_point(aes(colour = group), size = 4) +
+  # One highlight color: the client in red, the benchmark in a quiet tone.
+  scale_colour_manual(
+    values = c(Client = maison_colors[["red"]], Benchmark = maison_colors[["mauve"]])
+  ) +
+  scale_x_continuous(limits = c(30, 70), labels = \(x) paste0(x, "%")) +
+  labs(x = NULL, y = NULL, colour = NULL) +
+  # The legend sits above the chart, flush with its left edge.
+  twill_theme(legend_position = "top", legend_location = "plot")
+```
+
+::: {.source}
+All respondents, n = 250. Illustrative data.
+:::
+
 
 ## Agreement scales use the likert scale
 
@@ -153,6 +206,10 @@ tibble(
 ```
 
 ::: {.source}
+All respondents, n = 250. Illustrative data.
+:::
+
+::: {.tip}
 `scale_fill_maison_likert()` runs from rust through sand to green. The other maison scales are `scale_fill_maison_d()`, `_c()` and `_div()`.
 :::
 
@@ -176,7 +233,11 @@ mpg |>
 ```
 
 ::: {.source}
-Source: ggplot2::mpg. A `.source` note under a data table is set in the monospace too.
+Source: ggplot2::mpg.
+:::
+
+::: {.tip}
+Any `tt()` is a data table, set in IBM Plex Mono. A `.source` note under it is set in the monospace too.
 :::
 
 ## Tables of words are set in the serif {.dense}
@@ -197,7 +258,7 @@ tribble(
   twill_words(stub = TRUE)
 ```
 
-::: {.source}
+::: {.tip}
 `.dense` on the slide steps tables and body text down one size. A Markdown table becomes a table of words inside a `::: {.words}` div.
 :::
 
@@ -207,7 +268,11 @@ tribble(
 “The first year was easy. The team knew our business and answered the phone. The renewal was the first time we felt like an account number.”
 
 [Customer]{.quote-name}
-[Retail, eight years a client<br>A pull quote on a slide with an empty title carries the tick]{.quote-role}
+[Retail, eight years a client]{.quote-role}
+:::
+
+::: {.tip}
+A pull quote goes on a slide with an empty `##` title, which still carries the tick.
 :::
 
 ## A split quote sets two views<br>against each other {.wide}
@@ -244,8 +309,8 @@ tribble(
 - I would like one point of contact.
 :::
 
-::: {.mousetype-sm}
-`.quote-list` stacks the same quotes vertically, each marked with a pilcrow. `.mousetype-sm` is the smallest note size.
+::: {.tip}
+`.quote-list` stacks the same quotes vertically, each marked with a pilcrow.
 :::
 
 ## Three numbers<br>make a slide of their own
@@ -256,7 +321,7 @@ tribble(
 
 [74]{.stat-value}
 
-A field is a caps label over an italic line.
+of customers
 :::
 
 ::: {.field}
@@ -264,7 +329,7 @@ A field is a caps label over an italic line.
 
 [41]{.stat-value .emphasize}
 
-`.emphasize` turns one number red. Keep it to one.
+for a lower price
 :::
 
 ::: {.field}
@@ -272,7 +337,7 @@ A field is a caps label over an italic line.
 
 [17]{.stat-value}
 
-A `.stat-value` between them is the big number.
+in the last year
 :::
 ::::
 
@@ -280,11 +345,11 @@ A `.stat-value` between them is the big number.
 All respondents, n = 250.
 :::
 
-## Two tiles set one option<br>against another
-
-::: {.keyline}
-`.tiles-2` carries a phrase in each tile. `.muted` on a tile strikes it through: the option being set aside.
+::: {.tip}
+A field is a caps `.label`, a `.stat-value` and an italic line. `.emphasize` turns one number red; keep it to one.
 :::
+
+## Two tiles set one option<br>against another
 
 :::: {.tiles-2}
 ::: {.tile .muted}
@@ -302,80 +367,88 @@ Changes customers can feel
 
 :::: {.fields .ruled}
 ::: {.field}
-[First]{.label}
+[Who]{.label}
 
-Fields with `.ruled` close a slide under a hairline
+Account leads, not billing
 :::
 
 ::: {.field}
-[Second]{.label}
+[When]{.label}
 
-Up to three are wide columns
+Ninety days before renewal
 :::
 
 ::: {.field}
-[Third]{.label}
+[How]{.label}
 
-Four or more are narrow ones
+A conversation, not an invoice
 :::
 ::::
+
+::: {.tip}
+`.tiles-2` carries a phrase in each tile; `.muted` strikes one through, the option set aside. Fields with `.ruled` close a slide under a hairline: up to three are wide columns, four or more narrow.
+:::
 
 ## Four tiles carry<br>a sentence each {.wide}
 
 :::: {.tiles-4 .ruled}
 ::: {.tile}
-[Tiles]{.label}
+[Listen]{.label}
 
-`.tiles-2` through `.tiles-6` make equal columns.
+Call every account before the renewal notice goes out.
 
 ::: {.mousetype}
-The text is smaller the more tiles there are.
+Owned by the account lead.
 :::
 :::
 
 ::: {.tile}
-[Ruled]{.label}
+[Explain]{.label}
 
-`.ruled` draws one thin rule above the row.
+Show the customer what changed in the price and why.
 
 ::: {.mousetype}
-A `.mousetype` block is a small italic note under the sentence.
+One page, no fine print.
 :::
 :::
 
 ::: {.tile}
-[Wide]{.label}
+[Reward]{.label}
 
-`.wide` on the slide gives four tiles room.
+Give long-standing clients something new each year.
 
 ::: {.mousetype}
-The content runs out to the footer's right edge.
+Not a discount.
 :::
 :::
 
 ::: {.tile}
-[Labels]{.label}
+[Follow up]{.label}
 
-`[Text]{.label}` is the caps label.
+Ask how the renewal went thirty days after it closes.
 
 ::: {.mousetype}
-A `###` heading in a tile is set the same way.
+Tracked in the CRM.
 :::
 :::
 ::::
 
+::: {.tip}
+`.tiles-2` through `.tiles-6` make equal columns; text gets smaller as tiles are added. `.ruled` draws a thin rule above the row. A `.mousetype` block is the small italic note under a sentence. `[Text]{.label}` and a `###` heading in a tile are both caps labels.
+:::
+
 ## A margin reference cites the source beside the text
 
 ::: {.w-66}
-Use it when a slide explains a method or a framework and the citation should sit next to the claim instead of in a footnote.^1^
-
-::: {.text-lg}
-`.text-lg` and `.text-xl` enlarge a block of text.
-:::
+Customers judge a relationship by how its hardest moments are handled, not by its average day.^1^
 :::
 
 ::: {.margin-ref}
 ^1^ Author, A., & Author, B. (2010). Title of the article. *Journal Name*, 12(3), 45--67.
+:::
+
+::: {.tip}
+Use a `.margin-ref` when the citation should sit beside the claim instead of in a footnote. `.text-lg` and `.text-xl` enlarge a block of text.
 :::
 
 # Part Two<br>A divider opens a section {.divider}
@@ -409,7 +482,7 @@ its parts
 ## Dark slides turn the text and the footer light {.dark}
 
 ::: {.keyline}
-Add `.dark` to any slide. For a chart on a dark slide, use `twill_theme(dark = TRUE)`.
+Unemployment peaked in 2009 and took most of a decade to recover.
 :::
 
 ```{r}
@@ -426,13 +499,21 @@ economics |>
   twill_theme(dark = TRUE)
 ```
 
+::: {.tip}
+Add `.dark` to any slide. For a chart on a dark slide, use `twill_theme(dark = TRUE)`.
+:::
+
 ## Icon bullets need a Font Awesome kit
 
 <ul class="fa-ul">
-  <li><span class="fa-li"><i class="fa-solid fa-shield-halved"></i></span>Set `twill: font-awesome:` in the front matter to load your kit.</li>
-  <li><span class="fa-li"><i class="fa-solid fa-users"></i></span>Each bullet takes any icon from the kit.</li>
-  <li><span class="fa-li"><i class="fa-solid fa-binoculars"></i></span>Without a kit, the icons do not appear and the text still reads as a list.</li>
+  <li><span class="fa-li"><i class="fa-solid fa-shield-halved"></i></span>Protect the accounts that are up for renewal this year.</li>
+  <li><span class="fa-li"><i class="fa-solid fa-users"></i></span>Give every account one person to call.</li>
+  <li><span class="fa-li"><i class="fa-solid fa-binoculars"></i></span>Watch for the warning signs ninety days out.</li>
 </ul>
+
+::: {.tip}
+Set `twill: font-awesome:` in the front matter to load your kit; each bullet takes any icon from it. Without a kit, the icons don't appear and the text still reads as a list.
+:::
 
 <!-- Closing slide: the title is the large italic word, the paragraph is the
      small line at the top, and an image, if there is one, sits at the right.
