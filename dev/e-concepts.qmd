@@ -22,7 +22,7 @@ format:
     # its caption underneath.
     auto-stretch: false
 crossref:
-  title-delim: "—"
+  title-delim: "\u00a0—"
 # PR 2: twill.R sets the chart device and size once; a deck will not need this.
 knitr:
   opts_chunk:
@@ -59,6 +59,9 @@ red <- maison_colors[["red"]]
 plum <- maison_colors[["plum"]]
 muted <- "#655F6B"
 pale <- "#B8B6B7"
+ink <- "#28282B"
+mauve <- "#7A6880"
+hairline <- "#EEEAE6"
 serif <- "Newsreader"
 ```
 
@@ -103,8 +106,14 @@ Ability is not the problem: \[Client\] leads the benchmark on expertise and reli
 ```{r}
 #| label: fig-trust
 #| fig-cap: "*Agreement with each statement, % top-two-box*"
-#| fig-height: 2.6
+#| fig-width: 9.375
+#| fig-height: 2.625
+#| out-width: "900px"
 
+# A ledger, drawn in slide pixels: the chart is 900 px wide and 252 px tall
+# (the 9.375 x 2.625 in figure shown at 900 px). Labels sit at the left edge,
+# the scale runs from 240 to 800 px, the values are right-aligned at 900.
+# Each row is 46 px with a hairline under it and a rule above the first.
 trust <- tribble(
   ~statement,              ~client, ~benchmark,
   "Expertise",                  78,         71,
@@ -113,40 +122,44 @@ trust <- tribble(
   "Listens to customers",       41,         58,
   "Acts in our interest",       38,         55
 ) |>
-  mutate(statement = fct_rev(fct_inorder(statement)))
-
-trust_long <- trust |>
-  pivot_longer(c(client, benchmark), names_to = "group", values_to = "share") |>
-  mutate(group = if_else(group == "client", "[Client]", "Benchmark"))
-
-ggplot(trust, aes(y = statement)) +
-  geom_segment(
-    aes(x = benchmark, xend = client, yend = statement),
-    colour = pale, linewidth = 0.8
-  ) +
-  geom_point(aes(x = share, colour = group), data = trust_long, size = 5.5) +
-  # The two values at the right of each row: the client in red, the benchmark
-  # after it in gray italic.
-  geom_text(aes(x = 108, label = client), colour = red, hjust = 1, size = 5.5) +
-  geom_text(
-    aes(x = 109, label = paste("/", benchmark)),
-    colour = muted, fontface = "italic", hjust = 0, size = 5.5
-  ) +
-  scale_colour_manual(
-    values = maison_highlight(c("[Client]", "Benchmark"), "[Client]", base = "mauve"),
-    breaks = c("[Client]", "Benchmark"),
-    name = NULL
-  ) +
-  scale_x_continuous(expand = expansion(0)) +
-  # The value labels sit to the right of the 0 to 100 scale, so drawing must
-  # not stop at the edge of the panel.
-  coord_cartesian(xlim = c(0, 100), clip = "off") +
-  labs(x = NULL, y = NULL) +
-  theme(
-    axis.text.x = element_blank(),
-    axis.text.y = element_text(size = 15),
-    plot.margin = margin(r = 110)
+  mutate(
+    row = row_number(),
+    y = 22 + 46 * (row - 0.5),          # row center, px from the top
+    x_client = 240 + 5.6 * client,      # 0 to 100 onto 240 to 800 px
+    x_bench  = 240 + 5.6 * benchmark
   )
+
+px <- 1 / .pt * 0.75                    # text size: px to ggplot mm
+legend <- tibble(
+  x = c(245, 351), label = c("[CLIENT]", "BENCHMARK"), colour = c(red, mauve)
+)
+
+ggplot(trust) +
+  # the rule above the first row and a hairline under every row
+  annotate("segment", x = 0, xend = 900, y = 22, yend = 22,
+           colour = ink, linewidth = 0.35) +
+  geom_segment(aes(x = 0, xend = 900, y = y + 23, yend = y + 23),
+               colour = hairline, linewidth = 0.35) +
+  geom_segment(aes(x = x_bench, xend = x_client, y = y, yend = y),
+               colour = pale, linewidth = 0.7) +
+  geom_point(aes(x = x_bench, y = y), colour = mauve, size = 5.3) +
+  geom_point(aes(x = x_client, y = y), colour = red, size = 5.3) +
+  geom_text(aes(x = 0, y = y, label = statement), hjust = 0,
+            family = serif, size = 22 * px, colour = ink) +
+  geom_text(aes(x = 856, y = y, label = client), hjust = 1,
+            family = serif, size = 22 * px, colour = red) +
+  geom_text(aes(x = 900, y = y, label = paste("/", benchmark)), hjust = 1,
+            family = serif, fontface = "italic", size = 22 * px, colour = muted) +
+  # legend: caps Hanken over the scale
+  geom_point(aes(x = x, y = 6), data = legend, colour = legend$colour, size = 3.2) +
+  geom_text(aes(x = x + 13, y = 6, label = label), data = legend, hjust = 0,
+            family = "Hanken Grotesk", fontface = "bold", size = 12 * px,
+            colour = ink) +
+  scale_x_continuous(limits = c(0, 900), expand = expansion(0)) +
+  scale_y_reverse(limits = c(252, 0), expand = expansion(0)) +
+  coord_cartesian(clip = "off") +
+  theme_void() +
+  theme(plot.margin = margin(0, 0, 0, 0))
 ```
 
 ::: {.source}
