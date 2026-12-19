@@ -119,7 +119,7 @@ mpg |>
   count(class) |>
   mutate(class = fct_reorder(str_to_title(class), n)) |>
   ggplot(aes(n, class, fill = class == "Suv")) +
-  geom_col(width = 0.6) +
+  geom_col(width = 0.85) +
   geom_text(aes(label = n), hjust = -0.3, size = twill_px(twill_type$value)) +
   scale_fill_manual(
     values = c(maison_colors[["plum"]], maison_colors[["red"]]), guide = "none"
@@ -128,6 +128,7 @@ mpg |>
   labs(x = NULL, y = NULL) +
   twill_theme(grid = FALSE) +
   theme(axis.text.x = element_blank())
+
 ```
 
 ::: {.source}
@@ -178,9 +179,6 @@ ggplot(trust, aes(score, statement)) +
 All respondents, n = 250. Illustrative data.
 :::
 
-::: {.tip}
-Map the color in `aes()` and let maison style the legend: no hand-drawn keys.
-:::
 
 ## Agreement scales use the likert scale
 
