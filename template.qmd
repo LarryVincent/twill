@@ -30,7 +30,7 @@ title-logo: images/logo-placeholder.svg
 # The deck's web address, printed at the right of the footer and linked.
 # Write it without "https://". To set one address for every deck in a
 # project, put `url:` in the project's _quarto.yml instead.
-# url: example.com/deck
+url: client-strategy.conclusivegroup.com
 # Colors and fonts. Naming the file here makes Quarto use the _brand.yml beside
 # this deck even when the deck sits inside a larger Quarto project.
 brand: _brand.yml

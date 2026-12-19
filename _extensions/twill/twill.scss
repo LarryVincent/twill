@@ -1692,7 +1692,6 @@ $twill-struck: mix($twill-ink, $twill-bg, 47%) !default;
   }
 }
 
-
 // -----------------------------------------------------------------------------
 // 14. Footer and page number
 // -----------------------------------------------------------------------------
@@ -1749,9 +1748,9 @@ $twill-struck: mix($twill-ink, $twill-bg, 47%) !default;
   // The web address sits at the right, just left of the page number.
   a.twill-footer-url {
     margin-left: auto;
-    font-family: var(--twill-serif-stack);
+    font-family: var(--twill-sans-stack);
     font-size: $twill-footer-url-size;
-    font-style: italic;
+    font-style: normal;
     line-height: 1;
     color: inherit;
     text-decoration: none;
