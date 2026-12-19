@@ -171,8 +171,8 @@ $twill-footer-height: 58px !default;
 // Bottom of the slide up to the middle of the footer's line of text.
 $twill-footer-center: 36px !default;
 // Where the footer hairline and the page number stop on the right. The
-// footer runs wider than the text above it.
-$twill-footer-edge-right: 72px !default;
+// footer lines up with the right edge of the text column (symmetrical 160px margins).
+$twill-footer-edge-right: 160px !default;
 // Height of a logo in the footer.
 $twill-footer-logo-height: 14px !default;
 // The web address in the footer.
