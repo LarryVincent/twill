@@ -202,13 +202,13 @@ title-slide-attributes:
 | Numbers | A `.fields` block in which each field has a `.stat-value` |
 | Dark slide | `## Title {.dark}` |
 | Accent slide | `## Title {.accent}` |
-| Closing slide | `## Fin. {.fin}` |
+| Closing slide | `## End. {.fin}` |
 
 Two modifiers go on any slide:
 
 | Class | What it does |
 |---|---|
-| `.wide` | Content runs to the footer's right edge (72 from the slide's edge) instead of stopping at the text edge (160). For four tiles, a split quote, or a wide table |
+| `.wide` | Content runs to the footer's right edge instead of stopping at the text edge. With the default symmetrical footer (160 from each edge) the two are the same, so `.wide` only matters if a deck sets `$twill-footer-edge-right` smaller |
 | `.dense` | Body text, keylines and tables step down one size, for a slide that carries a lot of text |
 
 Statement slides are white. Dark, accent and closing slides take their background from `_brand.yml`, so no slide needs a hex code. A slide that sets its own `background-color` or `background-image` keeps it.
@@ -219,7 +219,13 @@ A title can run to two lines. Put `<br>` where the line breaks. Titles stay roma
 
 The slide is 1280 x 720. Text starts 160 from the left edge and everything is set flush left. These measurements, and every type size, are variables at the top of `twill.scss`; a deck can change one in the `scss:defaults` section of its `deck.scss`. Type sizes are multiples of one base size, `$twill-font-size` (20px). Slides scale to the window as a whole; nothing reflows on a small screen.
 
-**The closing slide.** The title is a large italic word at the bottom left of a pale lavender slide. The first paragraph is a small italic line at the top. An image, if there is one, sits at the right. This is the one slide whose title is italic.
+**The closing slide.** The title is a large italic word at the bottom left of a pale lavender slide. This is the one slide whose title is italic. Client decks close on one plain word:
+
+```markdown
+## End. {.fin}
+```
+
+A teaching deck can add a small italic line, which sits at the top, and an image, which sits at the right:
 
 ```markdown
 ## Fin. {.fin}

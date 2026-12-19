@@ -542,10 +542,8 @@ voice |>
 
 <!-- F-Statement, on white. Add .dark for a dark one. -->
 
-## Fin. {.fin}
+## End. {.fin}
 
-<!-- H-Closing-fin-mauve. The drawing is not in the repo: see dev/README.md. -->
-
-To be continued, next week.
-
-![](images/gwen-fine-nose.png)
+<!-- H-Closing-fin-mauve. Client decks close on "End." with no line or image.
+     A teaching deck closes on "Fin.", a line such as "To be continued, next
+     week." and the drawing (not in the repo: see dev/README.md). -->
