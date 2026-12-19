@@ -9,3 +9,5 @@ _quarto_internal_scss_error.scss
 # Rendered output of the starter deck
 /template.html
 /index.html
+dev/*.html
+dev/*_files/
