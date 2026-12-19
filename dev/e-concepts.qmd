@@ -1,0 +1,537 @@
+---
+# Test deck: the direction-E concept slides, rebuilt with the Twill format so
+# the render can be compared against the design canvas. All data is made up.
+#
+# Slides marked "PR 2" use markup the theme does not style yet. They are
+# written the way the finished theme will expect, so this file is also the
+# checklist for that work.
+title: "Reputation Study No. 12"
+subtitle: "What keeps customers committed"
+client: "[Client]"
+date: today
+date-format: "[[Month Year]]"
+context: "Work session"
+title-logo: ../images/logo-placeholder.svg
+brand: ../_brand.yml
+format:
+  twill-revealjs:
+    # PR 2: these two lines and `crossref` below move into the extension.
+    fig-cap-location: top
+    tbl-cap-location: top
+    # Without this, revealjs stretches each chart to fill the slide and moves
+    # its caption underneath.
+    auto-stretch: false
+crossref:
+  title-delim: "—"
+# PR 2: twill.R sets the chart device and size once; a deck will not need this.
+knitr:
+  opts_chunk:
+    dev: ragg_png
+    dpi: 200
+    fig.width: 9.6
+    dev.args:
+      bg: transparent
+---
+
+```{r setup}
+library(dplyr)
+library(tidyr)
+library(forcats)
+library(stringr)
+library(ggplot2)
+library(tinytable)
+library(maison)
+
+# One theme for every chart and one for every table. A chart that needs a
+# variation (no grid, no axes) calls deck_theme() with that argument.
+deck_theme <- function(...) {
+  theme_maison(
+    base_family = "Hanken Grotesk",
+    base_size = 13,
+    background = "transparent",
+    ...
+  )
+}
+theme_set(deck_theme())
+options(tinytable_tt_theme = theme_maison_tt)
+
+red <- maison_colors[["red"]]
+plum <- maison_colors[["plum"]]
+muted <- "#655F6B"
+pale <- "#B8B6B7"
+serif <- "Newsreader"
+```
+
+# Section II<br>Performance — *How much does reputation matter when customers decide to renew?* {.divider}
+
+<!-- E-Section. PR 2: needs .fields; the fields must sit on the divider slide itself -->
+
+:::: {.fields}
+::: {.field}
+[05]{.label}
+
+Familiarity
+:::
+
+::: {.field}
+[06]{.label}
+
+Credibility
+:::
+
+::: {.field}
+[07]{.label}
+
+Commitment
+:::
+
+::: {.field}
+[08]{.label}
+
+Advocacy
+:::
+::::
+
+## Customers trust your competence,<br>but *question your intentions.*
+
+<!-- E-Finding. PR 2: needs caption style ("Figure 1 — caption", above the chart) and .source -->
+
+::: {.keyline}
+Ability is not the problem: \[Client\] leads the benchmark on expertise and reliability. Intent is, trailing by 17 points on listening and acting in the customer’s interest.
+:::
+
+```{r}
+#| label: fig-trust
+#| fig-cap: "*Agreement with each statement, % top-two-box*"
+#| fig-height: 2.6
+
+trust <- tribble(
+  ~statement,              ~client, ~benchmark,
+  "Expertise",                  78,         71,
+  "Reliability",                74,         69,
+  "Transparency",               52,         63,
+  "Listens to customers",       41,         58,
+  "Acts in our interest",       38,         55
+) |>
+  mutate(statement = fct_rev(fct_inorder(statement)))
+
+trust_long <- trust |>
+  pivot_longer(c(client, benchmark), names_to = "group", values_to = "share") |>
+  mutate(group = if_else(group == "client", "[Client]", "Benchmark"))
+
+ggplot(trust, aes(y = statement)) +
+  geom_segment(
+    aes(x = benchmark, xend = client, yend = statement),
+    colour = pale, linewidth = 0.8
+  ) +
+  geom_point(aes(x = share, colour = group), data = trust_long, size = 5.5) +
+  # The two values at the right of each row: the client in red, the benchmark
+  # after it in gray italic.
+  geom_text(aes(x = 108, label = client), colour = red, hjust = 1, size = 5.5) +
+  geom_text(
+    aes(x = 109, label = paste("/", benchmark)),
+    colour = muted, fontface = "italic", hjust = 0, size = 5.5
+  ) +
+  scale_colour_manual(
+    values = maison_highlight(c("[Client]", "Benchmark"), "[Client]", base = "mauve"),
+    breaks = c("[Client]", "Benchmark"),
+    name = NULL
+  ) +
+  scale_x_continuous(expand = expansion(0)) +
+  # The value labels sit to the right of the 0 to 100 scale, so drawing must
+  # not stop at the edge of the panel.
+  coord_cartesian(xlim = c(0, 100), clip = "off") +
+  labs(x = NULL, y = NULL) +
+  theme(
+    axis.text.x = element_blank(),
+    axis.text.y = element_text(size = 15),
+    plot.margin = margin(r = 110)
+  )
+```
+
+::: {.source}
+All respondents, n = \[N\]. Illustrative data.
+:::
+
+## The drivers that matter most<br>*are the ones that lag.*
+
+<!-- E-Table. PR 2: needs caption style ("Table 1 — caption"), table type sizes and .source -->
+
+```{r}
+#| label: tbl-drivers
+#| tbl-cap: "*Commitment drivers, ranked by importance*"
+
+drivers <- tribble(
+  ~rank, ~driver,               ~performance, ~gap,
+      1, "Roadmap clarity",               38,  -14,
+      2, "Responsiveness",                44,   -9,
+      3, "Pricing stability",             31,  -17,
+      4, "Product reliability",           72,    6,
+      5, "Ease of integration",           58,    2
+)
+
+drivers |>
+  transmute(
+    Rank = rank,
+    Driver = driver,
+    Performance = paste0(performance, "%"),
+    # A true minus sign, and a plus sign on the gains.
+    `vs benchmark` = sprintf("%+d", gap) |> str_replace("-", "\u2212")
+  ) |>
+  tt(width = 1) |>
+  style_tt(j = 1:2, align = "l") |>
+  style_tt(j = 3:4, align = "r") |>
+  style_tt(i = seq_len(nrow(drivers)), j = 1, italic = TRUE, color = muted) |>
+  style_tt(i = which(drivers$gap < 0), j = 4, color = red)
+```
+
+::: {.source}
+Importance is derived from intent to renew. Performance is % top-two-box. Illustrative data.
+:::
+
+##
+
+<!-- E-Quote. PR 2: needs the quote restyle (tick above, italic quote, no drawn quote mark, caps role over italic lines) -->
+
+::: {.pull-quote}
+“They’re a vendor, not a partner. Every renewal feels like a negotiation we have to win.”
+
+[IT director]{.quote-name}
+[Enterprise customer, detractor<br>One of \[N\] verbatims on partnership]{.quote-role}
+:::
+
+## Three numbers<br>*to carry into the room.*
+
+<!-- E-Numbers. PR 2: needs .fields with .stat-value (the numbers slide) and .source -->
+
+:::: {.fields}
+::: {.field}
+[Expertise]{.label}
+
+[78]{.stat-value}
+
+Top-two-box. Leads the benchmark by 7.
+:::
+
+::: {.field}
+[Acts in our interest]{.label}
+
+[38]{.stat-value .emphasize}
+
+Top-two-box. Trails the benchmark by 17.
+:::
+
+::: {.field}
+[Intent to renew]{.label}
+
+[64]{.stat-value}
+
+Definitely or probably will renew.
+:::
+::::
+
+::: {.source}
+All respondents, n = \[N\]. Illustrative data.
+:::
+
+## Almost half of customers<br>*are a flight risk.*
+
+<!-- F-Stacked. PR 2: needs caption style and .source -->
+
+```{r}
+#| label: fig-risk
+#| fig-cap: "*Three signals of flight risk, % of respondents*"
+#| fig-height: 3.3
+
+signals <- tribble(
+  ~signal,                          ~answer,           ~share, ~tone,
+  "Intent to renew",                "Definitely",          31, "held",
+  "Intent to renew",                "Probably",            24, "leaning",
+  "Intent to renew",                "Unsure",              27, "unsure",
+  "Intent to renew",                "Probably not",        12, "at risk",
+  "Intent to renew",                "Definitely not",       6, "leaving",
+  "Planned usage, next 12 months",  "Increase",            18, "held",
+  "Planned usage, next 12 months",  "Same",                37, "leaning",
+  "Planned usage, next 12 months",  "Decrease",            29, "at risk",
+  "Planned usage, next 12 months",  "Replace",             16, "leaving",
+  "Evaluates alternatives",         "Never",               22, "held",
+  "Evaluates alternatives",         "Every few years",     33, "leaning",
+  "Evaluates alternatives",         "Every year",          28, "at risk",
+  "Evaluates alternatives",         "Constantly",          17, "leaving"
+) |>
+  mutate(signal = fct_inorder(signal)) |>
+  group_by(signal) |>
+  mutate(start = cumsum(share) - share, end = start + share) |>
+  ungroup()
+
+# Plum for customers who are staying; red, in three strengths, for the share
+# at risk.
+tones <- c(
+  held = plum,
+  leaning = "#B3A6B8",
+  unsure = "#F2C4C5",
+  `at risk` = "#DB7A7C",
+  leaving = red
+)
+
+risk_plot <- signals |>
+  mutate(
+    # "Definitely not" is wider than its 6% segment, so it takes two lines.
+    answer = if_else(share < 10, str_replace(answer, " ", "\n"), answer)
+  ) |>
+  ggplot() +
+  geom_rect(aes(xmin = start, xmax = end, ymin = 0, ymax = 1, fill = tone)) +
+  geom_text(
+    aes(x = start + 0.8, y = 0.5, label = share, colour = maison_label_color(tones[tone])),
+    hjust = 0, size = 4.4
+  ) +
+  geom_text(
+    aes(x = start, y = -0.25, label = answer),
+    hjust = 0, vjust = 1, family = serif, fontface = "italic",
+    colour = muted, size = 4.2, lineheight = 0.9
+  ) +
+  facet_wrap(vars(signal), ncol = 1, labeller = as_labeller(toupper)) +
+  scale_fill_manual(values = tones, guide = "none") +
+  scale_colour_identity() +
+  scale_x_continuous(expand = expansion(0)) +
+  scale_y_continuous(limits = c(-1.5, 1), expand = expansion(0)) +
+  # The last answer label runs past the end of its bar.
+  coord_cartesian(xlim = c(0, 100), clip = "off") +
+  deck_theme(void = TRUE) +
+  theme(
+    strip.text = element_text(face = "bold", size = 9.5, hjust = 0, margin = margin(b = 4)),
+    strip.clip = "off",
+    panel.spacing.y = unit(2, "pt"),
+    plot.margin = margin(r = 30)
+  )
+
+risk_plot
+```
+
+::: {.source}
+Red marks the share at risk. All respondents, n = \[N\]. Illustrative data.
+:::
+
+## Almost half of customers<br>*are a flight risk.*
+
+<!-- F-Stacked-keyline: the same chart with a keyline above it. PR 2: needs caption style and .source -->
+
+::: {.keyline}
+Intent is only the first signal. Nearly as many plan to use less, and a third are already shopping, so the risk is wider than the renewal question suggests.
+:::
+
+```{r}
+#| label: fig-risk-keyline
+#| fig-cap: "*Three signals of flight risk, % of respondents*"
+#| fig-height: 2.6
+
+risk_plot
+```
+
+::: {.source}
+Red marks the share at risk. All respondents, n = \[N\]. Illustrative data.
+:::
+
+## Each segment is held<br>*by a different force.*
+
+<!-- F-Multiples. PR 2: needs caption style -->
+
+::: {.keyline}
+Advocates sit well above average on affective, normative and economic commitment. Hostages sit just as far below, held by force and habit. The Unanchored barely move from the average, and that is the finding: nothing strong holds them or pushes them away.
+:::
+
+```{r}
+#| label: fig-commitment
+#| fig-cap: "*Deviation from the average on five types of commitment, by segment*"
+#| fig-height: 2.5
+
+commitment <- tribble(
+  ~type,        ~Advocates, ~Hostages, ~Unanchored,
+  "Affective",          11,       -10,           1,
+  "Normative",           9,        -7,          -1,
+  "Economic",            6,        -3,           0,
+  "Forced",             -8,        12,          -2,
+  "Habitual",           -4,         9,           1
+) |>
+  pivot_longer(-type, names_to = "segment", values_to = "deviation") |>
+  mutate(
+    type = fct_rev(fct_inorder(type)),
+    direction = if_else(deviation >= 0, "above", "below")
+  )
+
+ggplot(commitment, aes(deviation, type, fill = direction)) +
+  geom_col(width = 0.5) +
+  geom_vline(
+    xintercept = 0, colour = maison_colors[["ink"]],
+    linewidth = 0.4, linetype = "solid"
+  ) +
+  facet_wrap(vars(segment), nrow = 1, labeller = as_labeller(toupper)) +
+  scale_fill_manual(values = c(above = plum, below = pale), guide = "none") +
+  scale_x_continuous(limits = c(-14, 14)) +
+  labs(x = NULL, y = NULL) +
+  deck_theme(grid = FALSE) +
+  theme(
+    axis.text.x = element_blank(),
+    strip.text = element_text(face = "bold", size = 9.5, hjust = 0.5),
+    panel.spacing.x = unit(28, "pt")
+  )
+```
+
+## Relevance is<br>*highly polarized.*
+
+<!-- F-Split. PR 2: needs the quote restyle (italic quotes, caps role over an italic line, no dividing rule) -->
+
+::::: {.split-quote}
+:::: {.columns}
+
+::: {.column width="50%"}
+### The good
+
+[“They represent our history and our future.”]{.quote-text}
+
+[Customer]{.quote-name}
+[Information technology]{.quote-role}
+:::
+
+::: {.column width="50%"}
+### The not so good
+
+[“They used to lead the market. Now they’re becoming less relevant.”]{.quote-text}
+
+[Customer]{.quote-name}
+[Information technology]{.quote-role}
+:::
+
+::::
+:::::
+
+## This is not<br>*a messaging problem.*
+
+<!-- F-Contrast. PR 2: needs tiles restyled for E (label over large text, gray "not this"), .fields under a hairline, and .source -->
+
+::: {.keyline}
+Resist treating these findings as a campaign brief. In service relationships, reputation follows operational consistency, not communications.
+:::
+
+:::: {.tiles-2}
+::: {.tile .muted}
+[Not this]{.label}
+
+New messaging, repositioning or price concessions
+:::
+
+::: {.tile}
+[This]{.label}
+
+Operational changes customers can feel
+:::
+::::
+
+:::: {.fields .ruled}
+::: {.field}
+[Surprise and delight]{.label}
+
+Small gestures that show the account is watched
+:::
+
+::: {.field}
+[Keep support teams]{.label}
+
+Less turnover, so customers stop re-explaining
+:::
+
+::: {.field}
+[Compete on service]{.label}
+
+Make reliability the reason to stay
+:::
+::::
+
+::: {.source}
+Heskett, J. L., Jones, T. O., Loveman, G. W., Sasser, W. E., and Schlesinger, L. A. (2008). Putting the service-profit chain to work. *Harvard Business Review*, 86(7/8), 118–129.
+:::
+
+## Four values,<br>*one standard.*
+
+<!-- F-Values. PR 2: needs tiles restyled for E (one thin rule above the row, label, statement, small italic note) -->
+
+:::: {.tiles-4 .ruled}
+::: {.tile}
+[Evidence]{.label}
+
+We show the proof people need before they decide.
+
+::: {.mousetype}
+Every claim rests on data our customers can check, and it arrives early enough to shape the decision.
+:::
+:::
+
+::: {.tile}
+[Customers first]{.label}
+
+We design around the person who has to live with the outcome.
+
+::: {.mousetype}
+Each step is built to take work off the people we serve and to make their next choice simpler.
+:::
+:::
+
+::: {.tile}
+[Keep learning]{.label}
+
+We get sharper with every project, and size becomes an advantage.
+
+::: {.mousetype}
+A large and growing record of past work teaches us to act sooner and to improve what we recommend.
+:::
+:::
+
+::: {.tile}
+[Shared purpose]{.label}
+
+We answer to a purpose larger than any one product.
+
+::: {.mousetype}
+Our work earns attention. Our people earn trust. We hold ourselves to the standard the company was founded on.
+:::
+:::
+::::
+
+## How the brand<br>*sounds.* {.dense}
+
+<!-- F-TextTable. PR 2: needs .dense, caption style, and text-table styles (caps first column, italic and gray columns) -->
+
+```{r}
+#| label: tbl-voice
+#| tbl-cap: "*Voice attributes*"
+
+voice <- tribble(
+  ~Attribute, ~`What it means`, ~Feels, ~`But not`,
+  "Level",
+  "Calm, even when the news is exciting. We write from beside the people we serve, never from above them.",
+  "Steady, cooperative, respectful",
+  "Passive, timid, unambitious",
+  "Purposeful",
+  "Urgent with a reason. Verbs are active and often imperative, with a rhythm that moves the reader forward.",
+  "Directed, energetic, ambitious",
+  "Dogmatic, frantic, narrow",
+  "Warm",
+  "We name worries and hopes plainly. Warmth comes from accuracy and care, not adjectives.",
+  "Kind, attentive, human",
+  "Sentimental, soft, vague",
+  "Exact",
+  "Every word earns its place. Claims are specific and sourced, and jargon is translated.",
+  "Clear, specific, confident",
+  "Stiff, cold, pedantic"
+)
+
+voice |>
+  tt(width = c(0.16, 0.44, 0.2, 0.2)) |>
+  style_tt(j = 1:4, align = "l") |>
+  style_tt(i = seq_len(nrow(voice)), j = 3:4, italic = TRUE) |>
+  style_tt(i = seq_len(nrow(voice)), j = 4, color = "#8A848F")
+```
+
+## Customers forgive a slow vendor. *They don’t forgive an unpredictable one.* {.statement}
+
+<!-- F-Statement. The canvas shows this on white; .statement is dark today. PR 2: decide which. -->
