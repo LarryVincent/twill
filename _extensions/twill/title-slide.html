@@ -10,9 +10,27 @@
     title       The deck title, in roman.
     subtitle    Set in italic on the line under the title.
     summary     One or two sentences under the title.
-    client      Who the deck is presented to.   } up to three columns under
-    date        Presentation date.              } the title, each a small
-    context     The occasion ("Work session").  } caps label over an italic line
+    client      Who the deck is presented to.
+    date        Presentation date. Words ("Spring 2027") print as written;
+                `today` or a date in figures follows date-format.
+    context     The occasion ("Work session").
+                These three are up to three columns under the title, each a
+                small caps label over an italic line.
+    title-columns
+                The same row of columns with labels of your own, in place of
+                CLIENT / DATE / CONTEXT. A list of `label` and `value` pairs:
+
+                    title-columns:
+                      - label: Course
+                        value: "GSBA 509"
+                      - label: Date
+                        value: "Spring 2027"
+                      - label: Case
+                        value: "The renewal problem"
+
+                When it is set, client, date and context are not printed. A
+                value is printed exactly as written. (The key is not plain
+                `columns` because Quarto keeps that name for another option.)
     title-logo  Path to a logo image: large at the bottom left of the title
                 slide, small at the left of the footer.
     wordmark    A name in place of the logo ("ACME RESEARCH"), set in small
@@ -40,6 +58,14 @@ $for(summary)$
   <p class="twill-title-summary">$summary$</p>
 $endfor$
   <div class="twill-title-fields">
+$if(title-columns)$
+$for(title-columns)$
+    <div class="twill-title-field">
+      <p class="twill-title-label">$it.label$</p>
+      <p>$it.value$</p>
+    </div>
+$endfor$
+$else$
 $if(client)$
     <div class="twill-title-field">
       <p class="twill-title-label">Client</p>
@@ -57,6 +83,7 @@ $if(context)$
       <p class="twill-title-label">Context</p>
       <p>$context$</p>
     </div>
+$endif$
 $endif$
   </div>
 $if(title-logo)$

@@ -26,14 +26,17 @@
        - `sans` or `serif` is set but no Adobe Fonts project was loaded, so
          the face will show only where it is installed on the computer.
 
-  2. DARK SLIDES WITHOUT HEX CODES
+  2. SLIDE BACKGROUNDS WITHOUT HEX CODES
      revealjs sets a slide's background from an attribute on the slide, not
-     from CSS, so a class alone cannot make a slide dark. This filter fills
-     in the attribute from _brand.yml:
+     from CSS, so a class alone cannot color a slide. This filter fills in
+     the attribute from _brand.yml:
 
-         ## A big sentence {.statement}   ->  background: brand `dark`
          ## A dark slide {.dark}          ->  background: brand `dark`
          ## An accent slide {.accent}     ->  background: brand `primary`
+         ## Fin. {.fin}                   ->  background: palette `lavender`
+
+     Statement slides are white. Add .dark to make one dark:
+     `## A big sentence {.statement .dark}`.
 
      A slide that sets its own background (color, image, video, or iframe)
      is left alone. The title slide is white; a deck makes it dark by
@@ -57,21 +60,28 @@
      `url:` in the front matter (or in _quarto.yml, for a whole project) is
      printed in the footer by title-slide.html. This filter tidies it: the
      footer shows the address without "https://" and links to it with.
+
+  5. A DATE WRITTEN AS TEXT
+     Quarto reads `date:` as a calendar date and reformats it, so
+     `date: "Spring 2027"` would print as 2027-01-01. When the deck's own
+     front matter gives a date with a letter in it ("Spring 2027",
+     "Week 7", "December 2026"), this filter passes the words through as
+     written. A date in figures (2026-12-19) and the keywords `today`, `now`
+     and `last-modified` are still formatted by Quarto with `date-format`.
 =========================================================================== ]]
 
--- Colors used only if _brand.yml is missing or has no `dark` / `primary`.
-local FALLBACK = { dark = "#251E2B", primary = "#C0292D" }
+-- Colors used only if _brand.yml is missing or does not define the name.
+local FALLBACK = { dark = "#251E2B", primary = "#C0292D", lavender = "#D7D2D9" }
 
--- Slide classes that imply a background, and the brand role each one uses.
+-- Slide classes that imply a background, and the brand color each one uses:
+-- a role (dark, primary) or a palette name (lavender).
 local BACKGROUND_ROLE = {
-  ["statement"]    = "dark",
-  ["statement-sm"] = "dark",
-  ["statement-xs"] = "dark",
-  ["dark"]         = "dark",
-  ["accent"]       = "primary",
+  ["dark"]   = "dark",
+  ["accent"] = "primary",
+  ["fin"]    = "lavender",
 }
 
--- Look up a color role in _brand.yml.
+-- Look up a color role or palette name in _brand.yml.
 --
 -- Quarto's brand API changed between releases:
 --   1.6        get_color(name)
@@ -92,7 +102,9 @@ local function brand_color(role)
     else
       ok, color = pcall(api.get_color, role)
     end
-    if ok and type(color) == "string" then return color end
+    -- A name the brand file does not define can come back as the name
+    -- itself; only a real color value is accepted.
+    if ok and type(color) == "string" and color:match("^#%x+$") then return color end
   end
   return FALLBACK[role]
 end
@@ -132,6 +144,44 @@ local function has_background(el)
     end
   end
   return false
+end
+
+-- The `date:` line of the deck's own front matter, exactly as typed, or nil.
+-- Quarto has already reformatted meta.date by the time a filter runs, so the
+-- only place the original words survive is the source file.
+local function date_as_written()
+  local path = quarto.doc and quarto.doc.input_file
+  if not path then return nil end
+  local file = io.open(path, "r")
+  if not file then return nil end
+  local first = file:read("l")
+  if not first or not first:match("^%-%-%-%s*$") then
+    file:close()
+    return nil
+  end
+  local found = nil
+  for line in file:lines() do
+    if line:match("^%-%-%-%s*$") or line:match("^%.%.%.%s*$") then break end
+    local value = line:match("^date:%s*(.-)%s*$")
+    if value then
+      found = value
+      break
+    end
+  end
+  file:close()
+  if not found then return nil end
+
+  -- Take off the quotes, or an unquoted value's trailing comment.
+  local quoted = found:match('^"(.*)"') or found:match("^'(.*)'")
+  local text = quoted or found:gsub("%s+#.*$", "")
+  local keywords = { ["today"] = true, ["now"] = true, ["last-modified"] = true }
+  -- Words only: no letters means a date in figures, and code (`r ...`,
+  -- {{< ... >}}) is left for Quarto to run.
+  if text == "" or keywords[text:lower()] then return nil end
+  if not text:match("%a") or text:match("[`{]") then return nil end
+  -- An ISO date with a time (2026-12-19T09:00) has a letter but is figures.
+  if text:match("^%d%d%d%d%-%d%d%-%d%d") then return nil end
+  return text
 end
 
 local function head_and_title(meta)
@@ -204,6 +254,14 @@ local function head_and_title(meta)
       local href = url:match("^%a[%w+.-]*://") and url or ("https://" .. text)
       meta["twill-url-text"] = pandoc.MetaString(text)
       meta["twill-url-href"] = pandoc.MetaString(href)
+    end
+  end
+
+  -- A date written as text prints as written (see 5 above).
+  if meta.date ~= nil then
+    local ok, text = pcall(date_as_written)
+    if ok and text then
+      meta.date = pandoc.MetaInlines(pandoc.Inlines(pandoc.Str(text)))
     end
   end
 

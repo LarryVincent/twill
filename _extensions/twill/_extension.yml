@@ -1,6 +1,6 @@
 title: Twill
 author: Laurence Vincent
-version: 0.2.0
+version: 0.3.0
 quarto-required: ">=1.6.0"
 contributes:
   formats:
@@ -20,6 +20,20 @@ contributes:
       margin: 0
       # The current page number alone, without the total.
       slide-number: c
+      # No navigation menu and no progress bar: the footer is the only
+      # furniture on a slide.
+      menu: false
+      progress: false
+      # Without this, revealjs stretches a chart to fill the slide and moves
+      # its caption underneath. Charts are drawn at the size they are shown.
+      auto-stretch: false
+      # Captions sit above the figure or table: "Figure 6 — caption".
+      fig-cap-location: top
+      tbl-cap-location: top
+      # The em dash between the label and the caption. \u00a0 is a
+      # non-breaking space, so the dash never starts a line.
+      crossref:
+        title-delim: "\u00a0—"
       execute:
         echo: false
         warning: false

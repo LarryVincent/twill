@@ -2,35 +2,17 @@
 # Test deck: the direction-E concept slides, rebuilt with the Twill format so
 # the render can be compared against the design canvas. All data is made up.
 #
-# Slides marked "PR 2" use markup the theme does not style yet. They are
-# written the way the finished theme will expect, so this file is also the
-# checklist for that work.
+# Each slide names the concept board it rebuilds in a comment under its
+# title. Charts are drawn in slide pixels (see "Drawing in slide pixels" in
+# twill.R) so they line up with the type around them.
 title: "Reputation Study No. 12"
 subtitle: "What keeps customers committed"
 client: "[Client]"
-date: today
-date-format: "[[Month Year]]"
+date: "[Month Year]"
 context: "Work session"
 title-logo: images/Conclusive_logo_VintageBlack.png
 brand: ../_brand.yml
-format:
-  twill-revealjs:
-    # PR 2: these two lines and `crossref` below move into the extension.
-    fig-cap-location: top
-    tbl-cap-location: top
-    # Without this, revealjs stretches each chart to fill the slide and moves
-    # its caption underneath.
-    auto-stretch: false
-crossref:
-  title-delim: "\u00a0—"
-# PR 2: twill.R sets the chart device and size once; a deck will not need this.
-knitr:
-  opts_chunk:
-    dev: ragg_png
-    dpi: 200
-    fig.width: 9.6
-    dev.args:
-      bg: transparent
+format: twill-revealjs
 ---
 
 ```{r setup}
@@ -38,36 +20,33 @@ library(dplyr)
 library(tidyr)
 library(forcats)
 library(stringr)
-library(ggplot2)
-library(tinytable)
-library(maison)
 
-# One theme for every chart and one for every table. A chart that needs a
-# variation (no grid, no axes) calls deck_theme() with that argument.
-deck_theme <- function(...) {
-  theme_maison(
-    base_family = "Newsreader",
-    base_size = 13,
-    background = "transparent",
-    ...
+# Chart and table defaults: maison theme, Newsreader, ragg, transparent
+# background. This deck sits one folder below twill.R.
+source("../twill.R")
+
+# maison colors, by hex.
+red <- maison_colors[["red"]]         # #C0292D
+plum <- maison_colors[["plum"]]       # #463752
+mauve <- maison_colors[["mauve"]]     # #7A6880
+ink <- maison_colors[["ink"]]         # #28282B
+muted <- "#655F6B"                    # secondary figures
+note <- "#4A4550"                     # small italic labels
+pale <- "#B8B6B7"                     # connectors, bars below average
+hairline <- "#EEEAE6"                 # row rules in a ledger
+
+# A caps label in a chart: Hanken Grotesk bold with letter spacing.
+caps_text <- function(mapping, data = NULL, ...) {
+  geom_text(
+    mapping, data = data, hjust = 0, family = twill_sans, fontface = "bold",
+    size = twill_px(twill_type$caps), colour = ink, ...
   )
 }
-theme_set(deck_theme())
-options(tinytable_tt_theme = theme_maison_tt)
-
-red <- maison_colors[["red"]]
-plum <- maison_colors[["plum"]]
-muted <- "#655F6B"
-pale <- "#B8B6B7"
-ink <- "#28282B"
-mauve <- "#7A6880"
-hairline <- "#EEEAE6"
-serif <- "Newsreader"
 ```
 
 # Section II<br>Performance — How much does reputation matter when customers decide to renew? {.divider}
 
-<!-- E-Section. PR 2: needs .fields; the fields must sit on the divider slide itself -->
+<!-- E-Section -->
 
 :::: {.fields}
 ::: {.field}
@@ -97,7 +76,7 @@ Advocacy
 
 ## Customers trust your competence,<br>but question your intentions.
 
-<!-- E-Finding. PR 2: needs caption style ("Figure 1 — caption", above the chart) and .source -->
+<!-- E-Finding -->
 
 ::: {.keyline}
 Ability is not the problem: \[Client\] leads the benchmark on expertise and reliability. Intent is, trailing by 17 points on listening and acting in the customer’s interest.
@@ -129,37 +108,30 @@ trust <- tribble(
     x_bench  = 240 + 5.6 * benchmark
   )
 
-px <- 1 / .pt * 0.75                    # text size: px to ggplot mm
 legend <- tibble(
-  x = c(245, 351), label = c("[CLIENT]", "BENCHMARK"), colour = c(red, mauve)
+  x = c(245, 351), label = twill_caps(c("[Client]", "Benchmark")), colour = c(red, mauve)
 )
 
 ggplot(trust) +
   # the rule above the first row and a hairline under every row
   annotate("segment", x = 0, xend = 900, y = 22, yend = 22,
-           colour = ink, linewidth = 0.35) +
+           colour = ink, linewidth = twill_px(1)) +
   geom_segment(aes(x = 0, xend = 900, y = y + 23, yend = y + 23),
-               colour = hairline, linewidth = 0.35) +
+               colour = hairline, linewidth = twill_px(1)) +
   geom_segment(aes(x = x_bench, xend = x_client, y = y, yend = y),
-               colour = pale, linewidth = 0.7) +
+               colour = pale, linewidth = twill_px(2)) +
   geom_point(aes(x = x_bench, y = y), colour = mauve, size = 5.3) +
   geom_point(aes(x = x_client, y = y), colour = red, size = 5.3) +
   geom_text(aes(x = 0, y = y, label = statement), hjust = 0,
-            family = serif, size = 22 * px, colour = ink) +
+            size = twill_px(twill_type$body), colour = ink) +
   geom_text(aes(x = 856, y = y, label = client), hjust = 1,
-            family = serif, size = 22 * px, colour = red) +
+            size = twill_px(twill_type$body), colour = red) +
   geom_text(aes(x = 900, y = y, label = paste("/", benchmark)), hjust = 1,
-            family = serif, fontface = "italic", size = 22 * px, colour = muted) +
+            fontface = "italic", size = twill_px(twill_type$body), colour = muted) +
   # legend: caps Hanken over the scale
   geom_point(aes(x = x, y = 6), data = legend, colour = legend$colour, size = 3.2) +
-  geom_text(aes(x = x + 13, y = 6, label = label), data = legend, hjust = 0,
-            family = "Hanken Grotesk", fontface = "bold", size = 12 * px,
-            colour = ink) +
-  scale_x_continuous(limits = c(0, 900), expand = expansion(0)) +
-  scale_y_reverse(limits = c(252, 0), expand = expansion(0)) +
-  coord_cartesian(clip = "off") +
-  theme_void() +
-  theme(plot.margin = margin(0, 0, 0, 0))
+  caps_text(aes(x = x + 13, y = 6, label = label), data = legend) +
+  twill_canvas(900, 252)
 ```
 
 ::: {.source}
@@ -168,34 +140,36 @@ All respondents, n = \[N\]. Illustrative data.
 
 ## The drivers that matter most<br>are the ones that lag.
 
-<!-- E-Table. PR 2: needs caption style ("Table 1 — caption"), table type sizes and .source -->
+<!-- J-Table-allmono: a data table, set entirely in IBM Plex Mono -->
 
 ```{r}
 #| label: tbl-drivers
 #| tbl-cap: "*Commitment drivers, ranked by importance*"
 
 drivers <- tribble(
-  ~rank, ~driver,               ~performance, ~gap,
-      1, "Roadmap clarity",               38,  -14,
-      2, "Responsiveness",                44,   -9,
-      3, "Pricing stability",             31,  -17,
-      4, "Product reliability",           72,    6,
-      5, "Ease of integration",           58,    2
-)
+  ~rank, ~driver,               ~importance, ~performance, ~benchmark,
+      1, "Roadmap clarity",            0.42,           38,         52,
+      2, "Responsiveness",             0.37,           44,         53,
+      3, "Pricing stability",          0.31,           31,         48,
+      4, "Product reliability",        0.28,           72,         66,
+      5, "Ease of integration",        0.19,           58,         56
+) |>
+  mutate(gap = performance - benchmark)
 
 drivers |>
   transmute(
     Rank = rank,
     Driver = driver,
+    Importance = sprintf("%.2f", importance),
     Performance = paste0(performance, "%"),
+    Benchmark = paste0(benchmark, "%"),
     # A true minus sign, and a plus sign on the gains.
-    `vs benchmark` = sprintf("%+d", gap) |> str_replace("-", "\u2212")
+    Gap = sprintf("%+d", gap) |> str_replace("-", "\u2212")
   ) |>
-  tt(width = 1) |>
-  style_tt(j = 1:2, align = "l") |>
-  style_tt(j = 3:4, align = "r") |>
-  style_tt(i = seq_len(nrow(drivers)), j = 1, italic = TRUE, color = muted) |>
-  style_tt(i = which(drivers$gap < 0), j = 4, color = red)
+  tt() |>
+  style_tt(j = 2, align = "l") |>
+  style_tt(i = seq_len(nrow(drivers)), j = c(1, 5), color = muted) |>
+  style_tt(i = which(drivers$gap < 0), j = 6, color = red)
 ```
 
 ::: {.source}
@@ -204,7 +178,7 @@ Importance is derived from intent to renew. Performance is % top-two-box. Illust
 
 ##
 
-<!-- E-Quote. PR 2: needs the quote restyle (tick above, italic quote, no drawn quote mark, caps role over italic lines) -->
+<!-- E-Quote -->
 
 ::: {.pull-quote}
 “They’re a vendor, not a partner. Every renewal feels like a negotiation we have to win.”
@@ -215,7 +189,7 @@ Importance is derived from intent to renew. Performance is % top-two-box. Illust
 
 ## Three numbers<br>to carry into the room.
 
-<!-- E-Numbers. PR 2: needs .fields with .stat-value (the numbers slide) and .source -->
+<!-- E-Numbers -->
 
 :::: {.fields}
 ::: {.field}
@@ -249,12 +223,14 @@ All respondents, n = \[N\]. Illustrative data.
 
 ## Almost half of customers<br>are a flight risk.
 
-<!-- F-Stacked. PR 2: needs caption style and .source -->
+<!-- F-Stacked -->
 
 ```{r}
 #| label: fig-risk
 #| fig-cap: "*Three signals of flight risk, % of respondents*"
-#| fig-height: 3.3
+#| fig-width: 10
+#| fig-height: !expr 275 / 96
+#| out-width: "960px"
 
 signals <- tribble(
   ~signal,                          ~answer,           ~share, ~tone,
@@ -278,47 +254,51 @@ signals <- tribble(
   ungroup()
 
 # Plum for customers who are staying; red, in three strengths, for the share
-# at risk.
-tones <- c(
-  held = plum,
-  leaning = "#B3A6B8",
-  unsure = "#F2C4C5",
-  `at risk` = "#DB7A7C",
-  leaving = red
+# at risk. `on` is the color of the figure printed on each fill.
+tones <- tribble(
+  ~tone,      ~fill,     ~on,
+  "held",     plum,      "#FFFFFF",
+  "leaning",  "#B3A6B8", ink,
+  "unsure",   "#F2C4C5", ink,
+  "at risk",  "#DB7A7C", "#FFFFFF",
+  "leaving",  red,       "#FFFFFF"
 )
 
-risk_plot <- signals |>
-  mutate(
-    # "Definitely not" is wider than its 6% segment, so it takes two lines.
-    answer = if_else(share < 10, str_replace(answer, " ", "\n"), answer)
-  ) |>
-  ggplot() +
-  geom_rect(aes(xmin = start, xmax = end, ymin = 0, ymax = 1, fill = tone)) +
-  geom_text(
-    aes(x = start + 0.8, y = 0.5, label = share, colour = maison_label_color(tones[tone])),
-    hjust = 0, size = 4.4
-  ) +
-  geom_text(
-    aes(x = start, y = -0.25, label = answer),
-    hjust = 0, vjust = 1, family = serif, fontface = "italic",
-    colour = muted, size = 4.2, lineheight = 0.9
-  ) +
-  facet_wrap(vars(signal), ncol = 1, labeller = as_labeller(toupper)) +
-  scale_fill_manual(values = tones, guide = "none") +
-  scale_colour_identity() +
-  scale_x_continuous(expand = expansion(0)) +
-  scale_y_continuous(limits = c(-1.5, 1), expand = expansion(0)) +
-  # The last answer label runs past the end of its bar.
-  coord_cartesian(xlim = c(0, 100), clip = "off") +
-  deck_theme(void = TRUE) +
-  theme(
-    strip.text = element_text(face = "bold", size = 9.5, hjust = 0, margin = margin(b = 4)),
-    strip.clip = "off",
-    panel.spacing.y = unit(2, "pt"),
-    plot.margin = margin(r = 30)
-  )
+# Three stacked bars, drawn in slide pixels on a 960 px wide chart. Each
+# signal is a block: a caps label (16 px), 8 px, the bar, 4 px, a line of
+# answer labels (19 px). `bar` is the bar's height and `gap` the space
+# between blocks, so the same chart can be drawn tighter under a keyline.
+# The chart's height is 3 * (47 + bar) + 2 * gap.
+risk_chart <- function(bar = 30, gap = 22) {
+  block <- 16 + 8 + bar + 4 + 19
+  bars <- signals |>
+    left_join(tones, by = "tone") |>
+    mutate(
+      top = (as.integer(signal) - 1) * (block + gap),
+      bar_top = top + 24,
+      left = start * 9.6,                           # 0 to 100 onto 0 to 960 px
+      right = if_else(end == 100, 960, end * 9.6 - 2),   # 2 px between segments
+      last = end == 100
+    )
 
-risk_plot
+  ggplot(bars) +
+    caps_text(aes(x = 0, y = top + 8, label = twill_caps(signal)),
+              data = distinct(bars, signal, top)) +
+    geom_rect(aes(xmin = left, xmax = right, ymin = bar_top, ymax = bar_top + bar,
+                  fill = fill)) +
+    geom_text(aes(x = left + 8, y = bar_top + bar / 2, label = share, colour = on),
+              hjust = 0, size = twill_px(twill_type$value)) +
+    # Answer labels start at their segment's left edge. The last one is set
+    # flush right instead, because its segment can be narrower than its label.
+    geom_text(aes(x = if_else(last, 960, left + 8), y = bar_top + bar + 14,
+                  label = answer, hjust = if_else(last, 1, 0)),
+              fontface = "italic", colour = note, size = twill_px(twill_type$note)) +
+    scale_fill_identity() +
+    scale_colour_identity() +
+    twill_canvas(960, 3 * block + 2 * gap)
+}
+
+risk_chart()
 ```
 
 ::: {.source}
@@ -327,7 +307,7 @@ Red marks the share at risk. All respondents, n = \[N\]. Illustrative data.
 
 ## Almost half of customers<br>are a flight risk.
 
-<!-- F-Stacked-keyline: the same chart with a keyline above it. PR 2: needs caption style and .source -->
+<!-- F-Stacked-keyline: the same chart, tighter, with a keyline above it -->
 
 ::: {.keyline}
 Intent is only the first signal. Nearly as many plan to use less, and a third are already shopping, so the risk is wider than the renewal question suggests.
@@ -336,9 +316,11 @@ Intent is only the first signal. Nearly as many plan to use less, and a third ar
 ```{r}
 #| label: fig-risk-keyline
 #| fig-cap: "*Three signals of flight risk, % of respondents*"
-#| fig-height: 2.6
+#| fig-width: 10
+#| fig-height: !expr 253 / 96
+#| out-width: "960px"
 
-risk_plot
+risk_chart(bar = 28, gap = 14)
 ```
 
 ::: {.source}
@@ -347,7 +329,7 @@ Red marks the share at risk. All respondents, n = \[N\]. Illustrative data.
 
 ## Each segment is held<br>by a different force.
 
-<!-- F-Multiples. PR 2: needs caption style -->
+<!-- F-Multiples -->
 
 ::: {.keyline}
 Advocates sit well above average on affective, normative and economic commitment. Hostages sit just as far below, held by force and habit. The Unanchored barely move from the average, and that is the finding: nothing strong holds them or pushes them away.
@@ -356,7 +338,14 @@ Advocates sit well above average on affective, normative and economic commitment
 ```{r}
 #| label: fig-commitment
 #| fig-cap: "*Deviation from the average on five types of commitment, by segment*"
-#| fig-height: 2.5
+#| fig-width: 10
+#| fig-height: !expr 230 / 96
+#| out-width: "960px"
+
+# Small multiples, drawn in slide pixels on a 960 x 230 px chart: a 150 px
+# column of row labels, then three panels 242 px wide with 28 px between.
+# Each row is 40 px with an 18 px bar; a panel's scale runs -14 to +14.
+panel_width <- (960 - 150 - 3 * 28) / 3
 
 commitment <- tribble(
   ~type,        ~Advocates, ~Hostages, ~Unanchored,
@@ -366,33 +355,36 @@ commitment <- tribble(
   "Forced",             -8,        12,          -2,
   "Habitual",           -4,         9,           1
 ) |>
-  pivot_longer(-type, names_to = "segment", values_to = "deviation") |>
+  mutate(row_top = 30 + 40 * (row_number() - 1)) |>
+  pivot_longer(c(Advocates, Hostages, Unanchored),
+               names_to = "segment", values_to = "deviation") |>
   mutate(
-    type = fct_rev(fct_inorder(type)),
-    direction = if_else(deviation >= 0, "above", "below")
+    segment = fct_inorder(segment),
+    panel_left = 150 + 28 + (as.integer(segment) - 1) * (panel_width + 28),
+    zero = panel_left + panel_width / 2,
+    end = zero + deviation / 28 * panel_width
   )
 
-ggplot(commitment, aes(deviation, type, fill = direction)) +
-  geom_col(width = 0.5) +
-  geom_vline(
-    xintercept = 0, colour = maison_colors[["ink"]],
-    linewidth = 0.4, linetype = "solid"
-  ) +
-  facet_wrap(vars(segment), nrow = 1, labeller = as_labeller(toupper)) +
-  scale_fill_manual(values = c(above = plum, below = pale), guide = "none") +
-  scale_x_continuous(limits = c(-14, 14)) +
-  labs(x = NULL, y = NULL) +
-  deck_theme(grid = FALSE) +
-  theme(
-    axis.text.x = element_blank(),
-    strip.text = element_text(face = "bold", size = 9.5, hjust = 0.5),
-    panel.spacing.x = unit(28, "pt")
-  )
+ggplot(commitment) +
+  geom_text(aes(x = 0, y = row_top + 20, label = type), hjust = 0,
+            data = distinct(commitment, type, row_top),
+            size = twill_px(twill_type$chart), colour = ink) +
+  caps_text(aes(x = panel_left, y = 8, label = twill_caps(segment)),
+            data = distinct(commitment, segment, panel_left)) +
+  # Plum above the average, pale gray below it.
+  geom_rect(aes(xmin = pmin(zero, end), xmax = pmax(zero, end),
+                ymin = row_top + 11, ymax = row_top + 29,
+                fill = if_else(deviation >= 0, plum, pale))) +
+  geom_segment(aes(x = zero, xend = zero, y = 30, yend = 230),
+               data = distinct(commitment, zero),
+               colour = ink, linewidth = twill_px(1)) +
+  scale_fill_identity() +
+  twill_canvas(960, 230)
 ```
 
-## Relevance is<br>highly polarized.
+## Relevance is<br>highly polarized. {.wide}
 
-<!-- F-Split. PR 2: needs the quote restyle (italic quotes, caps role over an italic line, no dividing rule) -->
+<!-- F-Split -->
 
 ::::: {.split-quote}
 :::: {.columns}
@@ -420,7 +412,7 @@ ggplot(commitment, aes(deviation, type, fill = direction)) +
 
 ## This is not<br>a messaging problem.
 
-<!-- F-Contrast. PR 2: needs tiles restyled for E (label over large text, gray "not this"), .fields under a hairline, and .source -->
+<!-- F-Contrast -->
 
 ::: {.keyline}
 Resist treating these findings as a campaign brief. In service relationships, reputation follows operational consistency, not communications.
@@ -464,9 +456,9 @@ Make reliability the reason to stay
 Heskett, J. L., Jones, T. O., Loveman, G. W., Sasser, W. E., and Schlesinger, L. A. (2008). Putting the service-profit chain to work. *Harvard Business Review*, 86(7/8), 118–129.
 :::
 
-## Four values,<br>one standard.
+## Four values,<br>one standard. {.wide}
 
-<!-- F-Values. PR 2: needs tiles restyled for E (one thin rule above the row, label, statement, small italic note) -->
+<!-- F-Values -->
 
 :::: {.tiles-4 .ruled}
 ::: {.tile}
@@ -510,9 +502,9 @@ Our work earns attention. Our people earn trust. We hold ourselves to the standa
 :::
 ::::
 
-## How the brand<br>sounds. {.dense}
+## How the brand<br>sounds. {.dense .wide}
 
-<!-- F-TextTable. PR 2: needs .dense, caption style, and text-table styles (caps first column, italic and gray columns) -->
+<!-- F-TextTable: a table of words, set in Newsreader -->
 
 ```{r}
 #| label: tbl-voice
@@ -538,13 +530,22 @@ voice <- tribble(
   "Stiff, cold, pedantic"
 )
 
+# A table of words: Newsreader, with the first column as caps labels.
 voice |>
-  tt(width = c(0.16, 0.44, 0.2, 0.2)) |>
-  style_tt(j = 1:4, align = "l") |>
+  tt(width = c(0.15, 0.49, 0.18, 0.18)) |>
+  twill_words(stub = TRUE) |>
   style_tt(i = seq_len(nrow(voice)), j = 3:4, italic = TRUE) |>
   style_tt(i = seq_len(nrow(voice)), j = 4, color = "#8A848F")
 ```
 
 ## Customers forgive a slow vendor. They don’t forgive an unpredictable one. {.statement}
 
-<!-- F-Statement. The canvas shows this on white; .statement is dark today. PR 2: decide which. -->
+<!-- F-Statement, on white. Add .dark for a dark one. -->
+
+## Fin. {.fin}
+
+<!-- H-Closing-fin-mauve. The drawing is not in the repo: see dev/README.md. -->
+
+To be continued, next week.
+
+![](images/gwen-fine-nose.png)
