@@ -127,6 +127,46 @@ mpg |>
 All vehicles, n = 234. A `.source` note carries the base and the source.
 :::
 
+## The client trails the benchmark on every trust measure
+
+::: {.keyline}
+The gap is widest on listening and acting in the customer's interest. A two-color chart takes a real ggplot legend: map the color in `aes()` and let maison set the legend.
+:::
+
+```{r}
+#| label: fig-trust
+#| fig-cap: "*Agreement with each statement, % of respondents*"
+#| fig-width: 10
+#| fig-height: 3.2
+
+trust <- tribble(
+  ~statement,                   ~Client, ~Benchmark,
+  "Keeps its promises",              61,         66,
+  "Is transparent about price",      52,         63,
+  "Listens to customers",            41,         58,
+  "Acts in our interest",            38,         55
+) |>
+  mutate(statement = fct_rev(fct_inorder(statement))) |>
+  pivot_longer(c(Client, Benchmark), names_to = "group", values_to = "score") |>
+  mutate(group = factor(group, levels = c("Client", "Benchmark")))
+
+ggplot(trust, aes(score, statement)) +
+  geom_line(aes(group = statement), colour = maison_colors[["sand"]], linewidth = 1.5) +
+  geom_point(aes(colour = group), size = 4) +
+  # One highlight color: the client in red, the benchmark in a quiet tone.
+  scale_colour_manual(
+    values = c(Client = maison_colors[["red"]], Benchmark = maison_colors[["mauve"]])
+  ) +
+  scale_x_continuous(limits = c(30, 70), labels = \(x) paste0(x, "%")) +
+  labs(x = NULL, y = NULL, colour = NULL) +
+  # The legend sits above the chart, flush with its left edge.
+  twill_theme(legend_position = "top", legend_location = "plot")
+```
+
+::: {.source}
+All respondents, n = 250. Illustrative data.
+:::
+
 ## Agreement scales use the likert scale
 
 ```{r}
