@@ -953,15 +953,15 @@ $twill-struck: mix($twill-ink, $twill-bg, 47%) !default;
 
 // Tip: an instruction to whoever edits the deck, never slide content. Used
 // in the starter template to explain each component. Three signals keep it
-// apart from the design: the sans, indigo (a color in no palette), and a
+// apart from the design: the sans, cyan (a color in no palette), and a
 // speech bubble. Delete tips before a deck goes to anyone.
 //
 //   ::: {.tip}
 //   `.quote-list` stacks the same quotes vertically.
 //   :::
-$twill-tip-color: #4cc9f0 !default;    // maison indigo
+$twill-tip-color: #4cc9f0 !default;    // cyan: in no palette, so never content
 $twill-tip-color-on-dark: #4cc9f0 !default;
-$twill-tip-size: $twill-font-size * 0.9 !default;   // 14px
+$twill-tip-size: $twill-font-size * 0.9 !default;   // 18px
 $twill-tip-bubble: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234cc9f0' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 1-4.2 17L3 21l1.2-4.4A9 9 0 0 1 12 3z'/%3E%3C/svg%3E" !default;
 
 .reveal .slides .tip {
