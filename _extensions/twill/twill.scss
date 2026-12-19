@@ -107,7 +107,7 @@
 
 // The base size. Body text and keylines are set at this size and every other
 // type size below is a multiple of it.
-$twill-font-size: 22px !default;
+$twill-font-size: 20px !default;
 
 // The sans-serif face for caps labels and the page number. Add the family to
 // the font list in _brand.yml so it loads. (The serif is the `base` font in
@@ -116,9 +116,9 @@ $twill-sans: "Hanken Grotesk" !default;
 
 // Slide title (a `##` heading).
 $twill-headline-size: $twill-font-size * 2 !default;          // 44px
-$twill-headline-leading: 1.14 !default;
+$twill-headline-leading: 1.02 !default;
 $twill-headline-weight: 400 !default;
-$twill-headline-gap: $twill-font-size * 0.75 !default;        // 16px below it
+$twill-headline-gap: $twill-font-size * 1.1 !default;        // 16px below it
 
 // Keyline: the paragraph under the title.
 $twill-keyline-size: $twill-font-size !default;               // 22px
@@ -168,7 +168,7 @@ $twill-footer-center: 36px !default;
 // footer runs wider than the text above it.
 $twill-footer-edge-right: 72px !default;
 // Height of a logo in the footer.
-$twill-footer-logo-height: 12px !default;
+$twill-footer-logo-height: 14px !default;
 // The web address in the footer.
 $twill-footer-url-size: $twill-font-size * 0.7273 !default;   // 16px
 // Room kept clear for the page number, right of the web address.
@@ -183,9 +183,9 @@ $twill-title-field-width: 220px !default;         // one column
 $twill-title-field-size: $twill-font-size * 0.9545 !default;  // 21px
 $twill-title-field-leading: 1.3 !default;
 $twill-title-label-gap: 6px !default;             // label to the line under it
-$twill-title-rule-bottom: 126px !default;         // slide bottom to the hairline
+$twill-title-rule-bottom: 110px !default;         // slide bottom to the hairline
 $twill-title-logo-bottom: 76px !default;          // slide bottom to the logo
-$twill-title-logo-height: 26px !default;
+$twill-title-logo-height: 20px !default;
 $twill-title-wordmark-size: $twill-font-size * 0.8182 !default; // 18px
 
 // --- Components ---------------------------------------------------------------

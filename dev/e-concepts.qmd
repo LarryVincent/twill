@@ -11,7 +11,7 @@ client: "[Client]"
 date: today
 date-format: "[[Month Year]]"
 context: "Work session"
-title-logo: ../images/logo-placeholder.svg
+title-logo: images/Conclusive_logo_VintageBlack.png
 brand: ../_brand.yml
 format:
   twill-revealjs:
@@ -46,7 +46,7 @@ library(maison)
 # variation (no grid, no axes) calls deck_theme() with that argument.
 deck_theme <- function(...) {
   theme_maison(
-    base_family = "Hanken Grotesk",
+    base_family = "Newsreader",
     base_size = 13,
     background = "transparent",
     ...
