@@ -941,6 +941,75 @@ $twill-struck: mix($twill-ink, $twill-bg, 47%) !default;
   font-size: $twill-mousetype-size-sm;
 }
 
+// Replace text in a string (used to recolor the tip's speech bubble).
+@function str-replace($string, $search, $replace: "") {
+  $index: str-index($string, $search);
+  @if $index {
+    @return str-slice($string, 1, $index - 1) + $replace +
+      str-replace(str-slice($string, $index + str-length($search)), $search, $replace);
+  }
+  @return $string;
+}
+
+// Tip: an instruction to whoever edits the deck, never slide content. Used
+// in the starter template to explain each component. Three signals keep it
+// apart from the design: the sans, indigo (a color in no palette), and a
+// speech bubble. Delete tips before a deck goes to anyone.
+//
+//   ::: {.tip}
+//   `.quote-list` stacks the same quotes vertically.
+//   :::
+$twill-tip-color: #264884 !default;    // maison indigo
+$twill-tip-color-on-dark: #A9BCE0 !default;
+$twill-tip-size: $twill-font-size * 0.7 !default;   // 14px
+$twill-tip-bubble: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23264884' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 1 1-4.2 17L3 21l1.2-4.4A9 9 0 0 1 12 3z'/%3E%3C/svg%3E" !default;
+
+.reveal .slides .tip {
+  max-width: 67%;
+  margin-top: 0.9em;
+  padding-left: 1.6em;
+  font-family: var(--twill-sans-stack);
+  font-size: $twill-tip-size;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.4;
+  color: $twill-tip-color;
+  background: no-repeat left 0.1em / 1.1em url($twill-tip-bubble);
+
+  p {
+    margin: 0 0 0.3em 0;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  code {
+    font-family: var(--twill-mono-stack);
+    font-size: 0.95em;
+    font-weight: 500;
+    color: inherit;
+  }
+}
+
+// section in the selector outranks slide rules such as .statement-xs p.
+.reveal .slides section .tip p {
+  font-size: inherit;
+}
+
+.reveal .has-dark-background .tip,
+.reveal section.dark .tip {
+  color: $twill-tip-color-on-dark;
+  background-image: url(str-replace($twill-tip-bubble, "%23264884", "%23A9BCE0"));
+}
+
+// Code named in a source note or a table cell keeps the line's face and
+// size, a little heavier, in ink.
+.reveal .source code,
+.reveal table code {
+  font: inherit;
+  font-weight: 500;
+  color: $twill-ink;
+}
+
 .reveal .mousetype-lg {
   font-size: $twill-mousetype-size-lg;
 }
