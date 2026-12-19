@@ -1,53 +1,83 @@
 <!--
-  Twill title slide
+  Twill title slide and footer
   ---------------------------------------------------------------------------
-  Replaces Quarto's default revealjs title slide. It reads these front-matter
-  fields; every one except `title` is optional:
+  Replaces Quarto's default revealjs title slide, and writes the footer that
+  shows on every slide after it. This one file is the deck's identity: the
+  logo or wordmark and the web address all come from here.
 
-    title       The deck title, set large above a rule.
-    subtitle    A short label above the summary ("Findings Report").
-    summary     One or two sentences on what the deck covers.
-    author      One or more authors, each with an optional affiliation
-                (use the affiliation for a job title).
-    client      Who the deck is presented to.
-    date        Presentation date.
-    title-logo  Path to a logo image, placed bottom right.
+  Front-matter fields. Every one except `title` is optional:
 
-  The background comes from `title-slide-attributes`. When the deck does not
-  set it, twill.lua fills in the brand's `dark` color.
+    title       The deck title, in roman.
+    subtitle    Set in italic on the line under the title.
+    summary     One or two sentences under the title.
+    client      Who the deck is presented to.   } up to three columns under
+    date        Presentation date.              } the title, each a small
+    context     The occasion ("Work session").  } caps label over an italic line
+    title-logo  Path to a logo image: large at the bottom left of the title
+                slide, small at the left of the footer.
+    wordmark    A name in place of the logo ("ACME RESEARCH"), set in small
+                capitals. Used only when there is no title-logo.
+    url         The deck's web address, printed at the right of the footer
+                and linked. Write it without "https://". Set it once for a
+                whole project by putting `url:` in _quarto.yml; a deck's own
+                `url:` wins.
+
+  The title slide is white. To make it dark, set `title-slide-attributes`
+  with a `data-background-color`; the text and logo turn light.
+
+  twill.lua tidies `url` (twill-url-text, twill-url-href) so an address
+  written with "https://" still prints and links correctly. Without the
+  filter this file uses `url` as written.
 -->
 <section id="$idprefix$title-slide" class="twill-title"$for(title-slide-attributes/pairs)$ $it.key$="$it.value$"$endfor$>
-  <h1 class="title">$title$</h1>
-  <div class="twill-title-meta">
-    <div class="twill-title-summary">
+  <div class="twill-title-block">
+    <h1 class="title">$title$</h1>
 $if(subtitle)$
-      <p class="twill-title-label">$subtitle$</p>
+    <p class="subtitle">$subtitle$</p>
 $endif$
+  </div>
 $for(summary)$
-      <p>$summary$</p>
+  <p class="twill-title-summary">$summary$</p>
 $endfor$
-    </div>
-$if(by-author)$
-    <div class="twill-title-col">
-      <p class="twill-title-label">Presented by</p>
-$for(by-author)$
-      <p>$by-author.name.literal$$if(by-author.affiliations)$<br>$for(by-author.affiliations)$$it.name$$sep$, $endfor$$endif$</p>
-$endfor$
+  <div class="twill-title-fields">
+$if(client)$
+    <div class="twill-title-field">
+      <p class="twill-title-label">Client</p>
+      <p>$client$</p>
     </div>
 $endif$
-    <div class="twill-title-col">
-$if(client)$
-      <p class="twill-title-label">Presented to</p>
-      <p>$client$$if(date)$<br>$date$$endif$</p>
-$else$
 $if(date)$
+    <div class="twill-title-field">
       <p class="twill-title-label">Date</p>
       <p>$date$</p>
-$endif$
-$endif$
     </div>
+$endif$
+$if(context)$
+    <div class="twill-title-field">
+      <p class="twill-title-label">Context</p>
+      <p>$context$</p>
+    </div>
+$endif$
   </div>
 $if(title-logo)$
+  <div class="twill-title-rule"></div>
   <img class="twill-title-logo" src="$title-logo$" alt="">
+$else$
+$if(wordmark)$
+  <div class="twill-title-rule"></div>
+  <p class="twill-title-wordmark">$wordmark$</p>
+$endif$
 $endif$
 </section>
+<div class="twill-footer">
+$if(title-logo)$
+  <img class="twill-footer-logo" src="$title-logo$" alt="">
+$else$
+$if(wordmark)$
+  <p class="twill-footer-wordmark">$wordmark$</p>
+$endif$
+$endif$
+$if(url)$
+  <a class="twill-footer-url" href="$if(twill-url-href)$$twill-url-href$$else$https://$url$$endif$">$if(twill-url-text)$$twill-url-text$$else$$url$$endif$</a>
+$endif$
+</div>

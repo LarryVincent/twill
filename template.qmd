@@ -1,18 +1,26 @@
 ---
 # This starter doubles as a style guide: each slide below shows one component
 # of the house design. Keep what you need and delete the rest.
+# The title slide sets the title in roman and the subtitle in italic on the
+# line under it.
 title: "Deck Title"
-subtitle: "Findings Report"
-summary: "One or two sentences on what the study covered and who took part."
-author:
-  - name: "Your Name"
-    affiliation:
-      - name: "Your Title"
+subtitle: "What the study found"
+# Up to three columns under the title, each a small caps label over an italic
+# line. Delete any you don't need.
 client: "Client Name"
 date: today
-date-format: long
-# Logo on the title slide. Delete this line for no logo.
+date-format: "MMMM YYYY"
+context: "Work session"
+# The deck's identity: a logo, large on the title slide and small in the
+# footer of every other slide. Delete this line for no logo.
 title-logo: images/logo-placeholder.svg
+# Or a name in small capitals in place of a logo. Used only when there is no
+# title-logo.
+# wordmark: "Your Name"
+# The deck's web address, printed at the right of the footer and linked.
+# Write it without "https://". To set one address for every deck in a
+# project, put `url:` in the project's _quarto.yml instead.
+# url: example.com/deck
 # Colors and fonts. Naming the file here makes Quarto use the _brand.yml beside
 # this deck even when the deck sits inside a larger Quarto project.
 brand: _brand.yml
@@ -24,11 +32,11 @@ format:
     theme: [deck.scss]
     output-file: index.html
 # Fonts and icons from your own accounts. Uncomment and fill in to use an
-# Adobe Fonts face in place of the _brand.yml sans-serif, and to load a Font
-# Awesome kit for icon bullets. Keep these IDs in private projects only.
+# Adobe Fonts face in place of the serif, and to load a Font Awesome kit for
+# icon bullets. Keep these IDs in private projects only.
 # twill:
 #   adobe-fonts: abc1234
-#   sans: aktiv-grotesk
+#   serif: garamond-premier-pro
 #   font-awesome: 0123456789
 ---
 
@@ -49,7 +57,7 @@ source("twill.R")
 ## A slide title states the finding
 
 ::: {.w-75}
-Every `##` heading starts a slide and carries a short rule above it. Write the title as the finding, not the topic: "Four in ten customers would switch for a lower price," not "Pricing."
+Every `##` heading starts a slide and carries a short red tick above it. Write the title as the finding, not the topic: "Four in ten customers would switch for a lower price," not "Pricing."
 
 Body text is held to three quarters of the slide with `.w-75`. Use `.w-66` or `.w-50` for a narrower measure.
 :::
@@ -65,10 +73,19 @@ Body text is held to three quarters of the slide with `.w-75`. Use `.w-66` or `.
 
 Use it when the sentence needs one more beat of explanation before the evidence starts.
 
+## A title can run to two lines,<br>*the second one in italic*
+
+::: {.keyline}
+Put `<br>` where the line should break and wrap the second line in asterisks. Use it when the title has a turn in it: a claim, then its catch.
+:::
+
+- The footer below shows the logo or wordmark on the left and the page number on the right.
+- Set `url:` in the front matter to print the deck's web address beside the page number.
+
 ## A keyline sits between the title and the chart
 
 ::: {.keyline}
-A keyline is a short serif paragraph that says what the chart shows and why it matters. It runs to 60% of the slide; `.keyline-full` spans it.
+A keyline is a short paragraph that says what the chart shows and why it matters. Keep it to two sentences. `.keyline-full` lets it span the slide.
 :::
 
 ::: {.bordered-plot}
@@ -124,10 +141,10 @@ tibble(
 
 :::
 
-## Data tables are set in monospace
+## Data tables line their numbers up
 
 ::: {.keyline}
-`twill_table()` draws the house table: hairline rules, bold headers, numbers right-aligned in IBM Plex Mono so the columns line up.
+`twill_table()` draws the house table: hairline rules, bold headers, and numbers right-aligned at one fixed width so the columns line up.
 :::
 
 ```{r example-table}
@@ -212,7 +229,7 @@ Use `.tiles-2` through `.tiles-6`.
 
 ## Stats make a number the headline
 
-:::: {.tiles-3 .centered .boxed}
+:::: {.tiles-3}
 ::: {.tile}
 [3 in 4]{.stat-value}
 [use the product every week]{.stat-label}
@@ -245,7 +262,7 @@ Use it when a slide explains a method or a framework and the citation should sit
 
 # Part Two {.divider}
 
-## Dark slides turn the rule and the text light {.dark}
+## Dark slides turn the text and the footer light {.dark}
 
 ::: {.keyline}
 Add `.dark` to any slide. For a chart on a dark slide, use `theme_twill(dark = TRUE)`.
@@ -271,8 +288,9 @@ economics |>
   <li><span class="fa-li"><i class="fa-solid fa-binoculars"></i></span>Without a kit, the icons do not appear and the text still reads as a list.</li>
 </ul>
 
-<!-- Closing slide: an accent background with the logo centered. -->
+<!-- Closing slide: an accent background with the logo centered.
+     .logo-reverse turns a one-color logo white. -->
 
 ## {.accent}
 
-![](images/logo-placeholder.svg){.block-center style="max-height: 70px; margin-top: 275px;"}
+![](images/logo-placeholder.svg){.block-center .logo-reverse style="max-height: 70px; margin-top: 210px;"}

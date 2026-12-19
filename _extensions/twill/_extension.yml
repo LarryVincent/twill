@@ -1,6 +1,6 @@
 title: Twill
 author: Laurence Vincent
-version: 0.1.0
+version: 0.2.0
 quarto-required: ">=1.6.0"
 contributes:
   formats:
@@ -13,8 +13,13 @@ contributes:
         - title-slide.html
       filters:
         - twill.lua
-      margin: 0.06
-      slide-number: true
+      # The slide is 1280 x 720 and fills the frame. twill.scss holds the
+      # content to its edges (see "Slide edges" in section 1 of that file).
+      width: 1280
+      height: 720
+      margin: 0
+      # The current page number alone, without the total.
+      slide-number: c
       execute:
         echo: false
         warning: false
