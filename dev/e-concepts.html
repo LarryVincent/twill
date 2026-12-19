@@ -34,7 +34,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="e-concepts_files/libs/revealjs/dist/theme/quarto-2103691f7797dc4ee4a799a72d72ca2b.css">
+  <link rel="stylesheet" href="e-concepts_files/libs/revealjs/dist/theme/quarto-b588961c0302d63457a05c5687d83787.css">
   <link href="e-concepts_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="e-concepts_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="e-concepts_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -143,9 +143,27 @@
     title       The deck title, in roman.
     subtitle    Set in italic on the line under the title.
     summary     One or two sentences under the title.
-    client      Who the deck is presented to.   } up to three columns under
-    date        Presentation date.              } the title, each a small
-    context     The occasion ("Work session").  } caps label over an italic line
+    client      Who the deck is presented to.
+    date        Presentation date. Words ("Spring 2027") print as written;
+                `today` or a date in figures follows date-format.
+    context     The occasion ("Work session").
+                These three are up to three columns under the title, each a
+                small caps label over an italic line.
+    title-columns
+                The same row of columns with labels of your own, in place of
+                CLIENT / DATE / CONTEXT. A list of `label` and `value` pairs:
+
+                    title-columns:
+                      - label: Course
+                        value: "GSBA 509"
+                      - label: Date
+                        value: "Spring 2027"
+                      - label: Case
+                        value: "The renewal problem"
+
+                When it is set, client, date and context are not printed. A
+                value is printed exactly as written. (The key is not plain
+                `columns` because Quarto keeps that name for another option.)
     title-logo  Path to a logo image: large at the bottom left of the title
                 slide, small at the left of the footer.
     wordmark    A name in place of the logo ("ACME RESEARCH"), set in small
@@ -189,8 +207,8 @@
 </div>
 <section>
 <section id="section-ii-performance-how-much-does-reputation-matter-when-customers-decide-to-renew" class="title-slide slide level1 divider center">
-<h1>Section II<br>Performance — <em>How much does reputation matter when customers decide to renew?</em></h1>
-<!-- E-Section. PR 2: needs .fields; the fields must sit on the divider slide itself -->
+<h1>Section II<br>Performance — How much does reputation matter when customers decide to renew?</h1>
+<!-- E-Section -->
 <div class="fields">
 <div class="field">
 <p><span class="label">05</span></p>
@@ -211,8 +229,8 @@
 </div>
 </section>
 <section id="customers-trust-your-competence-but-question-your-intentions." class="slide level2">
-<h2>Customers trust your competence,<br>but <em>question your intentions.</em></h2>
-<!-- E-Finding. PR 2: needs caption style ("Figure 1 — caption", above the chart) and .source -->
+<h2>Customers trust your competence,<br>but question your intentions.</h2>
+<!-- E-Finding -->
 <div class="keyline">
 <p>Ability is not the problem: [Client] leads the benchmark on expertise and reliability. Intent is, trailing by 17 points on listening and acting in the customer’s interest.</p>
 </div>
@@ -221,10 +239,10 @@
 <div id="fig-trust" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-trust-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1— <em>Agreement with each statement, % top-two-box</em>
+Figure&nbsp;1&nbsp;— <em>Agreement with each statement, % top-two-box</em>
 </figcaption>
 <div aria-describedby="fig-trust-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img data-src="e-concepts_files/figure-revealjs/fig-trust-1.png" width="1920">
+<img data-src="e-concepts_files/figure-revealjs/fig-trust-1.png" width="900">
 </div>
 </figure>
 </div>
@@ -235,13 +253,13 @@ Figure&nbsp;1— <em>Agreement with each statement, % top-two-box</em>
 </div>
 </section>
 <section id="the-drivers-that-matter-most-are-the-ones-that-lag." class="slide level2">
-<h2>The drivers that matter most<br><em>are the ones that lag.</em></h2>
-<!-- E-Table. PR 2: needs caption style ("Table 1 — caption"), table type sizes and .source -->
+<h2>The drivers that matter most<br>are the ones that lag.</h2>
+<!-- J-Table-allmono: a data table, set entirely in IBM Plex Mono -->
 <div class="cell">
 <div id="tbl-drivers" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-drivers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1— <em>Commitment drivers, ranked by importance</em>
+Table&nbsp;1&nbsp;— <em>Commitment drivers, ranked by importance</em>
 </figcaption>
 <div aria-describedby="tbl-drivers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -249,26 +267,22 @@ Table&nbsp;1— <em>Commitment drivers, ranked by importance</em>
 
     <script>
       // Create table-specific functions using external factory
-      const tableFns_4xnih4lsu2jjj16s4731 = TinyTable.createTableFunctions("tinytable_4xnih4lsu2jjj16s4731");
+      const tableFns_o2mlz7xhqoktmuvpnzlu = TinyTable.createTableFunctions("tinytable_o2mlz7xhqoktmuvpnzlu");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 } ], css_id: 'tinytable_css_o0540ge5oux77owbtqxy',}, 
-          { positions: [ { i: '5', j: 3 }, { i: '5', j: 4 } ], css_id: 'tinytable_css_cujldjsiqe6ynsnp0oow',}, 
-          { positions: [ { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '4', j: 4 } ], css_id: 'tinytable_css_alj70p2o683g4jcj0pm2',}, 
-          { positions: [ { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_dz0wof9092lknttru8qk',}, 
-          { positions: [ { i: '5', j: 2 } ], css_id: 'tinytable_css_g9r6qd80pe98myvwggtd',}, 
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 } ], css_id: 'tinytable_css_8caxmoux35mbzj3zse6r',}, 
-          { positions: [ { i: '5', j: 1 } ], css_id: 'tinytable_css_xvjj0zlqv7sda25xbqpq',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 } ], css_id: 'tinytable_css_qix1gav234uoqbdgjbqw',}, 
-          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 } ], css_id: 'tinytable_css_1u1mr9a8d5lg2gwaa809',}, 
+          { positions: [ { i: '1', j: 6 }, { i: '2', j: 6 }, { i: '3', j: 6 } ], css_id: 'tinytable_css_5chdwtpdjox3ceoopr7s',}, 
+          { positions: [ { i: '1', j: 5 }, { i: '2', j: 5 }, { i: '3', j: 5 }, { i: '4', j: 5 }, { i: '5', j: 5 } ], css_id: 'tinytable_css_2ahe35s6f74z2f7uim91',}, 
+          { positions: [ { i: '0', j: 3 }, { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 }, { i: '5', j: 3 }, { i: '0', j: 4 }, { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 }, { i: '5', j: 4 }, { i: '0', j: 5 }, { i: '0', j: 6 }, { i: '4', j: 6 }, { i: '5', j: 6 } ], css_id: 'tinytable_css_o9up6btmtpmhknlme9dr',}, 
+          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 }, { i: '5', j: 1 } ], css_id: 'tinytable_css_pgolzuwfa00syeouvb3e',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '0', j: 2 }, { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 }, { i: '5', j: 2 } ], css_id: 'tinytable_css_o2xxco6hal5zdhbltovw',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_4xnih4lsu2jjj16s4731.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_o2mlz7xhqoktmuvpnzlu.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
@@ -277,25 +291,23 @@ Table&nbsp;1— <em>Commitment drivers, ranked by importance</em>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
     /* tinytable css entries after */
-    #tinytable_4xnih4lsu2jjj16s4731 td.tinytable_css_o0540ge5oux77owbtqxy, #tinytable_4xnih4lsu2jjj16s4731 th.tinytable_css_o0540ge5oux77owbtqxy {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #CBCAC9; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right; color: #C0292D }
-    #tinytable_4xnih4lsu2jjj16s4731 td.tinytable_css_cujldjsiqe6ynsnp0oow, #tinytable_4xnih4lsu2jjj16s4731 th.tinytable_css_cujldjsiqe6ynsnp0oow {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.15em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
-    #tinytable_4xnih4lsu2jjj16s4731 td.tinytable_css_alj70p2o683g4jcj0pm2, #tinytable_4xnih4lsu2jjj16s4731 th.tinytable_css_alj70p2o683g4jcj0pm2 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #CBCAC9; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: right }
-    #tinytable_4xnih4lsu2jjj16s4731 td.tinytable_css_dz0wof9092lknttru8qk, #tinytable_4xnih4lsu2jjj16s4731 th.tinytable_css_dz0wof9092lknttru8qk {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-weight: bold; text-align: right }
-    #tinytable_4xnih4lsu2jjj16s4731 td.tinytable_css_g9r6qd80pe98myvwggtd, #tinytable_4xnih4lsu2jjj16s4731 th.tinytable_css_g9r6qd80pe98myvwggtd {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.15em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_4xnih4lsu2jjj16s4731 td.tinytable_css_8caxmoux35mbzj3zse6r, #tinytable_4xnih4lsu2jjj16s4731 th.tinytable_css_8caxmoux35mbzj3zse6r {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #CBCAC9; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left }
-    #tinytable_4xnih4lsu2jjj16s4731 td.tinytable_css_xvjj0zlqv7sda25xbqpq, #tinytable_4xnih4lsu2jjj16s4731 th.tinytable_css_xvjj0zlqv7sda25xbqpq {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.15em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-style: italic; text-align: left; color: #655F6B }
-    #tinytable_4xnih4lsu2jjj16s4731 td.tinytable_css_qix1gav234uoqbdgjbqw, #tinytable_4xnih4lsu2jjj16s4731 th.tinytable_css_qix1gav234uoqbdgjbqw {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #CBCAC9; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-style: italic; text-align: left; color: #655F6B }
-    #tinytable_4xnih4lsu2jjj16s4731 td.tinytable_css_1u1mr9a8d5lg2gwaa809, #tinytable_4xnih4lsu2jjj16s4731 th.tinytable_css_1u1mr9a8d5lg2gwaa809 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-weight: bold; text-align: left }
+    #tinytable_o2mlz7xhqoktmuvpnzlu td.tinytable_css_5chdwtpdjox3ceoopr7s, #tinytable_o2mlz7xhqoktmuvpnzlu th.tinytable_css_5chdwtpdjox3ceoopr7s { text-align: right; color: #C0292D }
+    #tinytable_o2mlz7xhqoktmuvpnzlu td.tinytable_css_2ahe35s6f74z2f7uim91, #tinytable_o2mlz7xhqoktmuvpnzlu th.tinytable_css_2ahe35s6f74z2f7uim91 { text-align: right; color: #655F6B }
+    #tinytable_o2mlz7xhqoktmuvpnzlu td.tinytable_css_o9up6btmtpmhknlme9dr, #tinytable_o2mlz7xhqoktmuvpnzlu th.tinytable_css_o9up6btmtpmhknlme9dr { text-align: right }
+    #tinytable_o2mlz7xhqoktmuvpnzlu td.tinytable_css_pgolzuwfa00syeouvb3e, #tinytable_o2mlz7xhqoktmuvpnzlu th.tinytable_css_pgolzuwfa00syeouvb3e { text-align: left; color: #655F6B }
+    #tinytable_o2mlz7xhqoktmuvpnzlu td.tinytable_css_o2xxco6hal5zdhbltovw, #tinytable_o2mlz7xhqoktmuvpnzlu th.tinytable_css_o2xxco6hal5zdhbltovw { text-align: left }
     </style>
     <div class="container">
-      <table class="tinytable compact-design-tbl" id="tinytable_4xnih4lsu2jjj16s4731" style="table-layout: fixed; width: 100% !important; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="tinytable" id="tinytable_o2mlz7xhqoktmuvpnzlu" style="width: auto; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         
         <thead>
               <tr>
                 <th scope="col" data-row="0" data-col="1">Rank</th>
                 <th scope="col" data-row="0" data-col="2">Driver</th>
-                <th scope="col" data-row="0" data-col="3">Performance</th>
-                <th scope="col" data-row="0" data-col="4">vs benchmark</th>
+                <th scope="col" data-row="0" data-col="3">Importance</th>
+                <th scope="col" data-row="0" data-col="4">Performance</th>
+                <th scope="col" data-row="0" data-col="5">Benchmark</th>
+                <th scope="col" data-row="0" data-col="6">Gap</th>
               </tr>
         </thead>
         
@@ -303,32 +315,42 @@ Table&nbsp;1— <em>Commitment drivers, ranked by importance</em>
                 <tr>
                   <td data-row="1" data-col="1">1</td>
                   <td data-row="1" data-col="2">Roadmap clarity</td>
-                  <td data-row="1" data-col="3">38%</td>
-                  <td data-row="1" data-col="4">−14</td>
+                  <td data-row="1" data-col="3">0.42</td>
+                  <td data-row="1" data-col="4">38%</td>
+                  <td data-row="1" data-col="5">52%</td>
+                  <td data-row="1" data-col="6">−14</td>
                 </tr>
                 <tr>
                   <td data-row="2" data-col="1">2</td>
                   <td data-row="2" data-col="2">Responsiveness</td>
-                  <td data-row="2" data-col="3">44%</td>
-                  <td data-row="2" data-col="4">−9</td>
+                  <td data-row="2" data-col="3">0.37</td>
+                  <td data-row="2" data-col="4">44%</td>
+                  <td data-row="2" data-col="5">53%</td>
+                  <td data-row="2" data-col="6">−9</td>
                 </tr>
                 <tr>
                   <td data-row="3" data-col="1">3</td>
                   <td data-row="3" data-col="2">Pricing stability</td>
-                  <td data-row="3" data-col="3">31%</td>
-                  <td data-row="3" data-col="4">−17</td>
+                  <td data-row="3" data-col="3">0.31</td>
+                  <td data-row="3" data-col="4">31%</td>
+                  <td data-row="3" data-col="5">48%</td>
+                  <td data-row="3" data-col="6">−17</td>
                 </tr>
                 <tr>
                   <td data-row="4" data-col="1">4</td>
                   <td data-row="4" data-col="2">Product reliability</td>
-                  <td data-row="4" data-col="3">72%</td>
-                  <td data-row="4" data-col="4">+6</td>
+                  <td data-row="4" data-col="3">0.28</td>
+                  <td data-row="4" data-col="4">72%</td>
+                  <td data-row="4" data-col="5">66%</td>
+                  <td data-row="4" data-col="6">+6</td>
                 </tr>
                 <tr>
                   <td data-row="5" data-col="1">5</td>
                   <td data-row="5" data-col="2">Ease of integration</td>
-                  <td data-row="5" data-col="3">58%</td>
-                  <td data-row="5" data-col="4">+2</td>
+                  <td data-row="5" data-col="3">0.19</td>
+                  <td data-row="5" data-col="4">58%</td>
+                  <td data-row="5" data-col="5">56%</td>
+                  <td data-row="5" data-col="6">+2</td>
                 </tr>
         </tbody>
       </table>
@@ -345,15 +367,15 @@ Table&nbsp;1— <em>Commitment drivers, ranked by importance</em>
 </section>
 <section id="section" class="slide level2">
 <h2></h2>
-<!-- E-Quote. PR 2: needs the quote restyle (tick above, italic quote, no drawn quote mark, caps role over italic lines) -->
+<!-- E-Quote -->
 <div class="pull-quote">
 <p>“They’re a vendor, not a partner. Every renewal feels like a negotiation we have to win.”</p>
 <p><span class="quote-name">IT director</span> <span class="quote-role">Enterprise customer, detractor<br>One of [N] verbatims on partnership</span></p>
 </div>
 </section>
 <section id="three-numbers-to-carry-into-the-room." class="slide level2">
-<h2>Three numbers<br><em>to carry into the room.</em></h2>
-<!-- E-Numbers. PR 2: needs .fields with .stat-value (the numbers slide) and .source -->
+<h2>Three numbers<br>to carry into the room.</h2>
+<!-- E-Numbers -->
 <div class="fields">
 <div class="field">
 <p><span class="label">Expertise</span></p>
@@ -376,17 +398,17 @@ Table&nbsp;1— <em>Commitment drivers, ranked by importance</em>
 </div>
 </section>
 <section id="almost-half-of-customers-are-a-flight-risk." class="slide level2">
-<h2>Almost half of customers<br><em>are a flight risk.</em></h2>
-<!-- F-Stacked. PR 2: needs caption style and .source -->
+<h2>Almost half of customers<br>are a flight risk.</h2>
+<!-- F-Stacked -->
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-risk" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2— <em>Three signals of flight risk, % of respondents</em>
+Figure&nbsp;2&nbsp;— <em>Three signals of flight risk, % of respondents</em>
 </figcaption>
 <div aria-describedby="fig-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img data-src="e-concepts_files/figure-revealjs/fig-risk-1.png" width="1920">
+<img data-src="e-concepts_files/figure-revealjs/fig-risk-1.png" width="960">
 </div>
 </figure>
 </div>
@@ -397,8 +419,8 @@ Figure&nbsp;2— <em>Three signals of flight risk, % of respondents</em>
 </div>
 </section>
 <section id="almost-half-of-customers-are-a-flight-risk.-1" class="slide level2">
-<h2>Almost half of customers<br><em>are a flight risk.</em></h2>
-<!-- F-Stacked-keyline: the same chart with a keyline above it. PR 2: needs caption style and .source -->
+<h2>Almost half of customers<br>are a flight risk.</h2>
+<!-- F-Stacked-keyline: the same chart, tighter, with a keyline above it -->
 <div class="keyline">
 <p>Intent is only the first signal. Nearly as many plan to use less, and a third are already shopping, so the risk is wider than the renewal question suggests.</p>
 </div>
@@ -407,10 +429,10 @@ Figure&nbsp;2— <em>Three signals of flight risk, % of respondents</em>
 <div id="fig-risk-keyline" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-risk-keyline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3— <em>Three signals of flight risk, % of respondents</em>
+Figure&nbsp;3&nbsp;— <em>Three signals of flight risk, % of respondents</em>
 </figcaption>
 <div aria-describedby="fig-risk-keyline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img data-src="e-concepts_files/figure-revealjs/fig-risk-keyline-1.png" width="1920">
+<img data-src="e-concepts_files/figure-revealjs/fig-risk-keyline-1.png" width="960">
 </div>
 </figure>
 </div>
@@ -421,8 +443,8 @@ Figure&nbsp;3— <em>Three signals of flight risk, % of respondents</em>
 </div>
 </section>
 <section id="each-segment-is-held-by-a-different-force." class="slide level2">
-<h2>Each segment is held<br><em>by a different force.</em></h2>
-<!-- F-Multiples. PR 2: needs caption style -->
+<h2>Each segment is held<br>by a different force.</h2>
+<!-- F-Multiples -->
 <div class="keyline">
 <p>Advocates sit well above average on affective, normative and economic commitment. Hostages sit just as far below, held by force and habit. The Unanchored barely move from the average, and that is the finding: nothing strong holds them or pushes them away.</p>
 </div>
@@ -431,19 +453,19 @@ Figure&nbsp;3— <em>Three signals of flight risk, % of respondents</em>
 <div id="fig-commitment" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-commitment-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4— <em>Deviation from the average on five types of commitment, by segment</em>
+Figure&nbsp;4&nbsp;— <em>Deviation from the average on five types of commitment, by segment</em>
 </figcaption>
 <div aria-describedby="fig-commitment-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img data-src="e-concepts_files/figure-revealjs/fig-commitment-1.png" width="1920">
+<img data-src="e-concepts_files/figure-revealjs/fig-commitment-1.png" width="960">
 </div>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="relevance-is-highly-polarized." class="slide level2">
-<h2>Relevance is<br><em>highly polarized.</em></h2>
-<!-- F-Split. PR 2: needs the quote restyle (italic quotes, caps role over an italic line, no dividing rule) -->
+<section id="relevance-is-highly-polarized." class="slide level2 wide">
+<h2>Relevance is<br>highly polarized.</h2>
+<!-- F-Split -->
 <div class="split-quote">
 <div class="columns">
 <div class="column" style="width:50%;">
@@ -460,8 +482,8 @@ Figure&nbsp;4— <em>Deviation from the average on five types of commitment, by 
 </div>
 </section>
 <section id="this-is-not-a-messaging-problem." class="slide level2">
-<h2>This is not<br><em>a messaging problem.</em></h2>
-<!-- F-Contrast. PR 2: needs tiles restyled for E (label over large text, gray "not this"), .fields under a hairline, and .source -->
+<h2>This is not<br>a messaging problem.</h2>
+<!-- F-Contrast -->
 <div class="keyline">
 <p>Resist treating these findings as a campaign brief. In service relationships, reputation follows operational consistency, not communications.</p>
 </div>
@@ -493,9 +515,9 @@ Figure&nbsp;4— <em>Deviation from the average on five types of commitment, by 
 <p>Heskett, J. L., Jones, T. O., Loveman, G. W., Sasser, W. E., and Schlesinger, L. A. (2008). Putting the service-profit chain to work. <em>Harvard Business Review</em>, 86(7/8), 118–129.</p>
 </div>
 </section>
-<section id="four-values-one-standard." class="slide level2">
-<h2>Four values,<br><em>one standard.</em></h2>
-<!-- F-Values. PR 2: needs tiles restyled for E (one thin rule above the row, label, statement, small italic note) -->
+<section id="four-values-one-standard." class="slide level2 wide">
+<h2>Four values,<br>one standard.</h2>
+<!-- F-Values -->
 <div class="tiles-4 ruled">
 <div class="tile">
 <p><span class="label">Evidence</span></p>
@@ -527,14 +549,14 @@ Figure&nbsp;4— <em>Deviation from the average on five types of commitment, by 
 </div>
 </div>
 </section>
-<section id="how-the-brand-sounds." class="slide level2 dense">
-<h2>How the brand<br><em>sounds.</em></h2>
-<!-- F-TextTable. PR 2: needs .dense, caption style, and text-table styles (caps first column, italic and gray columns) -->
+<section id="how-the-brand-sounds." class="slide level2 dense wide">
+<h2>How the brand<br>sounds.</h2>
+<!-- F-TextTable: a table of words, set in Newsreader -->
 <div class="cell">
 <div id="tbl-voice" class="cell quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-voice-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;2— <em>Voice attributes</em>
+Table&nbsp;2&nbsp;— <em>Voice attributes</em>
 </figcaption>
 <div aria-describedby="tbl-voice-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
@@ -542,28 +564,22 @@ Table&nbsp;2— <em>Voice attributes</em>
 
     <script>
       // Create table-specific functions using external factory
-      const tableFns_memj1ercunri7t5irzu1 = TinyTable.createTableFunctions("tinytable_memj1ercunri7t5irzu1");
+      const tableFns_fyqjooe0i3003jc1jo26 = TinyTable.createTableFunctions("tinytable_fyqjooe0i3003jc1jo26");
       // tinytable span after
       window.addEventListener('load', function () {
           var cellsToStyle = [
             // tinytable style arrays after
-          { positions: [ { i: '4', j: 4 } ], css_id: 'tinytable_css_ei2dc397308g7c7lizrs',}, 
-          { positions: [ { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 } ], css_id: 'tinytable_css_gytklxiuchcyfe3977vr',}, 
-          { positions: [ { i: '4', j: 3 } ], css_id: 'tinytable_css_9uho8i72bsq943kn2jsy',}, 
-          { positions: [ { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 } ], css_id: 'tinytable_css_mipwmss5hrasbun16fw0',}, 
-          { positions: [ { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_csoprr3snkjw02jp8wq8',}, 
-          { positions: [ { i: '4', j: 2 } ], css_id: 'tinytable_css_zs1q2u1n452f3a2tisiy',}, 
-          { positions: [ { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 } ], css_id: 'tinytable_css_flfueejdesuga1vdx2nk',}, 
-          { positions: [ { i: '0', j: 2 } ], css_id: 'tinytable_css_zw1t6pdo9toufp0ftubr',}, 
-          { positions: [ { i: '4', j: 1 } ], css_id: 'tinytable_css_uykn9w3dhvffwmihtabk',}, 
-          { positions: [ { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 } ], css_id: 'tinytable_css_pidnxgocqcrkaxk2nmnj',}, 
-          { positions: [ { i: '0', j: 1 } ], css_id: 'tinytable_css_4bp2j55wbtpjm5zaledz',}, 
+          { positions: [ { i: '1', j: 4 }, { i: '2', j: 4 }, { i: '3', j: 4 }, { i: '4', j: 4 } ], css_id: 'tinytable_css_lh9ha6e73v5l2ly2ntyp',}, 
+          { positions: [ { i: '1', j: 3 }, { i: '2', j: 3 }, { i: '3', j: 3 }, { i: '4', j: 3 } ], css_id: 'tinytable_css_ymbw3fx6p1sa8ldayp6y',}, 
+          { positions: [ { i: '0', j: 3 }, { i: '0', j: 4 } ], css_id: 'tinytable_css_3yjn429deaxabzx2e7gi',}, 
+          { positions: [ { i: '0', j: 2 }, { i: '1', j: 2 }, { i: '2', j: 2 }, { i: '3', j: 2 }, { i: '4', j: 2 } ], css_id: 'tinytable_css_e2trrggrymwqaobj7io5',}, 
+          { positions: [ { i: '0', j: 1 }, { i: '1', j: 1 }, { i: '2', j: 1 }, { i: '3', j: 1 }, { i: '4', j: 1 } ], css_id: 'tinytable_css_dtre3v0yi1ih3mkhz7rg',}, 
           ];
 
           // Loop over the arrays to style the cells
           cellsToStyle.forEach(function (group) {
               group.positions.forEach(function (cell) {
-                  tableFns_memj1ercunri7t5irzu1.styleCell(cell.i, cell.j, group.css_id);
+                  tableFns_fyqjooe0i3003jc1jo26.styleCell(cell.i, cell.j, group.css_id);
               });
           });
       });
@@ -572,20 +588,14 @@ Table&nbsp;2— <em>Voice attributes</em>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vincentarelbundock/tinytable@main/inst/tinytable.css">
     <style>
     /* tinytable css entries after */
-    #tinytable_memj1ercunri7t5irzu1 td.tinytable_css_ei2dc397308g7c7lizrs, #tinytable_memj1ercunri7t5irzu1 th.tinytable_css_ei2dc397308g7c7lizrs {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.15em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-style: italic; text-align: left; color: #8A848F; width: 20%; }
-    #tinytable_memj1ercunri7t5irzu1 td.tinytable_css_gytklxiuchcyfe3977vr, #tinytable_memj1ercunri7t5irzu1 th.tinytable_css_gytklxiuchcyfe3977vr {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #CBCAC9; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-style: italic; text-align: left; color: #8A848F; width: 20%; }
-    #tinytable_memj1ercunri7t5irzu1 td.tinytable_css_9uho8i72bsq943kn2jsy, #tinytable_memj1ercunri7t5irzu1 th.tinytable_css_9uho8i72bsq943kn2jsy {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.15em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-style: italic; text-align: left; width: 20%; }
-    #tinytable_memj1ercunri7t5irzu1 td.tinytable_css_mipwmss5hrasbun16fw0, #tinytable_memj1ercunri7t5irzu1 th.tinytable_css_mipwmss5hrasbun16fw0 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #CBCAC9; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-style: italic; text-align: left; width: 20%; }
-    #tinytable_memj1ercunri7t5irzu1 td.tinytable_css_csoprr3snkjw02jp8wq8, #tinytable_memj1ercunri7t5irzu1 th.tinytable_css_csoprr3snkjw02jp8wq8 {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-weight: bold; text-align: left; width: 20%; }
-    #tinytable_memj1ercunri7t5irzu1 td.tinytable_css_zs1q2u1n452f3a2tisiy, #tinytable_memj1ercunri7t5irzu1 th.tinytable_css_zs1q2u1n452f3a2tisiy {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.15em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left; width: 44%; }
-    #tinytable_memj1ercunri7t5irzu1 td.tinytable_css_flfueejdesuga1vdx2nk, #tinytable_memj1ercunri7t5irzu1 th.tinytable_css_flfueejdesuga1vdx2nk {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #CBCAC9; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left; width: 44%; }
-    #tinytable_memj1ercunri7t5irzu1 td.tinytable_css_zw1t6pdo9toufp0ftubr, #tinytable_memj1ercunri7t5irzu1 th.tinytable_css_zw1t6pdo9toufp0ftubr {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-weight: bold; text-align: left; width: 44%; }
-    #tinytable_memj1ercunri7t5irzu1 td.tinytable_css_uykn9w3dhvffwmihtabk, #tinytable_memj1ercunri7t5irzu1 th.tinytable_css_uykn9w3dhvffwmihtabk {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.15em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left; width: 16%; }
-    #tinytable_memj1ercunri7t5irzu1 td.tinytable_css_pidnxgocqcrkaxk2nmnj, #tinytable_memj1ercunri7t5irzu1 th.tinytable_css_pidnxgocqcrkaxk2nmnj {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #CBCAC9; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; text-align: left; width: 16%; }
-    #tinytable_memj1ercunri7t5irzu1 td.tinytable_css_4bp2j55wbtpjm5zaledz, #tinytable_memj1ercunri7t5irzu1 th.tinytable_css_4bp2j55wbtpjm5zaledz {  position: relative; --border-bottom: 1; --border-left: 0; --border-right: 0; --border-top: 0; --line-color-bottom: #28282B; --line-color-left: var(--tt-line-color); --line-color-right: var(--tt-line-color); --line-color-top: var(--tt-line-color); --line-width-bottom: 0.05em; --line-width-left: 0.1em; --line-width-right: 0.1em; --line-width-top: 0.1em; --line-type-bottom: solid; --line-type-left: solid; --line-type-right: solid; --line-type-top: solid; --trim-bottom-left: 0%; --trim-bottom-right: 0%; --trim-left-bottom: 0%; --trim-left-top: 0%; --trim-right-bottom: 0%; --trim-right-top: 0%; --trim-top-left: 0%; --trim-top-right: 0%; ; font-weight: bold; text-align: left; width: 16%; }
+    #tinytable_fyqjooe0i3003jc1jo26 td.tinytable_css_lh9ha6e73v5l2ly2ntyp, #tinytable_fyqjooe0i3003jc1jo26 th.tinytable_css_lh9ha6e73v5l2ly2ntyp { font-style: italic; text-align: left; color: #8A848F; width: 18%; }
+    #tinytable_fyqjooe0i3003jc1jo26 td.tinytable_css_ymbw3fx6p1sa8ldayp6y, #tinytable_fyqjooe0i3003jc1jo26 th.tinytable_css_ymbw3fx6p1sa8ldayp6y { font-style: italic; text-align: left; width: 18%; }
+    #tinytable_fyqjooe0i3003jc1jo26 td.tinytable_css_3yjn429deaxabzx2e7gi, #tinytable_fyqjooe0i3003jc1jo26 th.tinytable_css_3yjn429deaxabzx2e7gi { text-align: left; width: 18%; }
+    #tinytable_fyqjooe0i3003jc1jo26 td.tinytable_css_e2trrggrymwqaobj7io5, #tinytable_fyqjooe0i3003jc1jo26 th.tinytable_css_e2trrggrymwqaobj7io5 { text-align: left; width: 49%; }
+    #tinytable_fyqjooe0i3003jc1jo26 td.tinytable_css_dtre3v0yi1ih3mkhz7rg, #tinytable_fyqjooe0i3003jc1jo26 th.tinytable_css_dtre3v0yi1ih3mkhz7rg { text-align: left; width: 15%; }
     </style>
     <div class="container">
-      <table class="tinytable compact-design-tbl" id="tinytable_memj1ercunri7t5irzu1" style="table-layout: fixed; width: 100%; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
+      <table class="tinytable words stub" id="tinytable_fyqjooe0i3003jc1jo26" style="table-layout: fixed; width: 100%; margin-left: auto; margin-right: auto;" data-quarto-disable-processing="true">
         
         <thead>
               <tr>
@@ -631,9 +641,13 @@ Table&nbsp;2— <em>Voice attributes</em>
 </div>
 </div>
 </section>
-<section id="customers-forgive-a-slow-vendor.-they-dont-forgive-an-unpredictable-one." class="slide level2 statement" data-background-color="#251E2B">
-<h2>Customers forgive a slow vendor. <em>They don’t forgive an unpredictable one.</em></h2>
-<!-- F-Statement. The canvas shows this on white; .statement is dark today. PR 2: decide which. -->
+<section id="customers-forgive-a-slow-vendor.-they-dont-forgive-an-unpredictable-one." class="slide level2 statement">
+<h2>Customers forgive a slow vendor. They don’t forgive an unpredictable one.</h2>
+<!-- F-Statement, on white. Add .dark for a dark one. -->
+</section>
+<section id="fin." class="slide level2 fin" data-background-color="#D7D2D9">
+<h2>Fin.</h2>
+<!-- H-Closing-fin-mauve. The drawing is not in the repo: see dev/README.md. -->
 
 </section></section>
     </div>
@@ -671,7 +685,7 @@ Table&nbsp;2— <em>Voice attributes</em>
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":false},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -689,7 +703,7 @@ Table&nbsp;2— <em>Voice attributes</em>
         controlsBackArrows: 'faded',
 
         // Display a presentation progress bar
-        progress: true,
+        progress: false,
 
         // Display the page number of the current slide
         slideNumber: 'c',
