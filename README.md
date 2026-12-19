@@ -167,7 +167,7 @@ title-slide-attributes:
 |---|---|
 | Title slide | Front matter. See "Title slide and footer" above |
 | Standard slide | `## The finding, stated as a sentence` |
-| Two-line title | `## The claim,<br>*then its catch in italic*` |
+| Two-line title | `## The claim,<br>then its catch` |
 | Statement | `## One large sentence {.statement}`. `.statement-sm` and `.statement-xs` step the size down; `-xs` leaves room for a paragraph |
 | Divider | `# Part Two {.divider}` |
 | Dark slide | `## Title {.dark}` |
@@ -177,7 +177,7 @@ Statement, dark, and accent slides take their background from `_brand.yml`, so n
 
 Every slide title carries a short tick above it in the brand's `primary` color. On an accent slide it turns light so it still shows. On a background image where the color does not show up, add `.rule-light` or `.rule-dark`. `.no-rule` removes it.
 
-A title can run to two lines, the first in roman and the second in italic. Put `<br>` where the line breaks and wrap the second line in asterisks.
+A title can run to two lines. Put `<br>` where the line breaks. Titles stay roman: Twill keeps italic for captions, source notes and the closing slide, because an italic phrase finishing a serif headline has become a common look of AI-made decks.
 
 The slide is 1280 x 720. Text starts 160 from the left edge and everything is set flush left. These measurements, and every type size, are variables at the top of `twill.scss`; a deck can change one in the `scss:defaults` section of its `deck.scss`.
 

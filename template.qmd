@@ -73,10 +73,10 @@ Body text is held to three quarters of the slide with `.w-75`. Use `.w-66` or `.
 
 Use it when the sentence needs one more beat of explanation before the evidence starts.
 
-## A title can run to two lines,<br>*the second one in italic*
+## A title can run to two lines,<br>with a break where you choose
 
 ::: {.keyline}
-Put `<br>` where the line should break and wrap the second line in asterisks. Use it when the title has a turn in it: a claim, then its catch.
+Put `<br>` where the line should break. Titles stay roman: Twill keeps italic for captions and notes.
 :::
 
 - The footer below shows the logo or wordmark on the left and the page number on the right.

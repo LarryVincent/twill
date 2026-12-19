@@ -464,9 +464,11 @@ $twill-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace !default;
 // Every slide title (a `##` heading) carries a short colored tick above it.
 // The tick is a ::before pseudo-element, so it needs no markup.
 //
-// A title can run to two lines, the first roman and the second italic:
+// Titles are roman. Italic is kept for captions, source notes and the closing
+// slide: an italic phrase finishing a serif headline is the commonest look of
+// AI-made decks (Larry, 2026-12-19). To break a title onto two lines:
 //
-//   ## Customers trust your competence,<br>*but question your intentions.*
+//   ## Customers trust your competence,<br>but question your intentions.
 //
 // or, without the <br>, with a span that starts its own line:
 //
@@ -491,7 +493,6 @@ $twill-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace !default;
 
   .sub {
     display: block;
-    font-style: italic;
   }
 }
 
@@ -604,7 +605,6 @@ $twill-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace !default;
 
     .sub {
       display: block;
-      font-style: italic;
     }
   }
 }

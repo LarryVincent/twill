@@ -65,7 +65,7 @@ hairline <- "#EEEAE6"
 serif <- "Newsreader"
 ```
 
-# Section II<br>Performance — *How much does reputation matter when customers decide to renew?* {.divider}
+# Section II<br>Performance — How much does reputation matter when customers decide to renew? {.divider}
 
 <!-- E-Section. PR 2: needs .fields; the fields must sit on the divider slide itself -->
 
@@ -95,7 +95,7 @@ Advocacy
 :::
 ::::
 
-## Customers trust your competence,<br>but *question your intentions.*
+## Customers trust your competence,<br>but question your intentions.
 
 <!-- E-Finding. PR 2: needs caption style ("Figure 1 — caption", above the chart) and .source -->
 
@@ -166,7 +166,7 @@ ggplot(trust) +
 All respondents, n = \[N\]. Illustrative data.
 :::
 
-## The drivers that matter most<br>*are the ones that lag.*
+## The drivers that matter most<br>are the ones that lag.
 
 <!-- E-Table. PR 2: needs caption style ("Table 1 — caption"), table type sizes and .source -->
 
@@ -213,7 +213,7 @@ Importance is derived from intent to renew. Performance is % top-two-box. Illust
 [Enterprise customer, detractor<br>One of \[N\] verbatims on partnership]{.quote-role}
 :::
 
-## Three numbers<br>*to carry into the room.*
+## Three numbers<br>to carry into the room.
 
 <!-- E-Numbers. PR 2: needs .fields with .stat-value (the numbers slide) and .source -->
 
@@ -247,7 +247,7 @@ Definitely or probably will renew.
 All respondents, n = \[N\]. Illustrative data.
 :::
 
-## Almost half of customers<br>*are a flight risk.*
+## Almost half of customers<br>are a flight risk.
 
 <!-- F-Stacked. PR 2: needs caption style and .source -->
 
@@ -325,7 +325,7 @@ risk_plot
 Red marks the share at risk. All respondents, n = \[N\]. Illustrative data.
 :::
 
-## Almost half of customers<br>*are a flight risk.*
+## Almost half of customers<br>are a flight risk.
 
 <!-- F-Stacked-keyline: the same chart with a keyline above it. PR 2: needs caption style and .source -->
 
@@ -345,7 +345,7 @@ risk_plot
 Red marks the share at risk. All respondents, n = \[N\]. Illustrative data.
 :::
 
-## Each segment is held<br>*by a different force.*
+## Each segment is held<br>by a different force.
 
 <!-- F-Multiples. PR 2: needs caption style -->
 
@@ -390,7 +390,7 @@ ggplot(commitment, aes(deviation, type, fill = direction)) +
   )
 ```
 
-## Relevance is<br>*highly polarized.*
+## Relevance is<br>highly polarized.
 
 <!-- F-Split. PR 2: needs the quote restyle (italic quotes, caps role over an italic line, no dividing rule) -->
 
@@ -418,7 +418,7 @@ ggplot(commitment, aes(deviation, type, fill = direction)) +
 ::::
 :::::
 
-## This is not<br>*a messaging problem.*
+## This is not<br>a messaging problem.
 
 <!-- F-Contrast. PR 2: needs tiles restyled for E (label over large text, gray "not this"), .fields under a hairline, and .source -->
 
@@ -464,7 +464,7 @@ Make reliability the reason to stay
 Heskett, J. L., Jones, T. O., Loveman, G. W., Sasser, W. E., and Schlesinger, L. A. (2008). Putting the service-profit chain to work. *Harvard Business Review*, 86(7/8), 118–129.
 :::
 
-## Four values,<br>*one standard.*
+## Four values,<br>one standard.
 
 <!-- F-Values. PR 2: needs tiles restyled for E (one thin rule above the row, label, statement, small italic note) -->
 
@@ -510,7 +510,7 @@ Our work earns attention. Our people earn trust. We hold ourselves to the standa
 :::
 ::::
 
-## How the brand<br>*sounds.* {.dense}
+## How the brand<br>sounds. {.dense}
 
 <!-- F-TextTable. PR 2: needs .dense, caption style, and text-table styles (caps first column, italic and gray columns) -->
 
@@ -545,6 +545,6 @@ voice |>
   style_tt(i = seq_len(nrow(voice)), j = 4, color = "#8A848F")
 ```
 
-## Customers forgive a slow vendor. *They don’t forgive an unpredictable one.* {.statement}
+## Customers forgive a slow vendor. They don’t forgive an unpredictable one. {.statement}
 
 <!-- F-Statement. The canvas shows this on white; .statement is dark today. PR 2: decide which. -->
